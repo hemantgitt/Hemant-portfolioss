@@ -1,7 +1,7 @@
 {
   "eyebrow": "01 — About",
   "title": "Professional summary",
-  "intro": "Senior Software Engineer - Frontend with 6 years building production React.js and Next.js applications across automotive, healthcare, entertainment, and government platforms. Focused on Core Web Vitals optimization, WCAG 2.1 AA accessibility, and frontend security. Experienced mentoring engineers, working in Agile/Scrum teams with Jira, and establishing code quality standards.",
+  "intro": "Lead / Senior Frontend Developer with 6+ years of experience architecting scalable React.js, Next.js, and TypeScript applications across automotive, healthcare, entertainment, and government domains. Experienced in micro-frontends, mentoring engineers, PR reviews, and cross-functional client delivery. Skilled in Core Web Vitals optimization, WCAG 2.1 AA accessibility, Node.js, AWS, and AI-assisted workflows to ship fast, reliable releases.",
   "introMobile": "Senior Software Engineer - Frontend with 6 years building production React.js and Next.js applications across automotive, healthcare, entertainment, and government platforms. Focused on Core Web Vitals, WCAG 2.1 AA and frontend security, mentoring engineers in Agile/Scrum teams with Jira.",
   "body": "Day to day that means designing component libraries and state/data-fetching patterns teams can build on, testing the flows that carry money and personal data, and owning code quality standards within Agile/Scrum delivery. I most recently mentored four engineers at Appinventiv, where the React, TypeScript and accessibility review standards I established were adopted team-wide.",
   "focus": [
