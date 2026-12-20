@@ -919,6 +919,8 @@ select.contact-form-field option { background: var(--surface); color: var(--text
 .chat-header { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px 10px 16px; border-bottom: 1px solid var(--border); font-family: var(--font-h); font-weight: 700; }
 .chat-log { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
 .chat-msg { align-self: flex-start; max-width: 85%; padding: 9px 13px; border-radius: 14px; background: var(--surface2); font-size: 0.9rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.chat-points { list-style: disc; margin: 6px 0 0; padding-left: 18px; display: grid; gap: 4px; }
+.chat-msg { flex: none; }
 .chat-msg-user { align-self: flex-end; background: var(--accent); color: var(--accent-contrast); }
 .chat-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px; }
 .chat-chips .tag { background: transparent; cursor: pointer; text-decoration: none; font-family: var(--font-b); color: var(--text); min-height: 30px; }
@@ -928,3 +930,5 @@ select.contact-form-field option { background: var(--surface); color: var(--text
 .chat-form .btn { min-width: 44px; justify-content: center; }
 .chat-form .btn:disabled { opacity: 0.5; cursor: default; }
 .chat-note { padding: 0 12px 10px; font-size: 0.72rem; color: var(--muted); }
+.chat-lead-link { align-self: flex-start; flex: none; padding: 10px 16px; font-size: 0.86rem; }
+.btn-primary.chat-lead-link { color: var(--accent-contrast); }

@@ -1,22 +1,37 @@
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from '../Icon.jsx';
+import chatbot from '../../data/chatbot.json';
+import { matchIntent } from '../../utils/matchIntent.js';
+import { mailtoHref } from '../../utils/mailto.js';
 
-const MAX_CHARS = 500; // api/chat.js enforces the same limit
-const GREETING = "Hi! Ask me about Hemant's skills, projects, services or availability.";
-const CHIPS = [
-  { label: 'What services do you offer?' },
-  { label: 'See projects', href: '#projects' },
-  { label: 'Your availability?' },
-  { label: 'Contact Hemant', href: '#contact' },
-];
+const MAX_CHARS = 200;
 const FOCUSABLE = 'button:not([disabled]), a[href], textarea, input, [tabindex]:not([tabindex="-1"])';
 
-/** Floating bottom-right chat bubble and panel (full screen on small screens). */
+const botMessage = ({ answer, points }) => ({ role: 'assistant', content: answer, points });
+
+function Message({ role, content, points }) {
+  return (
+    <div className={`chat-msg${role === 'user' ? ' chat-msg-user' : ''}`}>
+      <span className="sr-only">{role === 'user' ? 'You: ' : 'Assistant: '}</span>
+      {content}
+      {points && (
+        <ul className="chat-points">
+          {points.map((point) => (
+            <li key={point}>{point}</li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+/** Floating bottom-right chat bubble and panel (full screen on small screens).
+ * Answers come from src/data/chatbot.json; there is no AI or API call. */
 export function ChatWidget() {
   const [open, setOpen] = useState(false);
-  const [messages, setMessages] = useState([]); // {role, content, error?}
+  const [messages, setMessages] = useState([]); // {role, content, points?}
   const [input, setInput] = useState('');
-  const [busy, setBusy] = useState(false);
+  const [askLead, setAskLead] = useState(null); // the question that showed interest
   const panelRef = useRef(null);
   const triggerRef = useRef(null);
   const inputRef = useRef(null);
@@ -37,7 +52,7 @@ export function ChatWidget() {
 
   useEffect(() => {
     logRef.current?.scrollTo({ top: logRef.current.scrollHeight });
-  }, [messages, open]);
+  }, [messages, open, askLead]);
 
   const onKeyDown = (e) => {
     if (e.key === 'Escape') {
@@ -57,39 +72,13 @@ export function ChatWidget() {
     }
   };
 
-  const send = async (text) => {
+  const send = (text) => {
     const content = text.trim().slice(0, MAX_CHARS);
-    if (!content || busy) return;
-    const history = [...messages.filter((m) => !m.error), { role: 'user', content }];
-    const show = (reply) => setMessages([...history, reply]);
+    if (!content) return;
+    const intent = matchIntent(content, chatbot.intents);
+    setMessages((m) => [...m, { role: 'user', content }, botMessage(intent ?? chatbot.fallback)]);
     setInput('');
-    setBusy(true);
-    show({ role: 'assistant', content: '' });
-    let reply = '';
-    try {
-      const res = await fetch('/api/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: history.slice(-16).map(({ role, content: c }) => ({ role, content: c })) }),
-      });
-      if (!res.ok || !res.headers.get('content-type')?.startsWith('text/plain')) {
-        const data = await res.json().catch(() => ({}));
-        throw new Error(data.error || 'Chat is not available right now. Please use the contact form.');
-      }
-      const reader = res.body.getReader();
-      const decoder = new TextDecoder();
-      for (;;) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        reply += decoder.decode(value, { stream: true });
-        show({ role: 'assistant', content: reply });
-      }
-    } catch (err) {
-      const offline = err instanceof TypeError;
-      show({ role: 'assistant', content: offline ? 'Connection lost. Please try again.' : err.message, error: true });
-    } finally {
-      setBusy(false);
-    }
+    if (intent?.lead) setAskLead(content);
   };
 
   const followLink = (e, href) => {
@@ -105,7 +94,7 @@ export function ChatWidget() {
   };
 
   const last = messages.at(-1);
-  const announcement = !busy && last?.role === 'assistant' ? last.content : '';
+  const announcement = last?.role === 'assistant' ? [last.content, ...(last.points ?? [])].join('. ') : '';
 
   return (
     <>
@@ -124,23 +113,26 @@ export function ChatWidget() {
             </button>
           </div>
           <div ref={logRef} className="chat-log">
-            <p className="chat-msg">{GREETING}</p>
+            <Message {...botMessage(chatbot.greeting)} />
             {messages.map((m, i) => (
-              <p key={i} className={`chat-msg${m.role === 'user' ? ' chat-msg-user' : ''}`}>
-                <span className="sr-only">{m.role === 'user' ? 'You: ' : 'Assistant: '}</span>
-                {m.content || 'Typing…'}
-              </p>
+              <Message key={i} {...m} />
             ))}
+            {askLead && (
+              <a className="btn btn-primary chat-lead-link" href={mailtoHref('Project enquiry from your website', `Hi Hemant,\n\n${askLead}\n`)}>
+                <Icon name="mail" size={15} />
+                Email Hemant
+              </a>
+            )}
           </div>
           <p className="sr-only" aria-live="polite">{announcement}</p>
           <div className="chat-chips">
-            {CHIPS.map((chip) =>
+            {chatbot.chips.map((chip) =>
               chip.href ? (
                 <a key={chip.label} href={chip.href} className="tag" onClick={(e) => followLink(e, chip.href)}>
                   {chip.label}
                 </a>
               ) : (
-                <button key={chip.label} type="button" className="tag" disabled={busy} onClick={() => send(chip.label)}>
+                <button key={chip.label} type="button" className="tag" onClick={() => send(chip.label)}>
                   {chip.label}
                 </button>
               )
@@ -168,11 +160,11 @@ export function ChatWidget() {
                 }
               }}
             />
-            <button type="submit" className="btn btn-primary" disabled={busy || !input.trim()} aria-label="Send message">
+            <button type="submit" className="btn btn-primary" disabled={!input.trim()} aria-label="Send message">
               <Icon name="send" size={16} />
             </button>
           </form>
-          <p className="chat-note">AI answers can be wrong. Details you share here may be emailed to Hemant.</p>
+          <p className="chat-note">Automated answers. For anything else, contact Hemant directly.</p>
         </div>
       )}
     </>
