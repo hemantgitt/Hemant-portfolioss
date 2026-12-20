@@ -33,7 +33,7 @@ function ExperienceItemBase({ item, isActive }) {
             ))}
           </ul>
           {item.tech && (
-            <ul style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 2 }}>
+            <ul className="exp-tech" style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 2 }}>
               {item.tech.map((t) => (
                 <li key={t} className="tag" style={{ fontSize: '0.76rem' }}>
                   {t}

@@ -17,18 +17,20 @@ export function EducationSection({ reducedMotion }) {
             <h3 style={{ margin: '0 0 4px', fontFamily: 'var(--font-h)', fontWeight: 600, fontSize: '1.1rem' }}>{edu.degree.title}</h3>
             <p style={{ fontSize: '0.88rem', color: 'var(--muted)' }}>{edu.degree.note}</p>
           </div>
-          <div className={`feature-card${visible ? ' card-reveal-in' : ''}`} style={{ padding: 20, ...(visible ? { animationDelay: '80ms' } : { opacity: 0 }) }}>
-            <span className="icon-chip" style={{ marginBottom: 10 }}>
-              <Icon name="award" size={15} />
-            </span>
-            <h3 style={{ margin: '0 0 4px', fontFamily: 'var(--font-h)', fontWeight: 600, fontSize: '1.1rem' }}>{edu.certification.title}</h3>
-            <p style={{ margin: '0 0 14px', fontSize: '0.88rem', color: 'var(--muted)' }}>{edu.certification.note}</p>
-            <ul style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-              {edu.certification.topics.map((t) => (
-                <li key={t} className="tag">{t}</li>
-              ))}
-            </ul>
-          </div>
+          {[edu.certification, edu.learning].map((cert, i) => (
+            <div key={cert.title} className={`feature-card${visible ? ' card-reveal-in' : ''}`} style={{ padding: 20, ...(visible ? { animationDelay: `${(i + 1) * 80}ms` } : { opacity: 0 }) }}>
+              <span className="icon-chip" style={{ marginBottom: 10 }}>
+                <Icon name={i === 0 ? 'award' : 'bot'} size={15} />
+              </span>
+              <h3 style={{ margin: '0 0 4px', fontFamily: 'var(--font-h)', fontWeight: 600, fontSize: '1.1rem' }}>{cert.title}</h3>
+              <p style={{ margin: '0 0 14px', fontSize: '0.88rem', color: 'var(--muted)' }}>{cert.note}</p>
+              <ul style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                {cert.topics.map((t) => (
+                  <li key={t} className="tag">{t}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </div>
     </section>

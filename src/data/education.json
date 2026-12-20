@@ -8,6 +8,29 @@
   "certification": {
     "title": "Frontend System Design — NamasteDev",
     "note": "Certification",
-    "topics": ["High-level design", "Low-level design", "REST", "GraphQL", "gRPC", "Caching", "CDN strategies", "Web security", "Performance", "Offline support", "Accessibility", "Logging & monitoring"]
+    "topics": [
+      "High-level design",
+      "Low-level design",
+      "REST",
+      "GraphQL",
+      "gRPC",
+      "Caching",
+      "CDN strategies",
+      "Web security",
+      "Performance",
+      "Offline support",
+      "Accessibility",
+      "Logging & monitoring"
+    ]
+  },
+  "learning": {
+    "title": "Generative AI & Workflow Automation — be10x",
+    "note": "Certification · Ongoing",
+    "topics": [
+      "Prompt engineering",
+      "AI agents",
+      "LLM productivity",
+      "Tool workflows"
+    ]
   }
 }

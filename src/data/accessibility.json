@@ -1,7 +1,7 @@
 {
   "eyebrow": "07 — Accessibility",
   "title": "Accessibility, demonstrated",
-  "intro": "WCAG 2.1 AA is built-in, not audited later — shipped on healthcare platforms (see Impact). Here: semantic landmarks, ordered headings, visible focus rings, 44px touch targets, full keyboard navigation, and user preference controls.",
+  "intro": "WCAG 2.1 AA is built-in, not audited later — shipped on healthcare platforms. Here: semantic landmarks, ordered headings, visible focus rings, 44px touch targets, full keyboard navigation, and user preference controls.",
   "practices": [
     { "icon": "code-xml", "title": "Semantic HTML", "body": "Landmarks, lists and native controls before ARIA." },
   

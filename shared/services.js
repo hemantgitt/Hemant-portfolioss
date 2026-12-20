@@ -4,6 +4,33 @@
 /** Set `startingFrom` to e.g. '25,000' to show "Starting from ₹25,000". */
 export const SERVICES = [
   {
+    id: 'expense',
+    icon: 'receipt',
+    badge: 'Demo in progress',
+    title: 'Expense tracker & invoicing',
+    description: 'Track business spending and raise invoices from one place, with an admin panel.',
+    deliverables: ['Expense entry and categories', 'Admin panel', 'Invoice creation'],
+    startingFrom: '',
+  },
+  {
+    id: 'food',
+    icon: 'utensils',
+    badge: 'Demo in progress',
+    title: 'Food ordering system',
+    description: 'An online menu and ordering flow for restaurants, cafes and cloud kitchens.',
+    deliverables: ['Digital menu', 'Cart and order placement', 'Admin panel for menu and orders'],
+    startingFrom: '',
+  },
+  {
+    id: 'chatbot',
+    icon: 'bot',
+    badge: 'Demo in progress',
+    title: 'Chat widget & AI chatbot',
+    description: 'A website assistant that answers customer questions and collects enquiries.',
+    deliverables: ['Chat widget matching your brand', 'Answers based on your own content', 'Lead capture to your inbox'],
+    startingFrom: '',
+  },
+  {
     id: 'frontend',
     icon: 'code-xml',
     title: 'Frontend development',
@@ -25,14 +52,6 @@ export const SERVICES = [
     title: 'Accessibility audit & fixes',
     description: 'Find and fix the barriers that stop people from using your site, against WCAG 2.1 AA.',
     deliverables: ['WCAG 2.1 AA audit report', 'Keyboard and screen reader fixes', 'Re-test and handover notes'],
-    startingFrom: '',
-  },
-  {
-    id: 'chatbot',
-    icon: 'bot',
-    title: 'AI chatbot integration',
-    description: 'A website assistant that answers customer questions and collects enquiries.',
-    deliverables: ['Chat widget matching your brand', 'Answers based on your own content', 'Lead capture to your inbox'],
     startingFrom: '',
   },
   {
