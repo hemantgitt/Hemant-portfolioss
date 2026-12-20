@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { validateContact, MESSAGE_MAX } from '../../shared/contactSchema.js';
+import { validateContact, cleanPhone, NAME_MAX, EMAIL_MAX, MESSAGE_MAX } from '../../shared/contactSchema.js';
 import { SERVICE_OPTIONS, BUDGET_OPTIONS } from '../../shared/services.js';
 import { SELECT_SERVICE_EVENT } from '../utils/selectService.js';
 import { mailtoHref } from '../utils/mailto.js';
@@ -67,13 +67,28 @@ export function ContactForm() {
     return () => window.removeEventListener(SELECT_SERVICE_EVENT, onSelect);
   }, []);
 
-  const setField = (field) => (e) => setValues((v) => ({ ...v, [field]: e.target.value }));
+  const setField = (field) => (e) => {
+    const value = field === 'phone' ? cleanPhone(e.target.value) : e.target.value;
+    const next = { ...values, [field]: value };
+    setValues(next);
+    // An error already on screen updates as the visitor types.
+    if (errors[field]) setErrors((errs) => ({ ...errs, [field]: validateContact(next).errors[field] }));
+  };
+
+  // Check a filled field when the visitor leaves it.
+  const checkField = (field) => () => {
+    if (values[field]) setErrors((errs) => ({ ...errs, [field]: validateContact(values).errors[field] }));
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     const { data, errors: fieldErrors } = validateContact(values);
     setErrors(fieldErrors);
-    if (!data) return;
+    if (!data) {
+      const first = ['name', 'email', 'phone', 'service', 'budget', 'message'].find((field) => fieldErrors[field]);
+      document.getElementById(`contact-${first}`)?.focus();
+      return;
+    }
 
     const labelFor = (options, value) => options.find((o) => o.value === value)?.label;
     const details = [
@@ -129,14 +144,14 @@ export function ContactForm() {
 
       <div style={{ display: 'grid', gap: 24, gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))' }}>
         <Field id="contact-name" label="Your Name" error={errors.name}>
-          {(props) => <input {...props} type="text" name="name" autoComplete="name" value={values.name} onChange={setField('name')} required />}
+          {(props) => <input {...props} type="text" name="name" autoComplete="name" maxLength={NAME_MAX} value={values.name} onChange={setField('name')} onBlur={checkField('name')} required />}
         </Field>
         <Field id="contact-email" label="Your Email" error={errors.email}>
-          {(props) => <input {...props} type="email" name="email" autoComplete="email" value={values.email} onChange={setField('email')} required />}
+          {(props) => <input {...props} type="email" name="email" autoComplete="email" maxLength={EMAIL_MAX} value={values.email} onChange={setField('email')} onBlur={checkField('email')} required />}
         </Field>
       </div>
       <Field id="contact-phone" label="Your Phone" hint="Optional" error={errors.phone}>
-        {(props) => <input {...props} type="tel" name="phone" autoComplete="tel" value={values.phone} onChange={setField('phone')} />}
+        {(props) => <input {...props} type="tel" name="phone" autoComplete="tel" inputMode="numeric" pattern="[0-9]*" placeholder="10-digit mobile number" value={values.phone} onChange={setField('phone')} onBlur={checkField('phone')} />}
       </Field>
       <div style={{ display: 'grid', gap: 24, gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))' }}>
         {[
@@ -168,7 +183,7 @@ export function ContactForm() {
             style={{ ...props.style, resize: 'vertical' }}
             value={values.message}
             onChange={setField('message')}
-           
+            onBlur={checkField('message')}
             required
           />
         )}
