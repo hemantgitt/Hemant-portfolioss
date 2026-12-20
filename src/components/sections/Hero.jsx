@@ -1,51 +1,39 @@
 import { useState } from 'react';
 import hero from '../../data/hero.json';
 import site from '../../data/site.json';
+import { BrandIcon } from '../BrandIcon.jsx';
 import { Icon } from '../Icon.jsx';
 import { QuickStatsModal } from '../QuickStatsModal.jsx';
-import { HeroTechBackground } from './HeroTechBackground.jsx';
+import { Presence } from '../Presence.jsx';
 
-// Bump this whenever the hero-photo files in public/images are replaced.
-// Browsers (and the Vercel CDN) cache /images/hero-photo.* by URL, so
-// overwriting the same filename without a version marker can keep serving
-// stale bytes after a redeploy until a hard refresh.
-const HERO_PHOTO_VERSION = 2;
+// Bump when public/images/hero-cutout.webp is replaced, so caches refetch it.
+const HERO_PHOTO_VERSION = 1;
 
-function Photo(props) {
-  return (
-    <picture>
-      <source srcSet={`/images/hero-photo.webp?v=${HERO_PHOTO_VERSION}`} type="image/webp" />
-      <img src={`/images/hero-photo.jpg?v=${HERO_PHOTO_VERSION}`} alt={`${hero.name}, ${hero.title}`} loading="eager" fetchPriority="high" {...props} />
-    </picture>
-  );
-}
+const STACK = ['react', 'nextdotjs', 'typescript'];
+
+const STATS = [
+  { value: '6', unit: 'yrs', label: 'In production' },
+  { value: '4', unit: '', label: 'Industry sectors' },
+  { value: '4', unit: '', label: 'Engineers mentored' },
+];
 
 export function Hero() {
   const [statsOpen, setStatsOpen] = useState(false);
 
   return (
     <section id="home" aria-labelledby="hero-h" className="hero">
-      <HeroTechBackground />
       <div className="hero-grid">
-        <div className="hero-left">
-          <p className="hero-status">
-            <span aria-hidden="true" className="status-dot" />
-            {hero.availabilityText}
+        <div className="hero-copy">
+          <p className="hero-intro">
+            {hero.name}, {hero.title}
           </p>
-          <div className="hero-identity">
-            <Photo className="hero-avatar-mobile" width={112} height={112} />
-            <div>
-              <h1 id="hero-h" className="hero-name hero-name-in font-display">
-                {hero.name}
-              </h1>
-              <p className="hero-role">{hero.title}</p>
-            </div>
-          </div>
-          <p className="hero-headline">{hero.headline}</p>
+          <h1 id="hero-h" className="hero-title hero-title-in">
+            Fast, accessible web apps, built to last
+          </h1>
           <p className="hero-summary">{hero.summary}</p>
           <div className="hero-actions">
             <a href="#contact" className="btn btn-primary">
-              Hire me for a project
+              Hire me
               <Icon name="arrow-down-right" size={15} />
             </a>
             <a href={site.resumeUrl} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
@@ -53,25 +41,76 @@ export function Hero() {
               View resume
             </a>
           </div>
-          {/* The key numbers; a click opens the full quick stats. */}
-          <button type="button" onClick={() => setStatsOpen(true)} aria-haspopup="dialog" className="hero-stat-tiles">
-            {[hero.facts[0], hero.facts[1], hero.facts[3]].map((fact) => (
-              <span key={fact.label}>
-                <strong>{fact.value}</strong>
-                <small>{fact.label}</small>
+        </div>
+
+        <div className="hero-open">
+          <span aria-hidden="true" className="hero-open-step" />
+          <div className="hero-stack" aria-label="React, Next.js and TypeScript" role="img">
+            {STACK.map((slug) => (
+              <span key={slug}>
+                <BrandIcon slug={slug} size={18} />
               </span>
             ))}
-          </button>
+          </div>
+          <p>
+            <span aria-hidden="true" className="status-dot" />
+            {hero.availabilityText}
+          </p>
         </div>
-        <div className="hero-right">
-          <div className="hero-photo-wrap">
-            <span aria-hidden="true" className="hero-photo-grid" />
-            <span aria-hidden="true" className="hero-photo-glow" />
-            <Photo className="hero-photo" width={400} height={500} />
+
+        <div className="hero-visual">
+          <div className="hero-panel">
+            <a href="#projects" className="hero-notch" aria-label="See my projects">
+              <Icon name="arrow-down-right" size={24} />
+            </a>
+          </div>
+          <img
+            className="hero-cutout"
+            src={`/images/hero-cutout.webp?v=${HERO_PHOTO_VERSION}`}
+            alt={`${hero.name}, ${hero.title}`}
+            width={882}
+            height={890}
+            fetchPriority="high"
+          />
+          <div className="hero-board">
+            <p className="hero-board-title">Faster page load</p>
+            <p className="hero-speed">
+              <strong>31%</strong>
+              <small>quicker main content (LCP)</small>
+            </p>
+            <div className="hero-bars" role="img" aria-label="Load time went from 3.8 seconds to 2.6 seconds">
+              <span style={{ width: '100%' }}>3.8s before</span>
+              <span style={{ width: '68%' }}>2.6s now</span>
+            </div>
+            <dl>
+              <div>
+                <dt>Bundle size</dt>
+                <dd>−25%</dd>
+              </div>
+              <div>
+                <dt>Accessibility bugs</dt>
+                <dd>−20%</dd>
+              </div>
+            </dl>
           </div>
         </div>
+
+        {/* The key numbers; a click opens the full quick stats. */}
+        <button type="button" onClick={() => setStatsOpen(true)} aria-haspopup="dialog" className="hero-stats">
+          {STATS.map((stat) => (
+            <span key={stat.label}>
+              <strong>
+                {stat.value}
+                {stat.unit && <sup>{stat.unit}</sup>}
+              </strong>
+              <small>{stat.label}</small>
+            </span>
+          ))}
+        </button>
       </div>
-      {statsOpen && <QuickStatsModal facts={hero.facts} onClose={() => setStatsOpen(false)} />}
+      <Presence show={statsOpen}>
+        <QuickStatsModal facts={hero.facts} onClose={() => setStatsOpen(false)} />
+      </Presence>
     </section>
   );
 }

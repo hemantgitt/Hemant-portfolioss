@@ -5,7 +5,7 @@ import { CaseStudyBody } from './CaseStudyBody.jsx';
 import { useModal } from '../hooks/useModal.js';
 
 /** @param {{ project: import('../data/types.js').Project, onClose: () => void }} props */
-export function CaseStudyModal({ project, onClose }) {
+export function CaseStudyModal({ closing, project, onClose }) {
   const dialogRef = useModal(true);
 
   useEffect(() => {
@@ -23,7 +23,7 @@ export function CaseStudyModal({ project, onClose }) {
   // the backdrop, making it cover only part of that ancestor's box instead
   // of the full viewport. Escaping to body sidesteps that entirely.
   return createPortal(
-    <div role="presentation" style={{ position: 'fixed', inset: 0, zIndex: 80 }}>
+    <div role="presentation" className={`case-study-root${closing ? ' is-closing' : ''}`} style={{ position: 'fixed', inset: 0, zIndex: 80 }}>
       <div
         role="dialog"
         aria-modal="true"

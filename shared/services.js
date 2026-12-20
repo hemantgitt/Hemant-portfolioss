@@ -54,14 +54,6 @@ export const SERVICES = [
     deliverables: ['WCAG 2.1 AA audit report', 'Keyboard and screen reader fixes', 'Re-test and handover notes'],
     startingFrom: '',
   },
-  {
-    id: 'dashboards',
-    icon: 'layout-panel-left',
-    title: 'Dashboards & admin panels',
-    description: 'Clear internal tools to manage your data, users and day-to-day operations.',
-    deliverables: ['Tables, filters and charts', 'Role-based screens', 'Integration with your APIs'],
-    startingFrom: '',
-  },
 ];
 
 export const SERVICE_OPTIONS = [
@@ -79,11 +71,11 @@ export const BUDGET_OPTIONS = [
 ];
 
 export const PROCESS_STEPS = [
-  { title: 'Discovery call', text: 'Your goals, users, scope and timeline.' },
-  { title: 'Design', text: 'Screens and technical plan you approve before the build.' },
-  { title: 'Build', text: 'Regular previews so you can give feedback early.' },
-  { title: 'Launch', text: 'Testing, deployment and handover.' },
-  { title: 'Support', text: 'Bug fixes and small changes after go-live.' },
+  { title: 'Discovery call', get: 'A written estimate', text: 'Your goals, users, scope and timeline.' },
+  { title: 'Design', get: 'Screens to approve', text: 'Screens and technical plan you approve before the build.' },
+  { title: 'Build', get: 'Live preview links', text: 'Regular previews so you can give feedback early.' },
+  { title: 'Launch', get: 'Your site, online', text: 'Testing, deployment and handover.' },
+  { title: 'Support', get: 'Fixes after go-live', text: 'Bug fixes and small changes after go-live.' },
 ];
 
 export const FAQS = [

@@ -8,36 +8,23 @@ export function AccessibilitySection({ reducedMotion, onOpenPanel, onReadAloud }
   const [ref, visible] = useIntersectionObserver({ reduced: reducedMotion });
   return (
     <section id="accessibility" ref={ref} aria-labelledby="a11y-h" className={visible ? 'reveal-in' : 'reveal-init'} style={{ borderTop: '1px solid var(--border)' }}>
-      <div style={{ maxWidth: 1180, margin: '0 auto', padding: 'var(--space-section) 20px' }}>
-        <SectionHeader eyebrow={a11y.eyebrow} title={a11y.title} id="a11y-h" subtitle={a11y.intro} style={{ marginBottom: 36 }} />
-        <ul className="grid-auto swipe-row info-cards info-cards-small" style={{ gap: 16 }}>
-          {a11y.practices.map((a, i) => (
-            <li key={a.title} className={`feature-card info-card${visible ? ' card-reveal-in' : ''}`} style={visible ? { animationDelay: `${i * 60}ms` } : { opacity: 0 }}>
-              <span aria-hidden="true" className="icon-chip">
-                <Icon name={a.icon} size={15} />
-              </span>
-              <h3>{a.title}</h3>
-              <p>{a.body}</p>
-            </li>
-          ))}
-        </ul>
-          <div className="feature-card a11y-tryit" style={{ padding: 22, gap: 14, alignContent: 'start', marginTop: 16 }}>
-            <h3 style={{ fontFamily: 'var(--font-h)', fontWeight: 600, fontSize: '1.05rem' }}>{a11y.tryItTitle}</h3>
-            <p style={{ fontSize: '0.87rem', lineHeight: 1.55, color: 'var(--muted)' }}>
-              Press <kbd>Tab</kbd> to walk the page — every control shows a focus ring. <kbd>Esc</kbd> closes any open dialog or panel, and focus returns to where you left it.
-            </p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-              <button type="button" onClick={onOpenPanel} className="btn btn-primary" style={{ minHeight: 44, paddingInline: 16, fontSize: '0.85rem' }}>
-                <Icon name="settings-2" size={15} />
-                Accessibility preferences
-              </button>
-              <button type="button" onClick={onReadAloud} className="btn btn-outline" style={{ minHeight: 44, paddingInline: 16, fontSize: '0.85rem' }}>
-                <Icon name="volume-2" size={15} />
-                Read the summary aloud
-              </button>
-            </div>
-            <p style={{ fontSize: '0.79rem', color: 'var(--muted)' }}>{a11y.readAloudNote}</p>
+      <div className="section-inner">
+        <div className="a11y-banner">
+          <div>
+            <SectionHeader eyebrow={a11y.eyebrow} title={a11y.title} id="a11y-h" />
+            <p>WCAG 2.1 AA is built in from the start. Try it on this page.</p>
           </div>
+          <div className="a11y-banner-actions">
+            <button type="button" onClick={onOpenPanel} className="btn btn-primary">
+              <Icon name="settings-2" size={15} />
+              Accessibility preferences
+            </button>
+            <button type="button" onClick={onReadAloud} className="btn btn-outline">
+              <Icon name="volume-2" size={15} />
+              Read the summary aloud
+            </button>
+          </div>
+        </div>
       </div>
     </section>
   );

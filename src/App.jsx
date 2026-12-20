@@ -25,6 +25,7 @@ import { useAccessibilityPreferences } from './hooks/useAccessibilityPreferences
 import { useReducedMotion } from './hooks/useReducedMotion.js';
 import { useScrollSpy } from './hooks/useScrollSpy.js';
 import nav from './data/nav.json';
+import { Presence } from './components/Presence.jsx';
 
 const SECTION_IDS = nav.map((n) => n.href.slice(1));
 
@@ -117,7 +118,8 @@ export default function App() {
     [showBackToTop, a11y.panelOpen, footerInView]
   );
 
-  const a11yPanel = a11y.panelOpen && (
+  const a11yPanel = (
+      <Presence show={a11y.panelOpen}>
         <AccessibilityPanel
           onClose={a11y.closePanel}
           isDark={isDark}
@@ -138,7 +140,8 @@ export default function App() {
           onSpeakPlay={a11y.speakPlay}
           onSpeakStop={a11y.speakStop}
         />
-      );
+      </Presence>
+    );
 
   // A direct visit/refresh on /projects/:id gets its own standalone page
   // (still with the site's header/footer, unlike a chromeless document

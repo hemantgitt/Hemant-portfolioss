@@ -25,8 +25,8 @@ function SectionHeaderBase({ eyebrow, title, id, subtitle, style, level: Heading
         style={{
           margin: 0,
           fontWeight: 600,
-          fontSize: 'clamp(1.7rem, 3.4vw, 2.3rem)',
-          letterSpacing: '-0.01em',
+          fontSize: 'clamp(2rem, 4.2vw, 3rem)',
+          letterSpacing: '-0.03em',
           lineHeight: 1.15,
         }}
       >

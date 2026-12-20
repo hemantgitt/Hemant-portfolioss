@@ -18,7 +18,7 @@ const FACT_ICONS = ['activity', 'globe', 'briefcase', 'users'];
  *
  * @param {{ facts: import('../data/types.js').HeroFact[], onClose: () => void }} props
  */
-export function QuickStatsModal({ facts, onClose }) {
+export function QuickStatsModal({ facts, onClose, closing }) {
   const dialogRef = useModal(true);
 
   useEffect(() => {
@@ -54,7 +54,7 @@ export function QuickStatsModal({ facts, onClose }) {
   return createPortal(
     <div
       role="presentation"
-      className="quick-stats-backdrop"
+      className={`quick-stats-backdrop${closing ? ' is-closing' : ''}`}
       style={{ position: 'fixed', inset: 0, zIndex: 85, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20, background: 'rgba(6,6,8,0.6)', backdropFilter: 'blur(4px)' }}
       onClick={onBackdrop}
     >

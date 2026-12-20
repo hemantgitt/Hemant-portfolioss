@@ -27,7 +27,7 @@ export function useModal(isOpen) {
     }
 
     if (lastFocusRef.current && typeof lastFocusRef.current.focus === 'function') {
-      lastFocusRef.current.focus();
+      lastFocusRef.current.focus({ preventScroll: true });
     }
     return undefined;
   }, [isOpen]);
@@ -39,7 +39,7 @@ export function useModal(isOpen) {
     () => () => {
       document.body.style.overflow = '';
       if (lastFocusRef.current && typeof lastFocusRef.current.focus === 'function') {
-        lastFocusRef.current.focus();
+        lastFocusRef.current.focus({ preventScroll: true });
       }
     },
     []

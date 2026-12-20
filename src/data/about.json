@@ -1,32 +1,59 @@
 {
   "eyebrow": "01 — About",
-  "title": "Professional summary",
-  "intro": "Senior Frontend Engineer with 6 years of experience building React.js, Next.js and TypeScript applications for automotive, healthcare, entertainment and government clients.",
-  "focus": [
-    {
-      "icon": "layout-template",
-      "label": "Frontend architecture"
-    },
+  "title": "I make React apps faster, safer and easier to use",
+  "intro": "Senior Frontend Engineer with 6 years in React, Next.js and TypeScript. I mentor engineers and use AI-assisted workflows, with every change reviewed before merge.",
+  "cards": [
     {
       "icon": "gauge",
-      "label": "Core Web Vitals"
+      "label": "Core Web Vitals",
+      "value": "2.6s",
+      "note": "Largest Contentful Paint on Sonny's Quivio",
+      "tone": "accent",
+      "wide": true,
+      "bars": [
+        {
+          "label": "Before",
+          "text": "3.8s",
+          "size": 100
+        },
+        {
+          "label": "After",
+          "text": "2.6s",
+          "size": 68
+        }
+      ]
     },
     {
       "icon": "accessibility",
-      "label": "WCAG 2.1 AA"
-    },
-    {
-      "icon": "shield-check",
-      "label": "Frontend security"
+      "label": "WCAG 2.1 AA",
+      "value": "−20%",
+      "note": "Accessibility defects on Evaria"
     },
     {
       "icon": "flask-conical",
-      "label": "Testing & quality"
+      "label": "Testing and quality",
+      "value": "90%",
+      "note": "Statement coverage on PVR INOX booking and payments"
+    },
+    {
+      "icon": "layout-template",
+      "label": "Frontend architecture",
+      "value": "Micro-frontends",
+      "note": "Multi-tenant Next.js UI and shared component modules",
+      "tone": "dark",
+      "wide": true
+    },
+    {
+      "icon": "shield-check",
+      "label": "Frontend security",
+      "value": "JWT + RBAC",
+      "note": "Authentication and role-based access in the UI"
     },
     {
       "icon": "users",
-      "label": "Code review & mentoring"
+      "label": "Code review and mentoring",
+      "value": "4",
+      "note": "Engineers mentored, with review standards adopted team-wide"
     }
-  ],
-  "detail": "I work on micro-frontends, performance and accessibility, mentor engineers, and use AI-assisted workflows to ship reliable releases."
+  ]
 }

@@ -1,6 +1,7 @@
 import site from '../data/site.json';
 import nav from '../data/nav.json';
 import { Icon } from './Icon.jsx';
+import { Logo } from './Logo.jsx';
 import { LinkedInIcon } from './LinkedInIcon.jsx';
 import { useIntersectionObserver } from '../hooks/useIntersectionObserver.js';
 
@@ -23,12 +24,22 @@ export function Footer({ reducedMotion } = {}) {
   return (
     <footer ref={ref} className="site-footer">
       <div className={`site-footer-inner ${visible ? 'reveal-in' : 'reveal-init'}`}>
+        <div className="site-footer-cta">
+          <p>Have a project in mind?</p>
+          <a href={hrefFor('#contact')} className="btn">
+            Let’s talk
+            <Icon name="arrow-down-right" size={16} />
+          </a>
+        </div>
+
         <div className="site-footer-main">
           <a href={hrefFor('#home')} className="site-footer-brand logo-scale-hover">
-            <img src="/logo-main.svg" alt="" width={34} height={34} />
+            <Logo size={40} />
             <span>
-              <strong>{site.name}</strong>
-              <small>{site.title}</small>
+              <strong>
+                {site.logoInitials}
+                <em>{site.logoTag}</em>
+              </strong>
             </span>
           </a>
 
@@ -63,7 +74,7 @@ export function Footer({ reducedMotion } = {}) {
 
         <div className="site-footer-bottom">
           <p>
-            © {year} {site.name}
+            © {year} {site.logoInitials}{site.logoTag}
           </p>
           <button type="button" onClick={scrollToTop} className="site-footer-top-btn">
             Back to top

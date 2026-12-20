@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from '../Icon.jsx';
+import { Logo } from '../Logo.jsx';
 import chatbot from '../../data/chatbot.json';
 import site from '../../data/site.json';
 import { matchIntent } from '../../utils/matchIntent.js';
 import { MapView, MAP_URL } from '../MapView.jsx';
+import { Presence } from '../Presence.jsx';
 
 const MAX_CHARS = 200;
 const REPLY_DELAY = 500;
@@ -77,6 +79,18 @@ export function ChatWidget() {
   const wasOpen = useRef(false);
 
   useEffect(() => () => clearTimeout(replyTimer.current), []);
+
+  // A press anywhere outside the panel closes it. The chat button is left out
+  // because it toggles the panel itself.
+  useEffect(() => {
+    if (!open) return undefined;
+    const onPress = (e) => {
+      if (panelRef.current?.contains(e.target) || triggerRef.current?.contains(e.target)) return;
+      setOpen(false);
+    };
+    document.addEventListener('pointerdown', onPress);
+    return () => document.removeEventListener('pointerdown', onPress);
+  }, [open]);
 
   useEffect(() => {
     const isPhone = window.matchMedia('(max-width: 640px)').matches;
@@ -155,7 +169,7 @@ export function ChatWidget() {
 
   return (
     <>
-      {!open && teaser && (
+      <Presence show={!open && teaser}>
         <div className="chat-teaser">
           <button type="button" className="chat-teaser-text" onClick={() => setOpen(true)}>
             <strong>{chatbot.teaser.title}</strong>
@@ -165,7 +179,7 @@ export function ChatWidget() {
             <Icon name="x" size={13} />
           </button>
         </div>
-      )}
+      </Presence>
       <button
         ref={triggerRef}
         type="button"
@@ -177,13 +191,19 @@ export function ChatWidget() {
       >
         <Icon name={open ? 'chevron-down' : 'message-circle'} size={24} />
       </button>
-      {open && (
-        // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- Esc and focus trap for the dialog
+      <Presence show={open}>
+        {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- Esc and focus trap for the dialog */}
         <div ref={panelRef} className="chat-panel" role="dialog" aria-modal="true" aria-labelledby="chat-title" onKeyDown={onKeyDown}>
           <div className="chat-header">
-            <div>
-              <p id="chat-title">Hemant Jha</p>
-              <p className="chat-subtitle">Instant answers</p>
+            <div className="chat-brand">
+              <Logo size={40} />
+              <div>
+                <p id="chat-title">
+                  {site.logoInitials}
+                  {site.logoTag}
+                </p>
+                <p className="chat-subtitle">Instant answers</p>
+              </div>
             </div>
             <button ref={closeRef} type="button" className="icon-btn" onClick={() => setOpen(false)} aria-label="Close chat">
               <Icon name="x" size={16} />
@@ -247,7 +267,7 @@ export function ChatWidget() {
           </form>
           <p className="chat-note">Automated answers</p>
         </div>
-      )}
+      </Presence>
     </>
   );
 }
