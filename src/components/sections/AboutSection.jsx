@@ -14,19 +14,34 @@ export function AboutSection({ reducedMotion }) {
       className={visible ? 'reveal-in' : 'reveal-init'}
       style={{ borderTop: '1px solid var(--border)' }}
     >
-      <div className="section-inner about-wrap">
-        <div>
+      <div className="section-inner">
+        <div className="about-head">
           <SectionHeader eyebrow={about.eyebrow} title={about.title} id="about-h" />
           <p className="about-intro">{about.intro}</p>
-          <p className="about-detail">{about.detail}</p>
         </div>
-        <ul className="about-focus">
-          {about.focus.map((f, i) => (
-            <li key={f.label} className={`feature-card${visible ? ' card-reveal-in' : ''}`} style={visible ? { animationDelay: `${i * 60}ms` } : { opacity: 0 }}>
-              <span aria-hidden="true" className="icon-chip">
-                <Icon name={f.icon} size={16} />
-              </span>
-              <span>{f.label}</span>
+        <ul className="about-bento">
+          {about.cards.map((card, i) => (
+            <li
+              key={card.label}
+              className={`about-card${card.tone ? ` about-card-${card.tone}` : ''}${card.wide ? ' about-card-wide' : ''}${visible ? ' card-reveal-in' : ''}`}
+              style={visible ? { animationDelay: `${i * 60}ms` } : { opacity: 0 }}
+            >
+              <h3>
+                <Icon name={card.icon} size={16} />
+                {card.label}
+              </h3>
+              <p className="about-value">{card.value}</p>
+              <p className="about-note">{card.note}</p>
+              {card.bars && (
+                <dl className="about-bars">
+                  {card.bars.map((bar) => (
+                    <div key={bar.label}>
+                      <dt>{bar.label}</dt>
+                      <dd style={{ width: `${bar.size}%` }}>{bar.text}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
             </li>
           ))}
         </ul>

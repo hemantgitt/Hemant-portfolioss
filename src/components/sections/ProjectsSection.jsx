@@ -4,6 +4,7 @@ import { SectionHeader } from '../SectionHeader.jsx';
 import { ProjectCard } from '../ProjectCard.jsx';
 import { CaseStudyModal } from '../CaseStudyModal.jsx';
 import { useIntersectionObserver } from '../../hooks/useIntersectionObserver.js';
+import { Presence } from '../Presence.jsx';
 
 export function ProjectsSection({ reducedMotion }) {
   const [ref, visible] = useIntersectionObserver({ reduced: reducedMotion });
@@ -40,7 +41,7 @@ export function ProjectsSection({ reducedMotion }) {
           ))}
         </ul>
       </div>
-      {current && <CaseStudyModal project={current} onClose={closeProject} />}
+      <Presence show={Boolean(current)}>{current && <CaseStudyModal project={current} onClose={closeProject} />}</Presence>
     </section>
   );
 }

@@ -2,9 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import nav from '../data/nav.json';
 import site from '../data/site.json';
 import { Icon } from './Icon.jsx';
+import { Logo } from './Logo.jsx';
 import { useReducedMotion } from '../hooks/useReducedMotion.js';
 import { useModal } from '../hooks/useModal.js';
 import { NAV_SUPPRESS_MS } from '../constants/config.js';
+import { Presence } from './Presence.jsx';
 
 const ACCENT_SWATCHES = [
   { key: 'purple', label: 'Purple', color: '#6e5bf0' },
@@ -37,27 +39,6 @@ export function Header({ active, onNavigate, isDark, onToggleTheme, accent = 'pu
   const [appearanceOpen, setAppearanceOpen] = useState(false);
   const appearanceRef = useRef(null);
   const appearanceTriggerRef = useRef(null);
-  const navListRef = useRef(null);
-  const navLinkRefs = useRef({});
-  const [navIndicator, setNavIndicator] = useState({ left: 0, width: 0, opacity: 0 });
-
-  useEffect(() => {
-    const measure = () => {
-      const listEl = navListRef.current;
-      const activeEl = navLinkRefs.current[active];
-      if (!listEl || !activeEl) {
-        setNavIndicator((s) => ({ ...s, opacity: 0 }));
-        return;
-      }
-      const listRect = listEl.getBoundingClientRect();
-      const activeRect = activeEl.getBoundingClientRect();
-      setNavIndicator({ left: activeRect.left - listRect.left, width: activeRect.width, opacity: 1 });
-    };
-    measure();
-    window.addEventListener('resize', measure);
-    return () => window.removeEventListener('resize', measure);
-  }, [active]);
-
   useEffect(() => {
     if (!appearanceOpen) return undefined;
     const onDocClick = (e) => {
@@ -104,14 +85,10 @@ export function Header({ active, onNavigate, isDark, onToggleTheme, accent = 'pu
   };
 
   return (
-    <header className="site-header" style={{ position: 'sticky', top: 0, zIndex: 60, padding: '14px 20px 0' }}>
+    <header className="site-header" style={{ position: 'sticky', top: 0, zIndex: 60, padding: '0 20px' }}>
       <div
         className="header-bar"
-        style={{
-          maxWidth: 1180, margin: '0 auto', display: 'flex', alignItems: 'center', gap: 16,
-          background: 'color-mix(in srgb, var(--bg) 72%, transparent)', backdropFilter: 'blur(16px)',
-          border: '1px solid var(--border)', borderRadius: 16, padding: '10px 10px 10px 18px',
-        }}
+        style={{ maxWidth: 1140, margin: '0 auto', display: 'flex', alignItems: 'center', gap: 16, padding: '14px 0' }}
       >
         <a
           href={onStandalonePage ? '/#home' : '#home'}
@@ -119,29 +96,18 @@ export function Header({ active, onNavigate, isDark, onToggleTheme, accent = 'pu
           className="logo-scale-hover"
           style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none', color: 'var(--text)', marginRight: 'auto', lineHeight: 1.3 }}
         >
-          <img src="/logo-main.svg" alt="" width={36} height={36} style={{ display: 'block', flex: 'none' }} />
-          <span className="header-name" style={{ fontFamily: 'var(--font-h)', fontWeight: 700, fontSize: '1rem', letterSpacing: '-0.01em' }}>
-            {site.logoInitials}{' '}
-            <span style={{ color: 'var(--accent-text, var(--accent))', fontSize: '0.68rem', fontWeight: 600, letterSpacing: '0.06em', whiteSpace: 'nowrap' }}>{site.logoTag}</span>
+          <Logo size={36} />
+          <span className="header-name" style={{ fontFamily: 'var(--font-h)', fontWeight: 700, fontSize: '1.12rem', letterSpacing: '-0.02em', whiteSpace: 'nowrap' }}>
+            {site.logoInitials}
+            <span style={{ color: 'var(--accent-text, var(--accent))' }}>{site.logoTag}</span>
           </span>
         </a>
 
-        <nav className="desk-only" aria-label="Primary">
-          <ul ref={navListRef} className="nav-list" style={{ position: 'relative', display: 'flex', flexWrap: 'wrap', paddingBottom: 8 }}>
-            <span
-              aria-hidden="true"
-              style={{
-                position: 'absolute', bottom: 0, height: 2, borderRadius: 999, background: 'var(--accent)',
-                left: navIndicator.left, width: navIndicator.width, opacity: navIndicator.opacity,
-                transition: 'left 0.3s cubic-bezier(0.16,1,0.3,1), width 0.3s cubic-bezier(0.16,1,0.3,1), opacity 0.2s',
-              }}
-            />
+        <nav className="desk-only" aria-label="Primary" style={{ marginRight: 'auto' }}>
+          <ul className="nav-list">
             {nav.map((item) => (
               <li key={item.href}>
                 <a
-                  ref={(el) => {
-                    navLinkRefs.current[item.href.slice(1)] = el;
-                  }}
                   href={hrefFor(item.href)}
                   onClick={(e) => handleNavClick(e, item.href)}
                   aria-current={active === item.href.slice(1) ? 'true' : undefined}
@@ -162,87 +128,50 @@ export function Header({ active, onNavigate, isDark, onToggleTheme, accent = 'pu
               type="button"
               aria-haspopup="dialog"
               aria-expanded={appearanceOpen}
-              aria-label="Appearance settings (theme and accent color)"
-              title="Appearance"
+              aria-label="Theme and color settings"
+              title="Change theme and color"
               onClick={() => setAppearanceOpen((v) => !v)}
-              className="icon-btn"
+              className="icon-btn theme-btn"
             >
-              <Icon name="settings-2" size={16} />
+              <Icon name="palette" size={16} />
+              <span className="theme-btn-label">Theme</span>
             </button>
-            {appearanceOpen && (
-              <div
-                ref={appearanceRef}
-                role="dialog"
-                aria-label="Appearance settings"
-                style={{
-                  position: 'absolute', top: 'calc(100% + 8px)', right: 0, zIndex: 80, width: 'min(220px, calc(100vw - 40px))',
-                  background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 12,
-                  boxShadow: 'var(--shadow-lg)', padding: 14, display: 'grid', gap: 12,
-                }}
-              >
-                <div>
-                  <p style={{ fontSize: '0.72rem', letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--muted)', margin: '0 0 8px' }}>Theme</p>
-                  <div style={{ display: 'flex', gap: 6 }}>
-                    <button
-                      type="button"
-                      aria-pressed={!isDark}
-                      onClick={() => isDark && onToggleTheme()}
-                      style={{
-                        display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, flex: 1, minHeight: 38, borderRadius: 8, cursor: 'pointer',
-                        fontFamily: 'var(--font-h)', fontWeight: 500, fontSize: '0.82rem',
-                        border: `1px solid ${!isDark ? 'var(--accent)' : 'var(--border)'}`,
-                        background: !isDark ? 'var(--accent)' : 'transparent',
-                        color: !isDark ? 'var(--accent-contrast)' : 'var(--text)',
-                      }}
-                    >
+            <Presence show={appearanceOpen}>
+              <div ref={appearanceRef} role="dialog" aria-label="Appearance settings" className="appearance-pop">
+                <div className="a11y-group">
+                  <h3>Theme</h3>
+                  <div className="appearance-row">
+                    <button type="button" aria-pressed={!isDark} onClick={() => isDark && onToggleTheme()} className="a11y-size">
                       <Icon name="sun" size={14} />
                       Light
                     </button>
-                    <button
-                      type="button"
-                      aria-pressed={isDark}
-                      onClick={() => !isDark && onToggleTheme()}
-                      style={{
-                        display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, flex: 1, minHeight: 38, borderRadius: 8, cursor: 'pointer',
-                        fontFamily: 'var(--font-h)', fontWeight: 500, fontSize: '0.82rem',
-                        border: `1px solid ${isDark ? 'var(--accent)' : 'var(--border)'}`,
-                        background: isDark ? 'var(--accent)' : 'transparent',
-                        color: isDark ? 'var(--accent-contrast)' : 'var(--text)',
-                      }}
-                    >
+                    <button type="button" aria-pressed={isDark} onClick={() => !isDark && onToggleTheme()} className="a11y-size">
                       <Icon name="moon" size={14} />
                       Dark
                     </button>
                   </div>
                 </div>
-                <div>
-                  <p style={{ fontSize: '0.72rem', letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--muted)', margin: '0 0 8px' }}>Accent color</p>
-                  <div style={{ display: 'flex', gap: 6 }}>
-                    {ACCENT_SWATCHES.map((a) => {
-                      const active = accent === a.key;
-                      return (
-                        <button
-                          key={a.key}
-                          type="button"
-                          aria-pressed={active}
-                          aria-label={a.label}
-                          title={a.label}
-                          onClick={() => pickAccent(a.key)}
-                          style={{
-                            display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 38, width: 38, borderRadius: 8, cursor: 'pointer',
-                            border: `1px solid ${active ? a.color : 'var(--border)'}`,
-                            background: 'transparent',
-                            boxShadow: active ? `0 0 0 2px color-mix(in srgb, ${a.color} 35%, transparent)` : 'none',
-                          }}
-                        >
-                          <span aria-hidden="true" style={{ width: 16, height: 16, borderRadius: '50%', background: a.color }} />
-                        </button>
-                      );
-                    })}
+                <div className="a11y-group">
+                  <h3>Accent color</h3>
+                  <div className="appearance-row">
+                    {ACCENT_SWATCHES.map((a) => (
+                      <button
+                        key={a.key}
+                        type="button"
+                        aria-pressed={accent === a.key}
+                        aria-label={a.label}
+                        title={a.label}
+                        onClick={() => pickAccent(a.key)}
+                        className="a11y-swatch"
+                        style={{ '--swatch': a.color }}
+                      >
+                        <span aria-hidden="true" />
+                      </button>
+                    ))}
                   </div>
                 </div>
               </div>
-            )}
+            </Presence>
           </div>
           <button
             type="button"
@@ -255,9 +184,8 @@ export function Header({ active, onNavigate, isDark, onToggleTheme, accent = 'pu
           >
             <Icon name="accessibility" size={16} />
           </button>
-          <a className="btn btn-outline desk-flex header-resume" href={site.resumeUrl} download={site.resumeDownloadName} aria-label="Download resume">
-            <Icon name="download" size={14} />
-            <span className="header-resume-label">Resume</span>
+          <a className="icon-btn desk-flex header-resume" href={site.resumeUrl} download={site.resumeDownloadName} aria-label="Download resume" title="Download resume">
+            <Icon name="download" size={16} />
           </a>
           <a className="btn btn-primary header-hire" href={hrefFor('#contact')} onClick={(e) => handleNavClick(e, '#contact')}>
             Hire Me

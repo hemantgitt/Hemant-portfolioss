@@ -45,7 +45,7 @@
 // again on the next deploy (a byte-identical sw.js is never re-fetched or
 // re-installed by the browser) -- bump it whenever this file OR the set of
 // files it needs to precache changes.
-const CACHE_NAME = 'hjha-portfolio-v17';
+const CACHE_NAME = 'hjha-portfolio-v18';
 const APP_SHELL = ['/', '/index.html', '/manifest.webmanifest', '/favicon.svg', '/offline.html'];
 // Cached separately from APP_SHELL (not with cache.addAll, which fails the
 // *entire* install atomically if even one URL 404s) — the filename has a

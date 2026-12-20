@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { SERVICES, PROCESS_STEPS, FAQS } from '../../../shared/services.js';
 import { SectionHeader } from '../SectionHeader.jsx';
 import { Icon } from '../Icon.jsx';
@@ -9,6 +10,7 @@ import { selectService } from '../../utils/selectService.js';
 export function ServicesSection({ reducedMotion, isPage = false }) {
   const [ref, visible] = useIntersectionObserver({ reduced: reducedMotion, threshold: 0.01 });
   const [stepsRef, stepsVisible] = useIntersectionObserver({ reduced: reducedMotion, threshold: 0.3 });
+  const [openFaq, setOpenFaq] = useState(0); // one answer open at a time; -1 = none
   const Heading = isPage ? 'h2' : 'h3'; // the page title is the h1 on /services
   return (
     <section id="services" ref={ref} aria-labelledby="services-h" data-readable="Services" className={visible ? 'reveal-in' : 'reveal-init'} style={{ borderTop: isPage ? 'none' : '1px solid var(--border)' }}>
@@ -31,15 +33,17 @@ export function ServicesSection({ reducedMotion, isPage = false }) {
               {s.badge && <span className="service-badge">{s.badge}</span>}
               <Heading>{s.title}</Heading>
               <p className="service-desc">{s.description}</p>
-              <ul className="service-deliverables">
-                {s.deliverables.map((d) => (
-                  <li key={d}>
-                    <Icon name="check" size={14} />
-                    {d}
-                  </li>
-                ))}
-              </ul>
-              <p className="service-price">{s.startingFrom ? `Starting from ₹${s.startingFrom}` : 'Contact for pricing'}</p>
+              {isPage && (
+                <ul className="service-deliverables">
+                  {s.deliverables.map((d) => (
+                    <li key={d}>
+                      <Icon name="check" size={14} />
+                      {d}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {isPage && <p className="service-price">{s.startingFrom ? `Starting from ₹${s.startingFrom}` : 'Contact for pricing'}</p>}
               <a
                 href={`/?service=${s.id}#contact`}
                 className="btn btn-outline service-cta"
@@ -53,28 +57,53 @@ export function ServicesSection({ reducedMotion, isPage = false }) {
           ))}
         </ul>
 
-        <Heading className="services-subhead">How I work</Heading>
-        <ol ref={stepsRef} className={`process-strip swipe-row${stepsVisible ? ' is-in' : ''}`}>
-          {PROCESS_STEPS.map((step, i) => (
-            <li key={step.title} style={{ '--i': i }}>
-              <span aria-hidden="true" className="process-number">{i + 1}</span>
-              <strong>{step.title}</strong>
-              <p>{step.text}</p>
-            </li>
-          ))}
-        </ol>
+        <div className="process">
+          <div className="process-head">
+            <Heading>How a project runs</Heading>
+            <p>Five steps from your first message to a live site. You see and approve the work along the way.</p>
+          </div>
+          <ol ref={stepsRef} className={`process-strip${stepsVisible ? ' is-in' : ''}`}>
+            {PROCESS_STEPS.map((step, i) => (
+              <li key={step.title} style={{ '--i': i }}>
+                <span aria-hidden="true" className="process-number">{i + 1}</span>
+                <strong>{step.title}</strong>
+                <p>{step.text}</p>
+                <p className="process-get">
+                  <Icon name="check" size={14} />
+                  <span className="sr-only">You get: </span>
+                  {step.get}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
 
-        <Heading className="services-subhead">Common questions</Heading>
-        <div className="faq">
-          {FAQS.map((f) => (
-            <details key={f.q}>
-              <summary>
-                {f.q}
-                <Icon name="chevron-down" size={16} />
-              </summary>
-              <p>{f.a}</p>
-            </details>
-          ))}
+        <div className="faq-wrap">
+          <div className="faq-aside">
+            <Heading>Common questions</Heading>
+            <p>Not answered here? Tell me about your project and ask me directly.</p>
+            <a href="/#contact" className="btn">
+              Ask a question
+              <Icon name="arrow-down-right" size={15} />
+            </a>
+          </div>
+          <div className="faq-list">
+            {FAQS.map((f, i) => (
+              <div key={f.q} className={`faq-item${openFaq === i ? ' is-open' : ''}`}>
+                <button type="button" id={`faq-q${i}`} aria-expanded={openFaq === i} aria-controls={`faq-a${i}`} onClick={() => setOpenFaq(openFaq === i ? -1 : i)}>
+                  {f.q}
+                  <span aria-hidden="true">
+                    <Icon name="chevron-down" size={18} />
+                  </span>
+                </button>
+                <div id={`faq-a${i}`} role="region" aria-labelledby={`faq-q${i}`} className="faq-answer">
+                  <div>
+                    <p>{f.a}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

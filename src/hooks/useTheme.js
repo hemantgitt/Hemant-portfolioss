@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { PREFS_STORAGE_KEY } from '../constants/config.js';
+import { themeTransition } from '../utils/themeTransition.js';
 
 function readStoredPrefs() {
   try {
@@ -40,7 +41,7 @@ export function useTheme(defaultTheme = 'dark') {
   }, [theme]);
 
   const toggleTheme = useCallback(() => {
-    setTheme((t) => (t === 'dark' ? 'light' : 'dark'));
+    themeTransition(() => setTheme((t) => (t === 'dark' ? 'light' : 'dark')));
   }, []);
 
   return { theme, setTheme, toggleTheme, isDark: theme === 'dark' };

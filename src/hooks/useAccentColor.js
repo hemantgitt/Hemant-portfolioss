@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { PREFS_STORAGE_KEY } from '../constants/config.js';
+import { themeTransition } from '../utils/themeTransition.js';
 
 function readStoredPrefs() {
   try {
@@ -40,7 +41,7 @@ export function useAccentColor(defaultAccent = 'purple') {
   }, [accent]);
 
   const setAccentColor = useCallback((next) => {
-    setAccent(next);
+    themeTransition(() => setAccent(next));
   }, []);
 
   return { accent, setAccent: setAccentColor };
