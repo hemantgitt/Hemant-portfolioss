@@ -60,34 +60,24 @@ Every other section works the same way — edit the matching JSON file under
 Services, prices, budget ranges, process steps and FAQ all live in
 `shared/services.js`. Set a service's `startingFrom` to show a price.
 
-## Environment variables
+## Contact form
 
-Copy `.env.example` to `.env.local` for local use and add the same values in
-Vercel (Project → Settings → Environment Variables), then redeploy.
+Sent through [Web3Forms](https://web3forms.com), with no server or environment
+variable. Create an access key with the email that should receive messages and
+paste it into `web3formsKey` in `src/data/site.json` (the key is meant to be
+public). While it is empty, the form opens the visitor's email app instead.
 
-| Variable | Needed for | Notes |
-|---|---|---|
-| `RESEND_API_KEY` | contact form, chatbot leads | from resend.com |
-| `CONTACT_TO_EMAIL` | contact form, chatbot leads | `MY_EMAIL` still works as a fallback |
-| `ANTHROPIC_API_KEY` | chatbot | server side only |
-| `CHATBOT_MODEL` | optional | default `claude-haiku-5-5`; `claude-opus-5-5` is more capable but costs much more |
+## Chat widget
 
-Emails are sent from `onboarding@resend.dev`, which only delivers to the email
-address of your own Resend account. To use another recipient, verify a domain in
-Resend and change `from` in `api/_lib/mail.js`.
-
-## Chatbot
-
-Edit what it knows in `src/content/chatbot-knowledge.js`. Limits: 500
-characters per message, 10 messages per minute and 60 per day per IP, 2 leads
-per hour per IP. These limits are in memory, per serverless instance, so also set
-a monthly spend limit in the Claude Console.
+A free, rule-based FAQ bot: no AI and no API cost. Add or edit questions in
+`src/data/chatbot.json` (`keywords` are matched as whole words; `answer` is the
+heading line and `points` the bullets under it; `lead: true` shows an "Email Hemant" button).
+Its answers are separate from `shared/services.js`, so update both.
 
 ## Commands
 
 ```
-npm run dev       # local dev server (frontend only)
-npx vercel dev    # frontend + /api routes (contact form, chatbot)
+npm run dev       # local dev server
 npm run build     # production build (outputs to dist/)
 npm run preview   # serve the production build locally
 npm run lint      # ESLint (flat config, React + hooks + jsx-a11y rules)

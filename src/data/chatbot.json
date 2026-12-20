@@ -1,0 +1,252 @@
+{
+  "greeting": {
+    "answer": "Hi! Ask me about Hemant's:",
+    "points": [
+      "Skills and experience",
+      "Projects",
+      "Services",
+      "Availability"
+    ]
+  },
+  "fallback": {
+    "answer": "Sorry, I don't have an answer for that. You can:",
+    "points": [
+      "Try one of the buttons below",
+      "Use the contact form"
+    ]
+  },
+  "chips": [
+    {
+      "label": "What services do you offer?"
+    },
+    {
+      "label": "See projects",
+      "href": "#projects"
+    },
+    {
+      "label": "Your availability?"
+    },
+    {
+      "label": "Contact Hemant",
+      "href": "#contact"
+    }
+  ],
+  "intents": [
+    {
+      "id": "hire",
+      "lead": true,
+      "keywords": [
+        "hire",
+        "hiring",
+        "quote",
+        "work with you",
+        "work together",
+        "need a website",
+        "need an app",
+        "build me",
+        "website banwani",
+        "website banana",
+        "kaam karwana"
+      ],
+      "answer": "Great! To get started:",
+      "points": [
+        "Email Hemant with the button below",
+        "Or WhatsApp +91-8700858191",
+        "Share what you need built"
+      ]
+    },
+    {
+      "id": "services",
+      "keywords": [
+        "service",
+        "services",
+        "offer",
+        "what do you do",
+        "help with",
+        "kya karte"
+      ],
+      "answer": "Hemant offers:",
+      "points": [
+        "Frontend development (React / Next.js)",
+        "Performance optimisation",
+        "Accessibility audits and fixes (WCAG 2.1 AA)",
+        "AI chatbot integration",
+        "Dashboards and admin panels"
+      ]
+    },
+    {
+      "id": "price",
+      "keywords": [
+        "price",
+        "pricing",
+        "cost",
+        "rate",
+        "charge",
+        "charges",
+        "budget",
+        "fees",
+        "kitna",
+        "paisa"
+      ],
+      "answer": "About pricing:",
+      "points": [
+        "It depends on the scope",
+        "Send your details through the contact form",
+        "Hemant will reply with a quote"
+      ]
+    },
+    {
+      "id": "timeline",
+      "keywords": [
+        "how long",
+        "timeline",
+        "deadline",
+        "delivery",
+        "kitna time",
+        "kitne din"
+      ],
+      "answer": "About timelines:",
+      "points": [
+        "It depends on the scope",
+        "A discovery call comes first",
+        "You get a written estimate with milestones before work starts"
+      ]
+    },
+    {
+      "id": "support",
+      "keywords": [
+        "support",
+        "maintenance",
+        "hosting",
+        "revision",
+        "revisions",
+        "after launch"
+      ],
+      "answer": "Support and delivery:",
+      "points": [
+        "Revision rounds are agreed in the quote",
+        "So is the support window after launch",
+        "Deployment to Vercel or your existing host",
+        "Hosting and domain costs are paid by you"
+      ]
+    },
+    {
+      "id": "availability",
+      "keywords": [
+        "availability",
+        "available",
+        "free",
+        "start",
+        "join",
+        "notice period",
+        "open to"
+      ],
+      "answer": "Hemant is open to:",
+      "points": [
+        "Senior frontend roles",
+        "Freelance projects",
+        "For start dates, get in touch directly"
+      ]
+    },
+    {
+      "id": "experience",
+      "keywords": [
+        "experience",
+        "years",
+        "background",
+        "company",
+        "appinventiv",
+        "who is",
+        "about you",
+        "about hemant"
+      ],
+      "answer": "About Hemant:",
+      "points": [
+        "Senior Software Engineer (Frontend)",
+        "6 years of production React and Next.js work",
+        "Automotive, healthcare, entertainment and government platforms",
+        "Based in Delhi"
+      ]
+    },
+    {
+      "id": "skills",
+      "keywords": [
+        "skill",
+        "skills",
+        "tech",
+        "stack",
+        "react",
+        "next",
+        "typescript",
+        "javascript",
+        "testing",
+        "accessibility",
+        "performance"
+      ],
+      "answer": "Main skills:",
+      "points": [
+        "React, Next.js and TypeScript",
+        "Frontend architecture",
+        "Performance (Core Web Vitals)",
+        "Accessibility (WCAG 2.1 AA)",
+        "API integration, security and testing"
+      ]
+    },
+    {
+      "id": "projects",
+      "keywords": [
+        "project",
+        "projects",
+        "portfolio",
+        "case study",
+        "work samples"
+      ],
+      "answer": "To see Hemant's work:",
+      "points": [
+        "Open the Projects section",
+        "Use the \"See projects\" button below"
+      ]
+    },
+    {
+      "id": "resume",
+      "keywords": [
+        "resume",
+        "cv"
+      ],
+      "answer": "To download the resume:",
+      "points": [
+        "On desktop: Resume button in the header",
+        "On mobile: open the menu"
+      ]
+    },
+    {
+      "id": "contact",
+      "keywords": [
+        "contact",
+        "email",
+        "phone",
+        "number",
+        "whatsapp",
+        "linkedin",
+        "reach",
+        "call"
+      ],
+      "answer": "Contact Hemant:",
+      "points": [
+        "Email: hemantjha215@gmail.com",
+        "Phone / WhatsApp: +91-8700858191",
+        "Or use the contact form"
+      ]
+    },
+    {
+      "id": "greeting",
+      "keywords": [
+        "hi",
+        "hello",
+        "hey",
+        "namaste"
+      ],
+      "answer": "Hello! What would you like to know about Hemant?"
+    }
+  ]
+}
