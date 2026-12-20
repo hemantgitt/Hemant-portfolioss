@@ -1,9 +1,9 @@
 import { memo } from 'react';
 
 /**
- * @param {{ eyebrow: string, title: string, id: string, subtitle?: string, style?: object }} props
+ * @param {{ eyebrow: string, title: string, id: string, subtitle?: string, style?: object, level?: 'h1'|'h2' }} props
  */
-function SectionHeaderBase({ eyebrow, title, id, subtitle, style }) {
+function SectionHeaderBase({ eyebrow, title, id, subtitle, style, level: Heading = 'h2' }) {
   return (
     <div style={{ marginBottom: 10, ...style }}>
       <p
@@ -12,14 +12,14 @@ function SectionHeaderBase({ eyebrow, title, id, subtitle, style }) {
           fontSize: '0.76rem',
           letterSpacing: '0.08em',
           textTransform: 'uppercase',
-          color: 'var(--accent)',
+          color: 'var(--accent-text, var(--accent))',
           fontFamily: 'var(--font-h)',
           fontWeight: 600,
         }}
       >
         {eyebrow}
       </p>
-      <h2
+      <Heading
         id={id}
         className="font-display"
         style={{
@@ -31,7 +31,7 @@ function SectionHeaderBase({ eyebrow, title, id, subtitle, style }) {
         }}
       >
         {title}
-      </h2>
+      </Heading>
       {subtitle ? (
         <p style={{ margin: '12px 0 0', maxWidth: '66ch', lineHeight: 1.6, color: 'var(--muted)' }}>{subtitle}</p>
       ) : null}

@@ -16,6 +16,8 @@ import { EducationSection } from './components/sections/EducationSection.jsx';
 import { ContactSection } from './components/sections/ContactSection.jsx';
 import { Footer } from './components/Footer.jsx';
 import { ProjectPage } from './components/ProjectPage.jsx';
+import { ServicesSection } from './components/sections/ServicesSection.jsx';
+import { ChatWidget } from './components/chat/ChatWidget.jsx';
 import { useTheme } from './hooks/useTheme.js';
 import { useServiceWorkerUpdate } from './hooks/useServiceWorkerUpdate.js';
 import { useAccentColor } from './hooks/useAccentColor.js';
@@ -36,6 +38,8 @@ function getInitialProjectRouteId() {
   const match = window.location.pathname.match(/^\/projects\/([^/]+)/);
   return match ? match[1] : null;
 }
+
+const isServicesPage = typeof window !== 'undefined' && /^\/services\/?$/.test(window.location.pathname);
 
 export default function App() {
   const { isDark, toggleTheme } = useTheme('dark');
@@ -70,6 +74,25 @@ export default function App() {
     return () => observer.disconnect();
   }, []);
 
+  // The page is rendered by JS, so jump to a #section from the URL once it exists.
+  useEffect(() => {
+    if (window.location.hash.length < 2) return undefined;
+    const jump = () => document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+    // Again after load: late fonts and images can move the target.
+    const timer = setTimeout(jump, 0);
+    window.addEventListener('load', jump, { once: true });
+    document.fonts?.ready.then(jump);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('load', jump);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!isServicesPage) return;
+    document.title = 'Freelance React & Next.js Services | Hemant Kumar Jha';
+  }, []);
+
   const handleNavigate = useCallback(
     (id, suppressMs) => {
       suppress(suppressMs);
@@ -94,15 +117,38 @@ export default function App() {
     [showBackToTop, a11y.panelOpen, footerInView]
   );
 
+  const a11yPanel = a11y.panelOpen && (
+        <AccessibilityPanel
+          onClose={a11y.closePanel}
+          isDark={isDark}
+          onToggleTheme={toggleTheme}
+          accent={accent}
+          onSetAccent={setAccent}
+          contrast={a11y.contrast}
+          onToggleContrast={a11y.toggleContrast}
+          motionOff={a11y.motionOff}
+          onToggleMotion={a11y.toggleMotion}
+          fontScale={a11y.fontScale}
+          onSetFontScale={a11y.setFontScale}
+          readable={a11y.readable}
+          readTarget={a11y.readTarget}
+          onSetReadTarget={a11y.setReadTarget}
+          speak={a11y.speak}
+          speakStatus={a11y.speakStatus}
+          onSpeakPlay={a11y.speakPlay}
+          onSpeakStop={a11y.speakStop}
+        />
+      );
+
   // A direct visit/refresh on /projects/:id gets its own standalone page
   // (still with the site's header/footer, unlike a chromeless document
   // view) instead of the full homepage underneath -- see
   // getInitialProjectRouteId above.
-  if (projectRouteId) {
+  if (projectRouteId || isServicesPage) {
     return (
       <div style={{ minHeight: '100vh', background: 'var(--bg)', color: 'var(--text)', fontFamily: 'var(--font-b)', display: 'flex', flexDirection: 'column' }}>
         <Header
-          active="projects"
+          active={isServicesPage ? 'services' : 'projects'}
           onNavigate={handleNavigate}
           isDark={isDark}
           onToggleTheme={toggleTheme}
@@ -111,8 +157,16 @@ export default function App() {
           onOpenA11yPanel={a11y.openPanel}
           panelOpen={a11y.panelOpen}
         />
-        <ProjectPage projectId={projectRouteId} />
+        {isServicesPage ? (
+          <main id="main" style={{ flex: 1 }}>
+            <ServicesSection reducedMotion={reducedMotion} isPage />
+          </main>
+        ) : (
+          <ProjectPage projectId={projectRouteId} />
+        )}
         <Footer reducedMotion={reducedMotion} />
+        <ChatWidget />
+        {a11yPanel}
       </div>
     );
   }
@@ -140,8 +194,9 @@ export default function App() {
         <Hero />
         <AboutSection reducedMotion={reducedMotion} />
         <SkillsSection reducedMotion={reducedMotion} />
-        <ExperienceSection reducedMotion={reducedMotion} />
         <ProjectsSection reducedMotion={reducedMotion} />
+        <ServicesSection reducedMotion={reducedMotion} />
+        <ExperienceSection reducedMotion={reducedMotion} />
         <ImpactSection reducedMotion={reducedMotion} />
         <AccessibilitySection reducedMotion={reducedMotion} onOpenPanel={a11y.openPanel} onReadAloud={handleReadAloudFromAccessibility} />
         <EngineeringSection reducedMotion={reducedMotion} />
@@ -157,28 +212,8 @@ export default function App() {
 
       {updateAvailable && <UpdateBanner onRefresh={applyUpdate} />}
 
-      {a11y.panelOpen && (
-        <AccessibilityPanel
-          onClose={a11y.closePanel}
-          isDark={isDark}
-          onToggleTheme={toggleTheme}
-          accent={accent}
-          onSetAccent={setAccent}
-          contrast={a11y.contrast}
-          onToggleContrast={a11y.toggleContrast}
-          motionOff={a11y.motionOff}
-          onToggleMotion={a11y.toggleMotion}
-          fontScale={a11y.fontScale}
-          onSetFontScale={a11y.setFontScale}
-          readable={a11y.readable}
-          readTarget={a11y.readTarget}
-          onSetReadTarget={a11y.setReadTarget}
-          speak={a11y.speak}
-          speakStatus={a11y.speakStatus}
-          onSpeakPlay={a11y.speakPlay}
-          onSpeakStop={a11y.speakStop}
-        />
-      )}
+      {a11yPanel}
+      <ChatWidget />
     </div>
   );
 }

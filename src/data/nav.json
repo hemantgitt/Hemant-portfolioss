@@ -1,10 +1,7 @@
 [
   { "label": "Home", "href": "#home" },
-  { "label": "About", "href": "#about" },
-  { "label": "Skills", "href": "#skills" },
-  { "label": "Experience", "href": "#experience" },
   { "label": "Projects", "href": "#projects" },
-  { "label": "Impact", "href": "#impact" },
-  { "label": "Accessibility", "href": "#accessibility" },
+  { "label": "Services", "href": "#services", "highlight": true },
+  { "label": "Experience", "href": "#experience" },
   { "label": "Contact", "href": "#contact" }
 ]

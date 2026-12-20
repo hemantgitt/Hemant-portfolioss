@@ -51,10 +51,43 @@ Projects section and case-study modal both read from this file.
 Every other section works the same way — edit the matching JSON file under
 `src/data/` (`experience.json`, `skills.json`, `impact.json`, etc.).
 
+## Pages
+
+- `/` — single-page portfolio
+- `/services` — freelance services, process and FAQ (static SEO HTML generated at build)
+- `/projects/:id` — case studies
+
+Services, prices, budget ranges, process steps and FAQ all live in
+`shared/services.js`. Set a service's `startingFrom` to show a price.
+
+## Environment variables
+
+Copy `.env.example` to `.env.local` for local use and add the same values in
+Vercel (Project → Settings → Environment Variables), then redeploy.
+
+| Variable | Needed for | Notes |
+|---|---|---|
+| `RESEND_API_KEY` | contact form, chatbot leads | from resend.com |
+| `CONTACT_TO_EMAIL` | contact form, chatbot leads | `MY_EMAIL` still works as a fallback |
+| `ANTHROPIC_API_KEY` | chatbot | server side only |
+| `CHATBOT_MODEL` | optional | default `claude-haiku-5-5`; `claude-opus-5-5` is more capable but costs much more |
+
+Emails are sent from `onboarding@resend.dev`, which only delivers to the email
+address of your own Resend account. To use another recipient, verify a domain in
+Resend and change `from` in `api/_lib/mail.js`.
+
+## Chatbot
+
+Edit what it knows in `src/content/chatbot-knowledge.js`. Limits: 500
+characters per message, 10 messages per minute and 60 per day per IP, 2 leads
+per hour per IP. These limits are in memory, per serverless instance, so also set
+a monthly spend limit in the Claude Console.
+
 ## Commands
 
 ```
-npm run dev       # local dev server
+npm run dev       # local dev server (frontend only)
+npx vercel dev    # frontend + /api routes (contact form, chatbot)
 npm run build     # production build (outputs to dist/)
 npm run preview   # serve the production build locally
 npm run lint      # ESLint (flat config, React + hooks + jsx-a11y rules)
@@ -74,10 +107,7 @@ npm run format    # Prettier — writes formatting fixes
   simulated with a small JS runtime (`style-hover`/`style-focus` custom
   attributes) are now real CSS `:hover`/`:focus-visible` rules.
 
-- **Code splitting**: `App.jsx` uses `React.lazy` for every below-the-fold
-  section (About onward). `Hero` and `Header` load eagerly since they're
-  above the fold. Each section is its own chunk (verified: 1–6KB gzipped
-  each). `vite.config.js` additionally splits `react`/`react-dom` and
+- **Code splitting**: `vite.config.js` splits `react`/`react-dom` and
   `lucide-react` into their own vendor chunks.
 
 - **Icons**: icons are imported by name into a static registry
@@ -100,14 +130,6 @@ npm run format    # Prettier — writes formatting fixes
   brief's "TypeScript, or at minimum JSDoc typing" allowance. `jsconfig.json`
   has `checkJs: true` so editors (VS Code, etc.) type-check JSON usage
   against these typedefs without a build step.
-
-- **Known intentional gap vs. the original**: the original site's JS
-  (`onSubmit`, `formStatus`, a `purposes` list) defines contact-form
-  submission logic and data that is never actually rendered anywhere in its
-  markup — dead code from an abandoned form. Since the brief was to
-  reproduce the site "as-is" visually, this migration does not build a
-  contact form that doesn't exist on the live site. The `purposes` data is
-  kept in `contact.json` in case a real form is added later.
 
 ## Lighthouse: before vs. after
 

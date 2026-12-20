@@ -2,6 +2,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
+import { SERVICES } from './shared/services.js';
 
 const SITE_URL = 'https://hemant-jha-portfolio.vercel.app';
 
@@ -45,6 +46,16 @@ function staticSeoPages() {
             ['#experience', 'Experience'],
             ['#contact', 'Contact'],
           ],
+        },
+        {
+          path: '/services',
+          file: 'services/index.html',
+          title: `Freelance React & Next.js Services | ${site.name}`,
+          description: 'React and Next.js development, performance optimisation, WCAG 2.1 AA accessibility fixes, AI chatbots and dashboards by Hemant Kumar Jha.',
+          h1: 'How I can help your business',
+          lead: 'Freelance services',
+          body: SERVICES.map((s) => `${s.title}: ${s.description}`),
+          links: [['/#contact', 'Get a quote'], ['/', `${site.name} — Portfolio`]],
         },
         ...projects.map((p) => ({
           path: `/projects/${p.id}`,

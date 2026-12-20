@@ -8,7 +8,7 @@ export function AccessibilitySection({ reducedMotion, onOpenPanel, onReadAloud }
   const [ref, visible] = useIntersectionObserver({ reduced: reducedMotion });
   return (
     <section id="accessibility" ref={ref} aria-labelledby="a11y-h" className={visible ? 'reveal-in' : 'reveal-init'} style={{ borderTop: '1px solid var(--border)' }}>
-      <div style={{ maxWidth: 1180, margin: '0 auto', padding: 'clamp(56px,8vw,96px) 20px' }}>
+      <div style={{ maxWidth: 1180, margin: '0 auto', padding: 'var(--space-section) 20px' }}>
         <SectionHeader eyebrow={a11y.eyebrow} title={a11y.title} id="a11y-h" subtitle={a11y.intro} style={{ marginBottom: 36 }} />
         <div className="split" style={{ display: 'grid', gap: 24, '--sa': '1.15fr', '--sb': '0.85fr' }}>
           <div className={`feature-card${visible ? ' card-reveal-in' : ''}`} style={{ padding: 8 }}>
