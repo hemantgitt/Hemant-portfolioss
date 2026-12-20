@@ -21,7 +21,7 @@
     { "company": "Blue9 Technologies", "title": "Software Engineer", "meta": "Gurugram · Aug 2020 – Oct 2022",
       "points": [
         "Client UI Execution: Translated Figma design systems into responsive, accessible React.js interfaces with Material UI and reusable design tokens.",
-        "Arab EZ Translator: Built the core translation workspace with a custom rich-text editor, inline formatting, live word count, and syntax highlighting for side-by-side editing",
+        "Arab EZ Translator: Built the core translation workspace with a custom rich-text editor, inline formatting, live word count, and syntax highlighting for side-by-side editing.",
         "API & Localization Support: Created modular React components integrated with RESTful APIs and predictable state, handling multi-locale and RTL/LTR switching cleanly."
       ], "projects": ["Arab EZ Translator"],
       "tech": ["React", "JavaScript (ES6+)", "Material UI", "REST APIs"] }

@@ -10,7 +10,7 @@ export function SkillsSection({ reducedMotion }) {
     <section id="skills" ref={ref} aria-labelledby="skills-h" className={visible ? 'reveal-in' : 'reveal-init'} style={{ borderTop: '1px solid var(--border)' }}>
       <div style={{ maxWidth: 1180, margin: '0 auto', padding: 'var(--space-section) 20px' }}>
         <SectionHeader eyebrow={skills.eyebrow} title={skills.title} id="skills-h" style={{ marginBottom: 36 }} />
-        <div style={{ display: 'grid', gap: 28, gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }}>
+        <div className="swipe-row" style={{ display: 'grid', gap: 28, gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }}>
           {skills.groups.map((g, i) => (
             <section
               key={g.id}

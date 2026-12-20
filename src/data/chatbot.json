@@ -17,11 +17,28 @@
   },
   "chips": [
     {
-      "label": "What services do you offer?"
+      "label": "Your services?"
     },
     {
-      "label": "See projects",
-      "href": "#projects"
+      "label": "Your projects?"
+    },
+    {
+      "label": "Expense tracker?"
+    },
+    {
+      "label": "Food ordering?"
+    },
+    {
+      "label": "Chat widget?"
+    },
+    {
+      "label": "Price?"
+    },
+    {
+      "label": "Timeline?"
+    },
+    {
+      "label": "Support after launch?"
     },
     {
       "label": "Your availability?"
@@ -56,6 +73,62 @@
       ]
     },
     {
+      "id": "expense",
+      "lead": true,
+      "keywords": [
+        "expense",
+        "expenses",
+        "expense tracker",
+        "invoice",
+        "invoices",
+        "invoicing",
+        "billing"
+      ],
+      "answer": "Expense tracker and invoicing (demo in progress):",
+      "points": [
+        "Expense entry and categories",
+        "Admin panel",
+        "Invoice creation",
+        "Can be changed to fit your business"
+      ]
+    },
+    {
+      "id": "food",
+      "lead": true,
+      "keywords": [
+        "food",
+        "restaurant",
+        "cafe",
+        "menu",
+        "food order",
+        "food ordering"
+      ],
+      "answer": "Food ordering system (demo in progress):",
+      "points": [
+        "Digital menu",
+        "Cart and order placement",
+        "Admin panel for menu and orders",
+        "For restaurants, cafes and cloud kitchens"
+      ]
+    },
+    {
+      "id": "widget",
+      "lead": true,
+      "keywords": [
+        "chat widget",
+        "chatbot",
+        "widget",
+        "chat bot"
+      ],
+      "answer": "Chat widget for your website (demo in progress):",
+      "points": [
+        "Matches your brand",
+        "Answers from your own content",
+        "Collects enquiries",
+        "This chat window is a simple example"
+      ]
+    },
+    {
       "id": "services",
       "keywords": [
         "service",
@@ -67,10 +140,12 @@
       ],
       "answer": "Hemant offers:",
       "points": [
+        "Expense tracker and invoicing",
+        "Food ordering system",
+        "Chat widget / AI chatbot",
         "Frontend development (React / Next.js)",
         "Performance optimisation",
         "Accessibility audits and fixes (WCAG 2.1 AA)",
-        "AI chatbot integration",
         "Dashboards and admin panels"
       ]
     },
@@ -199,13 +274,18 @@
         "projects",
         "portfolio",
         "case study",
-        "work samples"
+        "work samples",
+        "demo",
+        "demos"
       ],
-      "answer": "To see Hemant's work:",
+      "answer": "Hemant is currently building:",
       "points": [
-        "Open the Projects section",
-        "Use the \"See projects\" button below"
-      ]
+        "Expense tracker with admin panel and invoicing",
+        "Food ordering system: menu, cart, orders and admin",
+        "Chat widget for websites",
+        "Need something else? Tell Hemant what you have in mind"
+      ],
+      "lead": true
     },
     {
       "id": "resume",

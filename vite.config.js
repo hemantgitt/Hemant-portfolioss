@@ -36,10 +36,10 @@ function staticSeoPages() {
         {
           path: '/',
           file: 'index.html',
-          title: 'Hemant Kumar Jha | Senior Frontend Engineer - React, Next.js',
+          title: 'Hemant Jha | Senior Frontend Engineer - React, Next.js',
           description: site.description,
           h1: site.name,
-          lead: `${hero.title} – ${hero.titleSuffix}`,
+          lead: hero.title,
           body: [hero.summary],
           links: [
             ['#projects', 'Projects'],
@@ -51,7 +51,7 @@ function staticSeoPages() {
           path: '/services',
           file: 'services/index.html',
           title: `Freelance React & Next.js Services | ${site.name}`,
-          description: 'React and Next.js development, performance optimisation, WCAG 2.1 AA accessibility fixes, AI chatbots and dashboards by Hemant Kumar Jha.',
+          description: 'React and Next.js development, performance optimisation, WCAG 2.1 AA accessibility fixes, AI chatbots and dashboards by Hemant Jha.',
           h1: 'How I can help your business',
           lead: 'Freelance services',
           body: SERVICES.map((s) => `${s.title}: ${s.description}`),

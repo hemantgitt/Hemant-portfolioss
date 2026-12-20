@@ -8,6 +8,7 @@ import { selectService } from '../../utils/selectService.js';
  * @param {{ reducedMotion?: boolean, isPage?: boolean }} props */
 export function ServicesSection({ reducedMotion, isPage = false }) {
   const [ref, visible] = useIntersectionObserver({ reduced: reducedMotion, threshold: 0.01 });
+  const [stepsRef, stepsVisible] = useIntersectionObserver({ reduced: reducedMotion, threshold: 0.3 });
   const Heading = isPage ? 'h2' : 'h3'; // the page title is the h1 on /services
   return (
     <section id="services" ref={ref} aria-labelledby="services-h" data-readable="Services" className={visible ? 'reveal-in' : 'reveal-init'} style={{ borderTop: isPage ? 'none' : '1px solid var(--border)' }}>
@@ -17,16 +18,17 @@ export function ServicesSection({ reducedMotion, isPage = false }) {
           title="How I can help your business"
           id="services-h"
           level={isPage ? 'h1' : 'h2'}
-          subtitle="Web apps, speed, accessibility and AI assistants, delivered by one senior engineer you talk to directly."
+          subtitle="Billing tools, food ordering, chat widgets, web apps, speed and accessibility, delivered by one senior engineer you talk to directly."
           style={{ marginBottom: 32 }}
         />
 
-        <ul className="services-grid">
+        <ul className="services-grid swipe-row">
           {SERVICES.map((s) => (
             <li key={s.id} className="feature-card service-card">
               <span className="icon-chip">
                 <Icon name={s.icon} size={16} />
               </span>
+              {s.badge && <span className="service-badge">{s.badge}</span>}
               <Heading>{s.title}</Heading>
               <p className="service-desc">{s.description}</p>
               <ul className="service-deliverables">
@@ -52,9 +54,9 @@ export function ServicesSection({ reducedMotion, isPage = false }) {
         </ul>
 
         <Heading className="services-subhead">How I work</Heading>
-        <ol className="process-strip">
+        <ol ref={stepsRef} className={`process-strip swipe-row${stepsVisible ? ' is-in' : ''}`}>
           {PROCESS_STEPS.map((step, i) => (
-            <li key={step.title}>
+            <li key={step.title} style={{ '--i': i }}>
               <span aria-hidden="true" className="process-number">{i + 1}</span>
               <strong>{step.title}</strong>
               <p>{step.text}</p>

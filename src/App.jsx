@@ -90,7 +90,7 @@ export default function App() {
 
   useEffect(() => {
     if (!isServicesPage) return;
-    document.title = 'Freelance React & Next.js Services | Hemant Kumar Jha';
+    document.title = 'Freelance React & Next.js Services | Hemant Jha';
   }, []);
 
   const handleNavigate = useCallback(

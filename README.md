@@ -1,4 +1,4 @@
-# Hemant Kumar Jha — Portfolio (React + Vite)
+# Hemant Jha — Portfolio (React + Vite)
 
 A migration of the original static HTML/CSS/JS portfolio to a componentized
 React + Vite application. The visual design, copy, dark/light theme,

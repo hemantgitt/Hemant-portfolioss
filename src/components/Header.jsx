@@ -104,8 +104,9 @@ export function Header({ active, onNavigate, isDark, onToggleTheme, accent = 'pu
   };
 
   return (
-    <header style={{ position: 'sticky', top: 0, zIndex: 60, padding: '14px 20px 0' }}>
+    <header className="site-header" style={{ position: 'sticky', top: 0, zIndex: 60, padding: '14px 20px 0' }}>
       <div
+        className="header-bar"
         style={{
           maxWidth: 1180, margin: '0 auto', display: 'flex', alignItems: 'center', gap: 16,
           background: 'color-mix(in srgb, var(--bg) 72%, transparent)', backdropFilter: 'blur(16px)',
@@ -119,7 +120,7 @@ export function Header({ active, onNavigate, isDark, onToggleTheme, accent = 'pu
           style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none', color: 'var(--text)', marginRight: 'auto', lineHeight: 1.3 }}
         >
           <img src="/logo-main.svg" alt="" width={36} height={36} style={{ display: 'block', flex: 'none' }} />
-          <span style={{ fontFamily: 'var(--font-h)', fontWeight: 700, fontSize: '1rem', letterSpacing: '-0.01em' }}>
+          <span className="header-name" style={{ fontFamily: 'var(--font-h)', fontWeight: 700, fontSize: '1rem', letterSpacing: '-0.01em' }}>
             {site.logoInitials}{' '}
             <span style={{ color: 'var(--accent-text, var(--accent))', fontSize: '0.68rem', fontWeight: 600, letterSpacing: '0.06em', whiteSpace: 'nowrap' }}>{site.logoTag}</span>
           </span>

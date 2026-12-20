@@ -1,15 +1,29 @@
 {
-  "name": "Hemant Kumar Jha",
-  "title": "Senior Software Engineer",
-  "titleSuffix": "Frontend",
+  "name": "Hemant Jha",
+  "title": "Senior Frontend Engineer",
   "availabilityText": "Open to senior roles and freelance projects",
-  "headline": "I build fast, accessible React and Next.js products, on your team or for your business.",
-  "summary": "Frontend engineer who ships production React/Next.js at scale — cutting load times, shipping accessible UI, and closing security gaps before they ship.",
-  "strengths": ["React.js", "Next.js", "TypeScript", "Frontend architecture", "Performance", "Accessibility", "API integration", "Security", "Testing"],
+  "headline": "I build fast, accessible web apps with React and Next.js.",
+  "summary": "Six years of production work across automotive, healthcare, entertainment and government platforms, with a focus on performance, accessibility and security.",
   "facts": [
-    { "label": "Experience", "value": "6 years", "note": "Production React & Next.js" },
-    { "label": "Domains", "value": "4 sectors", "note": "Automotive, healthcare, entertainment, government" },
-    { "label": "Most recent role", "value": "Appinventiv", "note": "Senior Software Engineer, Frontend" },
-    { "label": "Mentoring", "value": "4 engineers", "note": "Code review standards adopted team-wide" }
+    {
+      "label": "Experience",
+      "value": "6 years",
+      "note": "Production React & Next.js"
+    },
+    {
+      "label": "Domains",
+      "value": "4 sectors",
+      "note": "Automotive, healthcare, entertainment, government"
+    },
+    {
+      "label": "Most recent role",
+      "value": "Appinventiv",
+      "note": "Senior Software Engineer, Frontend"
+    },
+    {
+      "label": "Mentoring",
+      "value": "4 engineers",
+      "note": "Code review standards adopted team-wide"
+    }
   ]
 }
