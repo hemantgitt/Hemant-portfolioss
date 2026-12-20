@@ -1,16 +1,35 @@
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from '../Icon.jsx';
 import chatbot from '../../data/chatbot.json';
+import site from '../../data/site.json';
 import { matchIntent } from '../../utils/matchIntent.js';
-import { mailtoHref } from '../../utils/mailto.js';
+import { MapView, MAP_URL } from '../MapView.jsx';
 
 const MAX_CHARS = 200;
+const REPLY_DELAY = 500;
 const FOCUSABLE = 'button:not([disabled]), a[href], textarea, input, [tabindex]:not([tabindex="-1"])';
 
-const botMessage = ({ answer, points }) => ({ role: 'assistant', content: answer, points });
+const whatsappHref = (question) =>
+  `${site.whatsappUrl}?text=${encodeURIComponent(question ? `Hi Hemant, ${question}` : 'Hi Hemant, I want to discuss a project.')}`;
 
-function Message({ role, content, points }) {
-  return (
+/** Emails a visitor's number to Hemant through the contact form's service. */
+async function sendNumber(phone) {
+  if (!site.web3formsKey) return false;
+  const form = new FormData();
+  form.append('access_key', site.web3formsKey);
+  form.append('subject', 'Call back request from the website chat');
+  form.append('name', 'Website chat visitor');
+  form.append('message', `Please call me back on ${phone}.`);
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: form });
+    return (await res.json()).success === true;
+  } catch {
+    return false;
+  }
+}
+
+function Message({ role, content, points, map }) {
+  const bubble = (
     <div className={`chat-msg${role === 'user' ? ' chat-msg-user' : ''}`}>
       <span className="sr-only">{role === 'user' ? 'You: ' : 'Assistant: '}</span>
       {content}
@@ -21,6 +40,21 @@ function Message({ role, content, points }) {
           ))}
         </ul>
       )}
+      {map && (
+        <>
+          <MapView className="chat-map" />
+          <a className="chat-map-link" href={MAP_URL} target="_blank" rel="noopener noreferrer">
+            Open in Google Maps
+          </a>
+        </>
+      )}
+    </div>
+  );
+  if (role === 'user') return bubble;
+  return (
+    <div className="chat-row">
+      <img src="/images/hero-photo.jpg?v=2" alt="" width={32} height={32} />
+      {bubble}
     </div>
   );
 }
@@ -29,21 +63,29 @@ function Message({ role, content, points }) {
  * Answers come from src/data/chatbot.json; there is no AI or API call. */
 export function ChatWidget() {
   const [open, setOpen] = useState(false);
-  const [messages, setMessages] = useState([]); // {role, content, points?}
+  const [teaser, setTeaser] = useState(true); // until closed with the cross
+  const [messages, setMessages] = useState([]); // {role, content, points?, cta?}
+  const [typing, setTyping] = useState(false);
   const [input, setInput] = useState('');
-  const [askLead, setAskLead] = useState(null); // the question that showed interest
+  const [askPhone, setAskPhone] = useState(false);
   const panelRef = useRef(null);
   const triggerRef = useRef(null);
+  const closeRef = useRef(null);
   const inputRef = useRef(null);
   const logRef = useRef(null);
+  const replyTimer = useRef(null);
   const wasOpen = useRef(false);
 
+  useEffect(() => () => clearTimeout(replyTimer.current), []);
+
   useEffect(() => {
-    if (open) inputRef.current?.focus();
+    const isPhone = window.matchMedia('(max-width: 640px)').matches;
+    // On phones, focusing the input would open the keyboard over the questions.
+    if (open) (isPhone ? closeRef : inputRef).current?.focus();
     else if (wasOpen.current) triggerRef.current?.focus();
     wasOpen.current = open;
     // On phones the panel covers the page, so stop the page scrolling under it.
-    if (!open || !window.matchMedia('(max-width: 640px)').matches) return undefined;
+    if (!open || !isPhone) return undefined;
     document.body.style.overflow = 'hidden';
     return () => {
       document.body.style.overflow = '';
@@ -52,7 +94,7 @@ export function ChatWidget() {
 
   useEffect(() => {
     logRef.current?.scrollTo({ top: logRef.current.scrollHeight });
-  }, [messages, open, askLead]);
+  }, [messages, typing, open]);
 
   const onKeyDown = (e) => {
     if (e.key === 'Escape') {
@@ -72,72 +114,110 @@ export function ChatWidget() {
     }
   };
 
-  const send = (text) => {
-    const content = text.trim().slice(0, MAX_CHARS);
-    if (!content) return;
-    const intent = matchIntent(content, chatbot.intents);
-    setMessages((m) => [...m, { role: 'user', content }, botMessage(intent ?? chatbot.fallback)]);
-    setInput('');
-    if (intent?.lead) setAskLead(content);
+  const reply = (message) => {
+    setTyping(false);
+    setMessages((m) => [...m, { role: 'assistant', ...message }]);
   };
 
-  const followLink = (e, href) => {
-    e.preventDefault();
-    setOpen(false);
-    const target = document.querySelector(href);
-    if (!target) {
-      window.location.assign(`/${href}`);
+  const shareNumber = async (content) => {
+    const phone = content.replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, '');
+    if (!/^[6-9]\d{9}$/.test(phone)) {
+      reply({ content: 'That does not look right. Type a 10-digit mobile number.' });
       return;
     }
-    // After the panel closes and page scrolling is unlocked.
-    setTimeout(() => target.scrollIntoView({ block: 'start' }), 50);
+    setAskPhone(false);
+    if (await sendNumber(phone)) reply({ content: `Thank you! Hemant will call you on ${phone}.` });
+    else reply({ content: 'I could not send your number. Please message Hemant on WhatsApp.', cta: `my number is ${phone}` });
+  };
+
+  const send = (text) => {
+    const content = text.trim().slice(0, MAX_CHARS);
+    if (!content || typing) return;
+    setMessages((m) => [...m, { role: 'user', content }]);
+    setInput('');
+    setTyping(true);
+    // After "Share your contact number", a message with digits is the number.
+    if (askPhone && /\d/.test(content)) {
+      shareNumber(content);
+      return;
+    }
+    const intent = matchIntent(content, chatbot.intents);
+    const { answer, points, map, phone } = intent ?? chatbot.fallback;
+    const cta = !intent || intent.lead ? content : null;
+    setAskPhone(Boolean(phone));
+    replyTimer.current = setTimeout(() => reply({ content: answer, points, map, cta }), REPLY_DELAY);
   };
 
   const last = messages.at(-1);
   const announcement = last?.role === 'assistant' ? [last.content, ...(last.points ?? [])].join('. ') : '';
+  const asked = new Set(messages.filter((m) => m.role === 'user').map((m) => m.content));
+  const questions = chatbot.questions.filter((q) => !asked.has(q));
 
   return (
     <>
-      {!open && (
-        <button ref={triggerRef} type="button" className="fab chat-fab" onClick={() => setOpen(true)} aria-label="Open chat assistant" aria-haspopup="dialog" title="Ask about Hemant">
-          <Icon name="message-circle" size={22} />
-        </button>
+      {!open && teaser && (
+        <div className="chat-teaser">
+          <button type="button" className="chat-teaser-text" onClick={() => setOpen(true)}>
+            <strong>{chatbot.teaser.title}</strong>
+            <span>{chatbot.teaser.text}</span>
+          </button>
+          <button type="button" className="chat-teaser-close" onClick={() => setTeaser(false)} aria-label="Dismiss message">
+            <Icon name="x" size={13} />
+          </button>
+        </div>
       )}
+      <button
+        ref={triggerRef}
+        type="button"
+        className={`fab chat-fab${open ? ' is-open' : ''}`}
+        onClick={() => setOpen((v) => !v)}
+        aria-label={open ? 'Hide chat' : 'Open chat assistant'}
+        aria-haspopup="dialog"
+        aria-expanded={open}
+      >
+        <Icon name={open ? 'chevron-down' : 'message-circle'} size={24} />
+      </button>
       {open && (
         // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- Esc and focus trap for the dialog
         <div ref={panelRef} className="chat-panel" role="dialog" aria-modal="true" aria-labelledby="chat-title" onKeyDown={onKeyDown}>
           <div className="chat-header">
-            <p id="chat-title">Ask about Hemant</p>
-            <button type="button" className="icon-btn" onClick={() => setOpen(false)} aria-label="Close chat">
+            <div>
+              <p id="chat-title">Hemant Jha</p>
+              <p className="chat-subtitle">Instant answers</p>
+            </div>
+            <button ref={closeRef} type="button" className="icon-btn" onClick={() => setOpen(false)} aria-label="Close chat">
               <Icon name="x" size={16} />
             </button>
           </div>
           <div ref={logRef} className="chat-log">
-            <Message {...botMessage(chatbot.greeting)} />
+            <Message {...{ role: 'assistant', content: chatbot.greeting }} />
             {messages.map((m, i) => (
               <Message key={i} {...m} />
             ))}
-            {askLead && (
-              <a className="btn btn-primary chat-lead-link" href={mailtoHref('Project enquiry from your website', `Hi Hemant,\n\n${askLead}\n`)}>
-                <Icon name="mail" size={15} />
-                Email Hemant
+            {typing && (
+              <div className="chat-msg chat-typing" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </div>
+            )}
+            {!typing && last?.cta && (
+              <a className="chat-whatsapp" href={whatsappHref(last.cta)} target="_blank" rel="noopener noreferrer">
+                <Icon name="message-circle" size={15} />
+                Chat on WhatsApp
               </a>
+            )}
+            {!typing && questions.length > 0 && (
+              <div className="chat-questions">
+                {questions.map((q) => (
+                  <button key={q} type="button" onClick={() => send(q)}>
+                    {q}
+                  </button>
+                ))}
+              </div>
             )}
           </div>
           <p className="sr-only" aria-live="polite">{announcement}</p>
-          <div className="chat-chips">
-            {chatbot.chips.map((chip) =>
-              chip.href ? (
-                <a key={chip.label} href={chip.href} className="tag" onClick={(e) => followLink(e, chip.href)}>
-                  {chip.label}
-                </a>
-              ) : (
-                <button key={chip.label} type="button" className="tag" onClick={() => send(chip.label)}>
-                  {chip.label}
-                </button>
-              )
-            )}
-          </div>
           <form
             className="chat-form"
             onSubmit={(e) => {
@@ -148,10 +228,11 @@ export function ChatWidget() {
             <textarea
               ref={inputRef}
               rows={1}
+              inputMode={askPhone ? 'numeric' : 'text'}
               value={input}
               maxLength={MAX_CHARS}
               aria-label="Your message"
-              placeholder="Type your question"
+              placeholder={askPhone ? '10-digit mobile number' : 'Type here and press enter…'}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' && !e.shiftKey) {
@@ -160,11 +241,11 @@ export function ChatWidget() {
                 }
               }}
             />
-            <button type="submit" className="btn btn-primary" disabled={!input.trim()} aria-label="Send message">
+            <button type="submit" disabled={!input.trim() || typing} aria-label="Send message">
               <Icon name="send" size={16} />
             </button>
           </form>
-          <p className="chat-note">Automated answers. For anything else, contact Hemant directly.</p>
+          <p className="chat-note">Automated answers</p>
         </div>
       )}
     </>

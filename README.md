@@ -71,7 +71,8 @@ public). While it is empty, the form opens the visitor's email app instead.
 
 A free, rule-based FAQ bot: no AI and no API cost. Add or edit questions in
 `src/data/chatbot.json` (`keywords` are matched as whole words; `answer` is the
-heading line and `points` the bullets under it; `lead: true` shows an "Email Hemant" button).
+heading line and `points` the bullets under it; `lead: true` shows a WhatsApp button).
+The suggested questions are `questions`, and the pop-up beside the chat icon is `teaser`.
 Its answers are separate from `shared/services.js`, so update both.
 
 ## Commands
