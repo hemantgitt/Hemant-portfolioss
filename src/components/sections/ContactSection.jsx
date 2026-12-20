@@ -13,11 +13,18 @@ const INFO_ROWS = [
   { icon: 'map-pin', href: null, text: () => site.location },
 ];
 
+const SOCIALS = [
+  { label: 'WhatsApp', href: site.whatsappUrl, icon: <Icon name="message-circle" size={14} /> },
+  { label: 'Email', href: site.emailHref, icon: <Icon name="mail" size={14} /> },
+  { label: 'LinkedIn', href: site.linkedinUrl, icon: <LinkedInIcon size={14} /> },
+  { label: 'GitHub', href: site.githubUrl, icon: <Icon name="git-branch" size={14} /> },
+];
+
 export function ContactSection({ reducedMotion }) {
   const [ref, visible] = useIntersectionObserver({ reduced: reducedMotion });
   return (
     <section id="contact" ref={ref} aria-labelledby="contact-h" data-readable="Contact details" className={visible ? 'reveal-in' : 'reveal-init'} style={{ borderTop: '1px solid var(--border)' }}>
-      <div style={{ maxWidth: 1180, margin: '0 auto', padding: 'clamp(56px,8vw,96px) 20px', display: 'grid', gap: 32 }}>
+      <div style={{ maxWidth: 1180, margin: '0 auto', padding: 'var(--space-section) 20px', display: 'grid', gap: 32 }}>
         <div style={{ maxWidth: '60ch' }}>
           <SectionHeader eyebrow={contact.eyebrow} title={contact.title} id="contact-h" style={{ marginBottom: 12 }} />
           <p style={{ lineHeight: 1.6, color: 'var(--muted)' }}>{contact.body}</p>
@@ -42,6 +49,16 @@ export function ContactSection({ reducedMotion }) {
                     ) : (
                       <span style={{ fontSize: '0.92rem', fontWeight: 500 }}>{row.text()}</span>
                     )}
+                  </li>
+                ))}
+              </ul>
+              <ul className="contact-socials">
+                {SOCIALS.map((s) => (
+                  <li key={s.label}>
+                    <a href={s.href} target={s.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" className="contact-card-resume-btn">
+                      {s.icon}
+                      {s.label}
+                    </a>
                   </li>
                 ))}
               </ul>

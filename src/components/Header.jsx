@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import nav from '../data/nav.json';
 import site from '../data/site.json';
 import { Icon } from './Icon.jsx';
+import { useReducedMotion } from '../hooks/useReducedMotion.js';
 import { useModal } from '../hooks/useModal.js';
 import { NAV_SUPPRESS_MS } from '../constants/config.js';
 
@@ -28,6 +29,10 @@ export function Header({ active, onNavigate, isDark, onToggleTheme, accent = 'pu
   // anywhere (no element with that id exists on this page).
   const onStandalonePage = typeof window !== 'undefined' && window.location.pathname !== '/';
   const [menuOpen, setMenuOpen] = useState(false);
+  const reducedMotion = useReducedMotion(typeof document !== 'undefined' && document.documentElement.dataset.motion === 'off');
+  // /services has its own "services" section, so that link stays on the page.
+  const onServicesPage = typeof window !== 'undefined' && /^\/services\/?$/.test(window.location.pathname);
+  const hrefFor = (href) => (!onStandalonePage || (onServicesPage && href === '#services') ? href : `/${href}`);
   const mobileNavRef = useModal(menuOpen);
   const [appearanceOpen, setAppearanceOpen] = useState(false);
   const appearanceRef = useRef(null);
@@ -90,7 +95,7 @@ export function Header({ active, onNavigate, isDark, onToggleTheme, accent = 'pu
       onNavigate(id, NAV_SUPPRESS_MS);
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
-          document.getElementById(id)?.scrollIntoView({ behavior: isDark === undefined ? 'auto' : 'smooth', block: 'start' });
+          document.getElementById(id)?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
         });
       });
     } else {
@@ -116,7 +121,7 @@ export function Header({ active, onNavigate, isDark, onToggleTheme, accent = 'pu
           <img src="/logo-main.svg" alt="" width={36} height={36} style={{ display: 'block', flex: 'none' }} />
           <span style={{ fontFamily: 'var(--font-h)', fontWeight: 700, fontSize: '1rem', letterSpacing: '-0.01em' }}>
             {site.logoInitials}{' '}
-            <span style={{ color: 'var(--accent)', fontSize: '0.68rem', fontWeight: 600, letterSpacing: '0.06em', whiteSpace: 'nowrap' }}>{site.logoTag}</span>
+            <span style={{ color: 'var(--accent-text, var(--accent))', fontSize: '0.68rem', fontWeight: 600, letterSpacing: '0.06em', whiteSpace: 'nowrap' }}>{site.logoTag}</span>
           </span>
         </a>
 
@@ -136,12 +141,13 @@ export function Header({ active, onNavigate, isDark, onToggleTheme, accent = 'pu
                   ref={(el) => {
                     navLinkRefs.current[item.href.slice(1)] = el;
                   }}
-                  href={onStandalonePage ? `/${item.href}` : item.href}
+                  href={hrefFor(item.href)}
                   onClick={(e) => handleNavClick(e, item.href)}
                   aria-current={active === item.href.slice(1) ? 'true' : undefined}
-                  className="nav-link"
+                  className={`nav-link${item.highlight ? ' nav-link-highlight' : ''}`}
                 >
                   {item.label}
+                  {item.highlight && <span className="nav-badge">New</span>}
                 </a>
               </li>
             ))}
@@ -248,14 +254,12 @@ export function Header({ active, onNavigate, isDark, onToggleTheme, accent = 'pu
           >
             <Icon name="accessibility" size={16} />
           </button>
-          <a
-            className="btn btn-primary desk-flex"
-            href={site.resumeUrl}
-            download={site.resumeDownloadName}
-            style={{ fontSize: '0.84rem', padding: '10px 16px', color: 'var(--accent-contrast)' }}
-          >
+          <a className="btn btn-outline desk-flex header-resume" href={site.resumeUrl} download={site.resumeDownloadName} aria-label="Download resume">
             <Icon name="download" size={14} />
-            Resume
+            <span className="header-resume-label">Resume</span>
+          </a>
+          <a className="btn btn-primary header-hire" href={hrefFor('#contact')} onClick={(e) => handleNavClick(e, '#contact')}>
+            Hire Me
           </a>
           <button
             className={`mob-only icon-btn hamburger-btn${menuOpen ? ' is-open' : ''}`}
@@ -283,22 +287,30 @@ export function Header({ active, onNavigate, isDark, onToggleTheme, accent = 'pu
         style={{ maxWidth: 1180, margin: '8px auto 0', background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 16, boxShadow: 'var(--shadow-md)' }}
       >
         <ul style={{ padding: 8, display: 'grid' }}>
-          {/* Impact section is desktop-only (see ImpactSection.jsx), so its
-              link would be dead on mobile -- left out here rather than
-              scrolling to a hidden section. */}
-          {nav.filter((item) => item.href !== '#impact').map((item, i) => (
+          {nav.map((item, i) => (
             <li key={item.href} style={{ borderTop: i === 0 ? 'none' : '1px solid var(--border)' }}>
-              <a href={onStandalonePage ? `/${item.href}` : item.href} onClick={(e) => handleNavClick(e, item.href)} className="mobile-nav-link">
+              <a
+                href={hrefFor(item.href)}
+                onClick={(e) => handleNavClick(e, item.href)}
+                aria-current={active === item.href.slice(1) ? 'true' : undefined}
+                className={`mobile-nav-link${item.highlight ? ' nav-link-highlight' : ''}`}
+              >
                 {item.label}
+                {item.highlight && <span className="nav-badge">New</span>}
               </a>
             </li>
           ))}
+          <li style={{ padding: 6, borderTop: '1px solid var(--border)' }}>
+            <a href={hrefFor('#contact')} onClick={(e) => handleNavClick(e, '#contact')} className="btn btn-primary" style={{ justifyContent: 'center', minHeight: 44, width: '100%' }}>
+              Hire Me
+            </a>
+          </li>
           <li style={{ padding: 6, borderTop: '1px solid var(--border)' }}>
             <a
               href={site.resumeUrl}
               download={site.resumeDownloadName}
               onClick={() => setMenuOpen(false)}
-              className="btn btn-primary"
+              className="btn btn-outline"
               style={{ justifyContent: 'center', minHeight: 44, width: '100%' }}
             >
               <Icon name="download" size={14} />

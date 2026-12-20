@@ -7,7 +7,7 @@ export function EducationSection({ reducedMotion }) {
   const [ref, visible] = useIntersectionObserver({ reduced: reducedMotion });
   return (
     <section id="education" ref={ref} aria-labelledby="edu-h" className={visible ? 'reveal-in' : 'reveal-init'} style={{ borderTop: '1px solid var(--border)' }}>
-      <div className="split" style={{ maxWidth: 1180, margin: '0 auto', padding: 'clamp(56px,8vw,96px) 20px', display: 'grid', gap: 36, '--sa': '0.6fr', '--sb': '1.4fr' }}>
+      <div className="split" style={{ maxWidth: 1180, margin: '0 auto', padding: 'var(--space-section) 20px', display: 'grid', gap: 36, '--sa': '0.6fr', '--sb': '1.4fr' }}>
         <SectionHeader eyebrow={edu.eyebrow} title={edu.title} id="edu-h" />
         <div style={{ display: 'grid', gap: 16 }}>
           <div className={`feature-card${visible ? ' card-reveal-in' : ''}`} style={{ padding: 20, ...(visible ? { animationDelay: '0ms' } : { opacity: 0 }) }}>

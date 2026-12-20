@@ -2,5 +2,5 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "framework": "vite",
-  "rewrites": [{ "source": "/projects/:id", "destination": "/index.html" }]
+  "rewrites": [{ "source": "/services", "destination": "/services/index.html" }, { "source": "/projects/:id", "destination": "/index.html" }]
 }

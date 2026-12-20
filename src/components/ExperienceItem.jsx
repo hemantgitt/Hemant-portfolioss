@@ -16,7 +16,7 @@ function ExperienceItemBase({ item, isActive }) {
         </div>
         <div style={{ display: 'grid', gap: 4 }}>
           <h3 style={{ fontFamily: 'var(--font-h)', fontWeight: 700, fontSize: '1.25rem' }}>{item.company}</h3>
-          <p style={{ margin: '0 0 6px', fontFamily: 'var(--font-h)', fontWeight: 500, fontSize: '0.92rem', color: 'var(--accent)' }}>{item.title}</p>
+          <p style={{ margin: '0 0 6px', fontFamily: 'var(--font-h)', fontWeight: 500, fontSize: '0.92rem', color: 'var(--accent-text, var(--accent))' }}>{item.title}</p>
           <ul style={{ display: 'grid', gap: 8 }}>
             {item.points.map((pt) => (
               <li key={pt} style={{ display: 'grid', gridTemplateColumns: '14px minmax(0,1fr)', gap: 10, lineHeight: 1.55, fontSize: '0.95rem', color: 'var(--muted)' }}>
@@ -27,7 +27,7 @@ function ExperienceItemBase({ item, isActive }) {
           </ul>
           <ul style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 6 }}>
             {item.projects.map((p) => (
-              <li key={p} style={{ fontSize: '0.76rem', fontFamily: 'var(--font-h)', fontWeight: 500, color: 'var(--accent)', background: 'var(--accent-tint)', padding: '5px 11px', borderRadius: 999 }}>
+              <li key={p} style={{ fontSize: '0.76rem', fontFamily: 'var(--font-h)', fontWeight: 500, color: 'var(--accent-text, var(--accent))', background: 'var(--accent-tint)', padding: '5px 11px', borderRadius: 999 }}>
                 {p}
               </li>
             ))}

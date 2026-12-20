@@ -88,6 +88,7 @@ export function Hero() {
               <span className="hero-title-badge-suffix">— {hero.titleSuffix}</span>
             </p>
           </div>
+          <p className="hero-headline">{hero.headline}</p>
           <p style={{ maxWidth: '56ch', fontSize: '1.05rem', lineHeight: 1.65, color: 'var(--muted)' }}>{hero.summary}</p>
           <div className="strengths-marquee" style={{ marginTop: 4 }}>
             <ul className="strengths-track" aria-label="Core strengths">
@@ -106,17 +107,13 @@ export function Hero() {
             </ul>
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 10 }}>
-            <a href="#projects" className="btn btn-primary" style={{ minHeight: 46, paddingInline: 22, fontSize: '0.9rem', boxShadow: 'var(--shadow-sm)' }}>
-              View my work
+            <a href="#contact" className="btn btn-primary" style={{ minHeight: 46, paddingInline: 22, fontSize: '0.9rem', boxShadow: 'var(--shadow-sm)' }}>
+              Hire me for a project
               <Icon name="arrow-down-right" size={15} />
             </a>
             <a href={site.resumeUrl} target="_blank" rel="noopener noreferrer" className="btn btn-outline" style={{ minHeight: 46, paddingInline: 22, fontSize: '0.9rem' }}>
               <Icon name="eye" size={15} />
-              View Resume
-            </a>
-            <a href="#contact" className="btn btn-outline" style={{ minHeight: 46, paddingInline: 22, fontSize: '0.9rem' }}>
-              <Icon name="mail" size={15} />
-              Contact me
+              View resume
             </a>
           </div>
           <button type="button" onClick={() => setStatsOpen(true)} aria-haspopup="dialog" className="hero-stats-chip hero-quick-stats-btn">

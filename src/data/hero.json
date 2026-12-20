@@ -2,7 +2,8 @@
   "name": "Hemant Kumar Jha",
   "title": "Senior Software Engineer",
   "titleSuffix": "Frontend",
-  "availabilityText": "Open to senior frontend roles",
+  "availabilityText": "Open to senior roles and freelance projects",
+  "headline": "I build fast, accessible React and Next.js products, on your team or for your business.",
   "summary": "Frontend engineer who ships production React/Next.js at scale — cutting load times, shipping accessible UI, and closing security gaps before they ship.",
   "strengths": ["React.js", "Next.js", "TypeScript", "Frontend architecture", "Performance", "Accessibility", "API integration", "Security", "Testing"],
   "facts": [

@@ -4,6 +4,15 @@ import { Icon } from './Icon.jsx';
 import { LinkedInIcon } from './LinkedInIcon.jsx';
 import { useIntersectionObserver } from '../hooks/useIntersectionObserver.js';
 
+// Sections that left the header nav but are still on the home page.
+const MORE_LINKS = [
+  { label: 'About', href: '#about' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Impact', href: '#impact' },
+  { label: 'Accessibility', href: '#accessibility' },
+  { label: 'All services', href: '/services' },
+];
+
 /** @param {{ reducedMotion?: boolean }} props */
 export function Footer({ reducedMotion } = {}) {
   const year = new Date().getFullYear();
@@ -55,10 +64,10 @@ export function Footer({ reducedMotion } = {}) {
           <nav aria-label="Footer" style={{ display: 'grid', gap: 14, alignContent: 'start' }}>
             <p className="site-footer-heading">Quick links</p>
             <ul style={{ display: 'grid', gap: 9, fontSize: '0.87rem' }}>
-              {nav.map((item) => (
+              {[...nav, ...MORE_LINKS].map((item) => (
                 // Impact section is desktop-only (see ImpactSection.jsx); its link would be dead on mobile.
                 <li key={item.href} className={item.href === '#impact' ? 'desk-only' : undefined}>
-                  <a href={onStandalonePage ? `/${item.href}` : item.href} className="site-footer-link">
+                  <a href={onStandalonePage && item.href.startsWith('#') ? `/${item.href}` : item.href} className="site-footer-link">
                     {item.label}
                   </a>
                 </li>
@@ -115,7 +124,7 @@ export function Footer({ reducedMotion } = {}) {
             <span>
               © {year} {site.name}. All rights reserved.
             </span>
-            <span className="site-footer-bottom-tag">Open to senior frontend roles</span>
+            <span className="site-footer-bottom-tag">Open to senior roles and freelance projects</span>
           </p>
           <button type="button" onClick={scrollToTop} className="site-footer-top-btn">
             Back to top

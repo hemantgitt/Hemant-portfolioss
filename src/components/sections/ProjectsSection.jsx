@@ -32,7 +32,7 @@ export function ProjectsSection({ reducedMotion }) {
 
   return (
     <section id="projects" ref={ref} aria-labelledby="proj-h" className={visible ? 'reveal-in' : 'reveal-init'} style={{ borderTop: '1px solid var(--border)' }}>
-      <div style={{ maxWidth: 1180, margin: '0 auto', padding: 'clamp(56px,8vw,96px) 20px' }}>
+      <div style={{ maxWidth: 1180, margin: '0 auto', padding: 'var(--space-section) 20px' }}>
         <SectionHeader eyebrow={projects.eyebrow} title={projects.title} id="proj-h" subtitle={projects.intro} style={{ marginBottom: 40 }} />
         <ul style={{ display: 'grid', gap: 20, gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))' }}>
           {projects.items.map((p) => (

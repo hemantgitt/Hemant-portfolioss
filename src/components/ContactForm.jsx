@@ -1,9 +1,9 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { validateContact, MESSAGE_MAX } from '../../shared/contactSchema.js';
+import { SERVICE_OPTIONS, BUDGET_OPTIONS } from '../../shared/services.js';
+import { SELECT_SERVICE_EVENT } from '../utils/selectService.js';
+import { Toast } from './Toast.jsx';
 import { Icon } from './Icon.jsx';
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const PHONE_RE = /^[\d\s()+-]{7,20}$/;
-export const MESSAGE_MAX = 700;
 
 // Kept in sync with api/contact.js's own copy (that one is the source of
 // truth server-side) -- duplicated here only so the browser can reject an
@@ -19,18 +19,6 @@ const ACCEPTED_TYPES = {
   'image/jpeg': 'JPG',
 };
 const ACCEPT_ATTR = '.pdf,.doc,.docx,.png,.svg,.webp,.jpg,.jpeg';
-
-function validate({ name, email, phone, message }) {
-  const errors = {};
-  if (!name.trim()) errors.name = 'Name is required.';
-  if (!email.trim()) errors.email = 'Email is required.';
-  else if (!EMAIL_RE.test(email.trim())) errors.email = 'Enter a valid email address.';
-  if (!phone.trim()) errors.phone = 'Phone number is required.';
-  else if (!PHONE_RE.test(phone.trim())) errors.phone = 'Enter a valid phone number.';
-  if (!message.trim()) errors.message = 'Message is required.';
-  else if (message.trim().length > MESSAGE_MAX) errors.message = `Keep it under ${MESSAGE_MAX} characters.`;
-  return errors;
-}
 
 function readFileAsBase64(file) {
   return new Promise((resolve, reject) => {
@@ -89,14 +77,27 @@ function Field({ id, label, error, hint, children }) {
  * some bots skip filling on purpose) and skipped from the tab order and
  * screen readers. A human never fills it; a bot's autofill usually does,
  * and the server silently drops anything that comes back with it set. */
+const EMPTY = { name: '', email: '', phone: '', service: '', budget: '', message: '', company: '' };
+
+function serviceFromUrl() {
+  const id = new URLSearchParams(window.location.search).get('service');
+  return SERVICE_OPTIONS.some((o) => o.value === id) ? id : '';
+}
+
 export function ContactForm() {
-  const [values, setValues] = useState({ name: '', email: '', phone: '', message: '', company: '' });
+  const [values, setValues] = useState(() => ({ ...EMPTY, service: serviceFromUrl() }));
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle'); // idle | sending | success | error
   const [statusMessage, setStatusMessage] = useState('');
   const [attachment, setAttachment] = useState(null); // { filename, contentType, data }
   const [attachmentError, setAttachmentError] = useState('');
   const fileInputRef = useRef(null);
+
+  useEffect(() => {
+    const onSelect = (e) => setValues((v) => ({ ...v, service: e.detail }));
+    window.addEventListener(SELECT_SERVICE_EVENT, onSelect);
+    return () => window.removeEventListener(SELECT_SERVICE_EVENT, onSelect);
+  }, []);
 
   const setField = (field) => (e) => setValues((v) => ({ ...v, [field]: e.target.value }));
 
@@ -129,7 +130,7 @@ export function ContactForm() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const fieldErrors = validate(values);
+    const { errors: fieldErrors } = validateContact(values);
     setErrors(fieldErrors);
     if (Object.keys(fieldErrors).length > 0) return;
 
@@ -144,7 +145,7 @@ export function ContactForm() {
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
       setStatus('success');
-      setValues({ name: '', email: '', phone: '', message: '', company: '' });
+      setValues(EMPTY);
       setAttachment(null);
     } catch (err) {
       setStatus('error');
@@ -167,9 +168,28 @@ export function ContactForm() {
           {(props) => <input {...props} type="email" name="email" autoComplete="email" value={values.email} onChange={setField('email')} disabled={status === 'sending'} required />}
         </Field>
       </div>
-      <Field id="contact-phone" label="Your Phone" error={errors.phone}>
-        {(props) => <input {...props} type="tel" name="phone" autoComplete="tel" value={values.phone} onChange={setField('phone')} disabled={status === 'sending'} required />}
+      <Field id="contact-phone" label="Your Phone" hint="Optional" error={errors.phone}>
+        {(props) => <input {...props} type="tel" name="phone" autoComplete="tel" value={values.phone} onChange={setField('phone')} disabled={status === 'sending'} />}
       </Field>
+      <div style={{ display: 'grid', gap: 24, gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))' }}>
+        {[
+          { field: 'service', label: 'Service', options: SERVICE_OPTIONS },
+          { field: 'budget', label: 'Budget range', options: BUDGET_OPTIONS },
+        ].map(({ field, label, options }) => (
+          <Field key={field} id={`contact-${field}`} label={label} hint="Optional" error={errors[field]}>
+            {(props) => (
+              <select {...props} name={field} value={values[field]} onChange={setField(field)} disabled={status === 'sending'}>
+                <option value="">Select…</option>
+                {options.map((o) => (
+                  <option key={o.value} value={o.value}>
+                    {o.label}
+                  </option>
+                ))}
+              </select>
+            )}
+          </Field>
+        ))}
+      </div>
       <Field id="contact-message" label="Message" hint={`${values.message.length}/${MESSAGE_MAX}`} error={errors.message}>
         {(props) => (
           <textarea
@@ -230,19 +250,11 @@ export function ContactForm() {
         </button>
       </div>
 
-      <div aria-live="polite">
-        {status === 'success' && (
-          <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--success, #22c55e)', display: 'flex', alignItems: 'center', gap: 6 }}>
-            <Icon name="check" size={15} />
-            Thanks — your message is on its way. I&apos;ll reply soon.
-          </p>
-        )}
-        {status === 'error' && (
-          <p role="alert" style={{ margin: 0, fontSize: '0.88rem', color: 'var(--danger, #e5484d)' }}>
-            {statusMessage}
-          </p>
-        )}
-      </div>
+      <Toast
+        type={status}
+        message={status === 'success' ? "Thanks — your message is on its way. I'll reply soon." : status === 'error' ? statusMessage : ''}
+        onClose={() => setStatus('idle')}
+      />
     </form>
   );
 }
