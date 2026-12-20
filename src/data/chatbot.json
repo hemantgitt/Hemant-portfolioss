@@ -1,54 +1,63 @@
 {
-  "greeting": {
-    "answer": "Hi! Ask me about Hemant's:",
-    "points": [
-      "Skills and experience",
-      "Projects",
-      "Services",
-      "Availability"
-    ]
-  },
+  "greeting": "👋 Hi! How can I help you?",
   "fallback": {
-    "answer": "Sorry, I don't have an answer for that. You can:",
-    "points": [
-      "Try one of the buttons below",
-      "Use the contact form"
-    ]
+    "answer": "I don't have an answer for that yet. Ask Hemant directly on WhatsApp, or try one of the questions below."
   },
-  "chips": [
-    {
-      "label": "Your services?"
-    },
-    {
-      "label": "Your projects?"
-    },
-    {
-      "label": "Expense tracker?"
-    },
-    {
-      "label": "Food ordering?"
-    },
-    {
-      "label": "Chat widget?"
-    },
-    {
-      "label": "Price?"
-    },
-    {
-      "label": "Timeline?"
-    },
-    {
-      "label": "Support after launch?"
-    },
-    {
-      "label": "Your availability?"
-    },
-    {
-      "label": "Contact Hemant",
-      "href": "#contact"
-    }
-  ],
   "intents": [
+    {
+      "id": "newsite",
+      "lead": true,
+      "keywords": [
+        "new website",
+        "want a new website"
+      ],
+      "answer": "Great! Hemant can build it for you:",
+      "points": [
+        "Business website or web app",
+        "Works well on phone, tablet and desktop",
+        "Tell us what your business does"
+      ]
+    },
+    {
+      "id": "redesign",
+      "lead": true,
+      "keywords": [
+        "redesign",
+        "re design",
+        "redesign your website"
+      ],
+      "answer": "Sure. A redesign can include:",
+      "points": [
+        "A modern, mobile-friendly design",
+        "Faster loading",
+        "Accessibility fixes",
+        "Share your current website link on WhatsApp"
+      ]
+    },
+    {
+      "id": "share",
+      "phone": true,
+      "keywords": [
+        "share your contact",
+        "contact number",
+        "my number",
+        "call me",
+        "call back"
+      ],
+      "answer": "Type your 10-digit mobile number below. It will be sent to Hemant for a call back."
+    },
+    {
+      "id": "location",
+      "map": true,
+      "keywords": [
+        "based",
+        "where are you",
+        "location",
+        "address",
+        "map"
+      ],
+      "answer": "Hemant is based in Najafgarh, Delhi 110043."
+    },
     {
       "id": "hire",
       "lead": true,
@@ -67,9 +76,9 @@
       ],
       "answer": "Great! To get started:",
       "points": [
-        "Email Hemant with the button below",
-        "Or WhatsApp +91-8700858191",
-        "Share what you need built"
+        "Message Hemant on WhatsApp with the button below",
+        "Share what you need built",
+        "You get a quote and a timeline"
       ]
     },
     {
@@ -136,7 +145,9 @@
         "offer",
         "what do you do",
         "help with",
-        "kya karte"
+        "kya karte",
+        "what can you build",
+        "can you build"
       ],
       "answer": "Hemant offers:",
       "points": [
@@ -165,10 +176,11 @@
       ],
       "answer": "About pricing:",
       "points": [
-        "It depends on the scope",
-        "Send your details through the contact form",
-        "Hemant will reply with a quote"
-      ]
+        "It depends on the features you need",
+        "Share your requirement on WhatsApp",
+        "Hemant replies with a quote"
+      ],
+      "lead": true
     },
     {
       "id": "timeline",
@@ -185,7 +197,8 @@
         "It depends on the scope",
         "A discovery call comes first",
         "You get a written estimate with milestones before work starts"
-      ]
+      ],
+      "lead": true
     },
     {
       "id": "support",
@@ -214,14 +227,16 @@
         "start",
         "join",
         "notice period",
-        "open to"
+        "open to",
+        "job"
       ],
       "answer": "Hemant is open to:",
       "points": [
         "Senior frontend roles",
         "Freelance projects",
-        "For start dates, get in touch directly"
-      ]
+        "For start dates, ask on WhatsApp"
+      ],
+      "lead": true
     },
     {
       "id": "experience",
@@ -240,7 +255,7 @@
         "Senior Software Engineer (Frontend)",
         "6 years of production React and Next.js work",
         "Automotive, healthcare, entertainment and government platforms",
-        "Based in Delhi"
+        "Based in Najafgarh, Delhi"
       ]
     },
     {
@@ -276,7 +291,8 @@
         "case study",
         "work samples",
         "demo",
-        "demos"
+        "demos",
+        "your work"
       ],
       "answer": "Hemant is currently building:",
       "points": [
@@ -313,10 +329,10 @@
       ],
       "answer": "Contact Hemant:",
       "points": [
-        "Email: hemantjha215@gmail.com",
-        "Phone / WhatsApp: +91-8700858191",
-        "Or use the contact form"
-      ]
+        "WhatsApp or call: +91-8700858191",
+        "Or use the contact form on this site"
+      ],
+      "lead": true
     },
     {
       "id": "greeting",
@@ -328,5 +344,16 @@
       ],
       "answer": "Hello! What would you like to know about Hemant?"
     }
+  ],
+  "teaser": {
+    "title": "Hi there 👋",
+    "text": "How may I help you?"
+  },
+  "questions": [
+    "Do you want a new website?",
+    "Do you want to redesign your website?",
+    "How much will it cost?",
+    "Share your contact number",
+    "Where are you based?"
   ]
 }

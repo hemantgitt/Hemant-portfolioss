@@ -4,6 +4,7 @@ import { SectionHeader } from '../SectionHeader.jsx';
 import { Icon } from '../Icon.jsx';
 import { LinkedInIcon } from '../LinkedInIcon.jsx';
 import { ContactForm } from '../ContactForm.jsx';
+import { MapView, MAP_URL } from '../MapView.jsx';
 import { useIntersectionObserver } from '../../hooks/useIntersectionObserver.js';
 
 const INFO_ROWS = [
@@ -71,6 +72,19 @@ export function ContactSection({ reducedMotion }) {
           <div className="contact-card-form">
             <ContactForm />
           </div>
+        </div>
+
+        <div className="contact-map">
+          <div className="contact-map-info">
+            <p className="contact-map-label">Based in</p>
+            <h3>Najafgarh, Delhi</h3>
+            <p>PIN 110043, India</p>
+            <a href={MAP_URL} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
+              <Icon name="map-pin" size={14} />
+              Get directions
+            </a>
+          </div>
+          <MapView />
         </div>
       </div>
     </section>
