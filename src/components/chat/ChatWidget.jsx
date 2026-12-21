@@ -31,11 +31,33 @@ async function sendNumber(phone) {
   }
 }
 
+// Messages with a phone number or email address never go to the AI.
+const PERSONAL = /\d(?:[\s-]?\d){7,}|\S+@\S+\.\S+/;
+
+/** Gemini's answer through /api/chat, or null so the fixed answers are used. */
+async function askAI(history, content) {
+  const messages = [...history, { role: 'user', content }]
+    .filter((m) => !PERSONAL.test(m.content))
+    .slice(-7)
+    .map((m) => ({ role: m.role, content: [m.content, ...(m.points ?? [])].join('\n').slice(0, 600) }));
+  try {
+    const res = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages }),
+      signal: AbortSignal.timeout(10000),
+    });
+    return res.ok ? (await res.json()).reply || null : null;
+  } catch {
+    return null;
+  }
+}
+
 function Message({ role, content, points, map }) {
   const bubble = (
     <div className={`chat-msg${role === 'user' ? ' chat-msg-user' : ''}`}>
       <span className="sr-only">{role === 'user' ? 'You: ' : 'Assistant: '}</span>
-      {content}
+      <span style={{ whiteSpace: 'pre-line' }}>{content}</span>
       {points && (
         <ul className="chat-points">
           {points.map((point) => (
@@ -63,7 +85,8 @@ function Message({ role, content, points, map }) {
 }
 
 /** Floating bottom-right chat bubble and panel (full screen on small screens).
- * Answers come from src/data/chatbot.json; there is no AI or API call. */
+ * Suggested questions get fixed answers from src/data/chatbot.json; typed
+ * questions go to Gemini, with the fixed answers as the fallback. */
 export function ChatWidget() {
   const [open, setOpen] = useState(false);
   const [teaser, setTeaser] = useState(true); // until closed with the cross
@@ -145,7 +168,7 @@ export function ChatWidget() {
     else reply({ content: 'I could not send your number. Please message Hemant on WhatsApp.', cta: `my number is ${phone}` });
   };
 
-  const send = (text) => {
+  const send = async (text) => {
     const content = text.trim().slice(0, MAX_CHARS);
     if (!content || typing) return;
     setMessages((m) => [...m, { role: 'user', content }]);
@@ -160,7 +183,14 @@ export function ChatWidget() {
     const { answer, points, map, phone } = intent ?? chatbot.fallback;
     const cta = !intent || intent.lead ? content : null;
     setAskPhone(Boolean(phone));
-    replyTimer.current = setTimeout(() => reply({ content: answer, points, map, cta }), REPLY_DELAY);
+    const fixed = () => reply({ content: answer, points, map, cta });
+    if (phone || map || chatbot.questions.includes(content) || PERSONAL.test(content)) {
+      replyTimer.current = setTimeout(fixed, REPLY_DELAY);
+      return;
+    }
+    const ai = await askAI(messages, content);
+    if (ai) reply({ content: ai, cta });
+    else fixed();
   };
 
   const last = messages.at(-1);
@@ -267,7 +297,7 @@ export function ChatWidget() {
               <Icon name="send" size={16} />
             </button>
           </form>
-          <p className="chat-note">Automated answers</p>
+          <p className="chat-note">AI answers may be wrong. Don’t share personal details.</p>
         </div>
       </Presence>
     </>
