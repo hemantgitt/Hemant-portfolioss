@@ -32,12 +32,15 @@ export function Hero() {
           </h1>
           <p className="hero-summary">{hero.summary}</p>
           <div className="hero-actions">
-            <a href="#contact" className="btn btn-primary">
+            <a href="#contact" className="btn btn-primary start-btn">
               Start a project
               <Icon name="arrow-down-right" size={15} />
             </a>
-            <a href={site.resumeUrl} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
-              <Icon name="eye" size={15} />
+            <a href={site.resumeUrl} target="_blank" rel="noopener noreferrer" className="btn btn-outline resume-btn">
+              <span aria-hidden="true" className="resume-eye">
+                <Icon name="eye-closed" size={16} />
+                <Icon name="eye" size={16} />
+              </span>
               View resume
             </a>
           </div>

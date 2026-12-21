@@ -85,15 +85,25 @@ export function Header({ active, onNavigate, isDark, onToggleTheme, onOpenA11yPa
           </ul>
         </nav>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <a className="header-status desk-flex" href={hrefFor('#contact')} onClick={(e) => handleNavClick(e, '#contact')}>
+            <span aria-hidden="true" className="header-status-dot" />
+            Available for work
+            <Icon name="arrow-down-right" size={14} />
+          </a>
+          <div className="header-tools">
           <button
             type="button"
-            aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+            role="switch"
+            aria-checked={isDark}
+            aria-label="Dark theme"
             title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
             onClick={onToggleTheme}
-            className="icon-btn"
+            className="theme-switch"
           >
-            <Icon name={isDark ? 'sun' : 'moon'} size={16} />
+            <span aria-hidden="true">
+              <Icon name={isDark ? 'moon' : 'sun'} size={13} />
+            </span>
           </button>
           <button
             type="button"
@@ -106,9 +116,7 @@ export function Header({ active, onNavigate, isDark, onToggleTheme, onOpenA11yPa
           >
             <Icon name="a-large-small" size={18} />
           </button>
-          <a className="btn btn-primary header-hire" href={hrefFor('#contact')} onClick={(e) => handleNavClick(e, '#contact')}>
-            Start a Project
-          </a>
+          </div>
           <button
             className={`mob-only icon-btn hamburger-btn${menuOpen ? ' is-open' : ''}`}
             type="button"
@@ -148,11 +156,6 @@ export function Header({ active, onNavigate, isDark, onToggleTheme, onOpenA11yPa
               </a>
             </li>
           ))}
-          <li style={{ padding: 6, borderTop: '1px solid var(--border)' }}>
-            <a href={hrefFor('#contact')} onClick={(e) => handleNavClick(e, '#contact')} className="btn btn-primary" style={{ justifyContent: 'center', minHeight: 44, width: '100%' }}>
-              Start a Project
-            </a>
-          </li>
         </ul>
       </nav>
     </header>
