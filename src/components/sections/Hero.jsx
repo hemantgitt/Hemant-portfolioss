@@ -33,7 +33,7 @@ export function Hero() {
           <p className="hero-summary">{hero.summary}</p>
           <div className="hero-actions">
             <a href="#contact" className="btn btn-primary">
-              Hire me
+              Start a project
               <Icon name="arrow-down-right" size={15} />
             </a>
             <a href={site.resumeUrl} target="_blank" rel="noopener noreferrer" className="btn btn-outline">

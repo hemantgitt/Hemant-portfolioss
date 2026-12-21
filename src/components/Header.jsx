@@ -106,11 +106,8 @@ export function Header({ active, onNavigate, isDark, onToggleTheme, onOpenA11yPa
           >
             <Icon name="a-large-small" size={18} />
           </button>
-          <a className="icon-btn desk-flex header-resume" href={site.resumeUrl} download={site.resumeDownloadName} aria-label="Download resume" title="Download resume">
-            <Icon name="download" size={16} />
-          </a>
           <a className="btn btn-primary header-hire" href={hrefFor('#contact')} onClick={(e) => handleNavClick(e, '#contact')}>
-            Hire Me
+            Start a Project
           </a>
           <button
             className={`mob-only icon-btn hamburger-btn${menuOpen ? ' is-open' : ''}`}
@@ -153,19 +150,7 @@ export function Header({ active, onNavigate, isDark, onToggleTheme, onOpenA11yPa
           ))}
           <li style={{ padding: 6, borderTop: '1px solid var(--border)' }}>
             <a href={hrefFor('#contact')} onClick={(e) => handleNavClick(e, '#contact')} className="btn btn-primary" style={{ justifyContent: 'center', minHeight: 44, width: '100%' }}>
-              Hire Me
-            </a>
-          </li>
-          <li style={{ padding: 6, borderTop: '1px solid var(--border)' }}>
-            <a
-              href={site.resumeUrl}
-              download={site.resumeDownloadName}
-              onClick={() => setMenuOpen(false)}
-              className="btn btn-outline"
-              style={{ justifyContent: 'center', minHeight: 44, width: '100%' }}
-            >
-              <Icon name="download" size={14} />
-              Download Resume
+              Start a Project
             </a>
           </li>
         </ul>
