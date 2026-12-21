@@ -27,9 +27,13 @@ export function ServicesSection({ reducedMotion, isPage = false }) {
         <ul className="services-grid swipe-row">
           {SERVICES.map((s) => (
             <li key={s.id} className="feature-card service-card">
-              <span className="icon-chip">
-                <Icon name={s.icon} size={16} />
-              </span>
+              {s.image ? (
+                <img className="service-image" src={s.image} alt="" width="720" height="480" loading="lazy" decoding="async" />
+              ) : (
+                <span className="icon-chip">
+                  <Icon name={s.icon} size={16} />
+                </span>
+              )}
               {s.badge && <span className="service-badge">{s.badge}</span>}
               <Heading>{s.title}</Heading>
               <p className="service-desc">{s.description}</p>
