@@ -40,7 +40,7 @@
       "phone": true,
       "keywords": [
         "share your contact",
-        "contact number",
+        "share your contact number",
         "my number",
         "call me",
         "call back"
@@ -51,11 +51,10 @@
       "id": "location",
       "map": true,
       "keywords": [
-        "based",
         "where are you",
-        "location",
-        "address",
-        "map"
+        "where is hemant",
+        "based in",
+        "location"
       ],
       "answer": "Hemant is based in Najafgarh, Delhi 110043."
     },

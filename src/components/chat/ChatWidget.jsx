@@ -31,7 +31,7 @@ async function sendNumber(phone) {
   }
 }
 
-// Messages with a phone number or email address never go to the AI.
+// Phone numbers and email addresses never go to the AI.
 const PERSONAL = /\d(?:[\s-]?\d){7,}|\S+@\S+\.\S+/;
 
 const SESSION_LIMIT = 15; // AI questions per visit
@@ -46,9 +46,9 @@ const readStore = () => {
 /** Gemini's answer through /api/chat, or null so the fixed answers are used. */
 async function askAI(history, content) {
   const { count = 0, answers = {} } = readStore();
-  // A repeated question reuses its answer. Very short ones ("tell me more") depend on the chat.
+  // A repeated question reuses its answer, unless it depends on the chat ("tell me more about it").
   const key = content.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-  const repeatable = key.split(' ').length > 2;
+  const repeatable = key.split(' ').length > 2 && !/\b(it|that|this|them|those|these|more|one)\b/.test(key);
   if (repeatable && answers[key]) return answers[key];
   if (count >= SESSION_LIMIT) return null;
   const save = (reply) => {
@@ -60,9 +60,9 @@ async function askAI(history, content) {
     return reply;
   };
   const messages = [...history, { role: 'user', content }]
-    .filter((m) => !PERSONAL.test(m.content))
     .slice(-7)
-    .map((m) => ({ role: m.role, content: [m.content, ...(m.points ?? [])].join('\n').slice(0, 600) }));
+    // Numbers are masked, not dropped: a missing reply makes the AI answer the old question again.
+    .map((m) => ({ role: m.role, content: [m.content, ...(m.points ?? [])].join('\n').replace(new RegExp(PERSONAL, 'g'), '[hidden]').slice(0, 600) }));
   try {
     const res = await fetch('/api/chat', {
       method: 'POST',
@@ -197,8 +197,8 @@ export function ChatWidget() {
     setMessages((m) => [...m, { role: 'user', content }]);
     setInput('');
     setTyping(true);
-    // After "Call back", a message with digits is the number.
-    if (askPhone && /\d/.test(content)) {
+    // After "Call back", a message with enough digits is the number.
+    if (askPhone && content.replace(/\D/g, '').length >= 6) {
       shareNumber(content);
       return;
     }
