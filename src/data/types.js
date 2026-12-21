@@ -38,6 +38,7 @@
 /**
  * @typedef {Object} ExperienceEntry
  * @property {string} company
+ * @property {string} [logo]
  * @property {string} title
  * @property {string} meta
  * @property {string[]} points

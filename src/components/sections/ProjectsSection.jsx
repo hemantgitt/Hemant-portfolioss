@@ -36,7 +36,7 @@ export function ProjectsSection({ reducedMotion }) {
     <section id="projects" ref={ref} aria-labelledby="proj-h" className={visible ? 'reveal-in' : 'reveal-init'} style={{ borderTop: '1px solid var(--border)' }}>
       <div style={{ maxWidth: 1180, margin: '0 auto', padding: 'var(--space-section) 20px' }}>
         <SectionHeader eyebrow={projects.eyebrow} title={projects.title} id="proj-h" subtitle={projects.intro} style={{ marginBottom: 24 }} />
-        <ul className="swipe-row" style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 320px), 1fr))' }}>
+        <ul className="swipe-row projects-grid" style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 320px), 1fr))' }}>
           {projects.items.map((p) => (
             <ProjectCard key={p.id} project={p} onOpen={openProject} />
           ))}

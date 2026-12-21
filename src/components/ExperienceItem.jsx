@@ -9,8 +9,8 @@ function ExperienceItemBase({ item, open, onToggle }) {
     <li className={`job${open ? ' is-open' : ''}`}>
       <h3>
         <button type="button" className="job-summary-row" aria-expanded={open} aria-controls={panelId} onClick={() => onToggle(item.company)}>
-          <span className="job-mark" aria-hidden="true">
-            {item.company[0]}
+          <span className={`job-mark${item.logo ? ' has-logo' : ''}`} aria-hidden="true">
+            {item.logo ? <img src={item.logo} alt="" width="44" height="44" loading="lazy" /> : item.company[0]}
           </span>
           <span className="job-head">
             <strong>{item.company}</strong>
