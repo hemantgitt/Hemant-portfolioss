@@ -29,7 +29,7 @@ export default [
   },
   {
     files: ['api/**/*.js'],
-    languageOptions: { globals: { ...globals.node } },
+    languageOptions: { ecmaVersion: 'latest', globals: { ...globals.node } },
   },
   prettierConfig,
 ];
