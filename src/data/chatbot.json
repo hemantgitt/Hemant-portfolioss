@@ -14,6 +14,7 @@
       "answer": "Great! Hemant can build it for you:",
       "points": [
         "Business website or web app",
+        "Built end to end, with testing and deployment",
         "Works well on phone, tablet and desktop",
         "Tell us what your business does"
       ]
@@ -155,8 +156,8 @@
         "Restaurant QR Menu & Order System",
         "AI Customer Support Widget",
         "Frontend development (React / Next.js)",
-        "Performance optimisation",
-        "Accessibility audits and fixes (WCAG 2.1 AA)"
+        "Backend and database (Node.js, PostgreSQL)",
+        "Deployment and security on AWS"
       ]
     },
     {
@@ -231,7 +232,7 @@
       ],
       "answer": "Hemant is open to:",
       "points": [
-        "Senior frontend roles",
+        "Senior developer roles",
         "Freelance projects",
         "For start dates, ask on WhatsApp"
       ],
@@ -252,7 +253,7 @@
       "answer": "About Hemant:",
       "points": [
         "Senior Software Engineer (Frontend)",
-        "6 years of production React and Next.js work",
+        "7+ years of production React and Next.js work",
         "Automotive, healthcare, entertainment and government platforms",
         "Based in Najafgarh, Delhi"
       ]
@@ -264,6 +265,16 @@
         "skills",
         "tech",
         "stack",
+        "full stack",
+        "backend",
+        "node",
+        "express",
+        "database",
+        "sql",
+        "postgres",
+        "aws",
+        "redis",
+        "deployment",
         "react",
         "next",
         "typescript",
@@ -275,10 +286,10 @@
       "answer": "Main skills:",
       "points": [
         "React, Next.js and TypeScript",
-        "Frontend architecture",
-        "Performance (Core Web Vitals)",
-        "Accessibility (WCAG 2.1 AA)",
-        "API integration, security and testing"
+        "Node.js and Express APIs",
+        "PostgreSQL, SQL and Redis",
+        "AWS deployment and security",
+        "Testing, performance and accessibility"
       ]
     },
     {

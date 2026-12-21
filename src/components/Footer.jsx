@@ -25,7 +25,7 @@ export function Footer({ reducedMotion } = {}) {
     <footer ref={ref} className="site-footer">
       <div className={`site-footer-inner ${visible ? 'reveal-in' : 'reveal-init'}`}>
         <div className="site-footer-cta">
-          <p>Have a project in mind?</p>
+          <p>Need a complete web app, end to end?</p>
           <a href={hrefFor('#contact')} className="btn">
             Let’s talk
             <Icon name="arrow-down-right" size={16} />

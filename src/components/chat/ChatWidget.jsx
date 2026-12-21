@@ -1,3 +1,4 @@
+import { ContactFab } from '../ContactFab.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from '../Icon.jsx';
 import { Logo } from '../Logo.jsx';
@@ -169,6 +170,7 @@ export function ChatWidget() {
 
   return (
     <>
+      {!open && <ContactFab />}
       <Presence show={!open && teaser}>
         <div className="chat-teaser">
           <button type="button" className="chat-teaser-text" onClick={() => setOpen(true)}>

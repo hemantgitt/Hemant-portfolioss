@@ -9,22 +9,28 @@ export function SkillsSection({ reducedMotion }) {
   return (
     <section id="skills" ref={ref} aria-labelledby="skills-h" className={visible ? 'reveal-in' : 'reveal-init'} style={{ borderTop: '1px solid var(--border)' }}>
       <div className="section-inner">
-        <SectionHeader eyebrow={skills.eyebrow} title={skills.title} id="skills-h" style={{ marginBottom: 28 }} />
-        <div className="skill-bento">
+        <SectionHeader eyebrow={skills.eyebrow} title={skills.title} subtitle={skills.subtitle} id="skills-h" style={{ marginBottom: 28 }} />
+        <ol className={`stack${visible ? ' card-reveal-in' : ''}`} style={visible ? undefined : { opacity: 0 }}>
           {skills.groups.map((g) => (
-            <section key={g.id} aria-labelledby={g.id} className={`skill-card skill-card-${g.id}${visible ? ' card-reveal-in' : ''}`} style={visible ? undefined : { opacity: 0 }}>
-              <h3 id={g.id}>
+            <li key={g.id} className="stack-layer">
+              <span className="stack-icon">
                 <Icon name={g.icon} size={18} />
-                {g.name}
-              </h3>
-              <ul>
+              </span>
+              <div className="stack-head">
+                <h3 id={g.id}>{g.name}</h3>
+                <p>{g.tagline}</p>
+              </div>
+              <ul aria-labelledby={g.id}>
                 {g.items.map((s) => (
                   <SkillBadge key={s.name} {...s} />
                 ))}
               </ul>
-            </section>
+              <span className="stack-arrow" aria-hidden="true">
+                <Icon name="arrow-right" size={14} />
+              </span>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

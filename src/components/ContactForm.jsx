@@ -138,11 +138,11 @@ export function ContactForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit} noValidate style={{ display: 'grid', gap: 24 }}>
+    <form onSubmit={handleSubmit} noValidate className="contact-form">
       {/* Honeypot: hidden from people, often filled by bots. */}
       <input className="sr-only" name="botcheck" tabIndex={-1} aria-hidden="true" autoComplete="off" value={values.botcheck} onChange={setField('botcheck')} />
 
-      <div style={{ display: 'grid', gap: 24, gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))' }}>
+      <div className="contact-form-row">
         <Field id="contact-name" label="Your Name" error={errors.name}>
           {(props) => <input {...props} type="text" name="name" autoComplete="name" maxLength={NAME_MAX} value={values.name} onChange={setField('name')} onBlur={checkField('name')} required />}
         </Field>
@@ -153,7 +153,7 @@ export function ContactForm() {
       <Field id="contact-phone" label="Your Phone" hint="Optional" error={errors.phone}>
         {(props) => <input {...props} type="tel" name="phone" autoComplete="tel" inputMode="numeric" pattern="[0-9]*" placeholder="10-digit mobile number" value={values.phone} onChange={setField('phone')} onBlur={checkField('phone')} />}
       </Field>
-      <div style={{ display: 'grid', gap: 24, gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))' }}>
+      <div className="contact-form-row">
         {[
           { field: 'service', label: 'Service', options: SERVICE_OPTIONS },
           { field: 'budget', label: 'Budget range', options: BUDGET_OPTIONS },
@@ -194,9 +194,6 @@ export function ContactForm() {
           <Icon name="mail" size={15} />
           {sending ? 'Sending…' : 'Send message'}
         </button>
-        <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--muted)' }}>
-          Or write to <a href={site.emailHref}>{site.email}</a>.
-        </p>
       </div>
 
       <Toast type={toast.type} message={toast.message} onClose={() => setToast((t) => ({ ...t, message: '' }))} />

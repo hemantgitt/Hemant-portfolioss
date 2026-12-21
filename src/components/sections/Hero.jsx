@@ -9,12 +9,12 @@ import { Presence } from '../Presence.jsx';
 // Bump when public/images/hero-cutout.webp is replaced, so caches refetch it.
 const HERO_PHOTO_VERSION = 1;
 
-const STACK = ['react', 'nextdotjs', 'typescript'];
+const STACK = ['react', 'nextdotjs', 'typescript', 'nodedotjs', 'postgresql', 'aws'];
 
 const STATS = [
-  { value: '6', unit: 'yrs', label: 'In production' },
-  { value: '4', unit: '', label: 'Industry sectors' },
-  { value: '4', unit: '', label: 'Engineers mentored' },
+  { value: '7+', unit: 'yrs', label: 'In production' },
+  { value: '6', unit: '', label: 'Industry sectors' },
+  { value: '1', unit: '', label: 'Developer, start to finish' },
 ];
 
 export function Hero() {
@@ -28,7 +28,7 @@ export function Hero() {
             {hero.name}, {hero.title}
           </p>
           <h1 id="hero-h" className="hero-title hero-title-in">
-            Fast, accessible web apps, built to last
+            Complete web apps, built end to end
           </h1>
           <p className="hero-summary">{hero.summary}</p>
           <div className="hero-actions">
@@ -45,7 +45,7 @@ export function Hero() {
 
         <div className="hero-open">
           <span aria-hidden="true" className="hero-open-step" />
-          <div className="hero-stack" aria-label="React, Next.js and TypeScript" role="img">
+          <div className="hero-stack" aria-label="React, Next.js, TypeScript, Node.js, PostgreSQL and AWS" role="img">
             {STACK.map((slug) => (
               <span key={slug}>
                 <BrandIcon slug={slug} size={18} />
@@ -72,27 +72,14 @@ export function Hero() {
             height={890}
             fetchPriority="high"
           />
-          <div className="hero-board">
-            <p className="hero-board-title">Faster page load</p>
-            <p className="hero-speed">
-              <strong>31%</strong>
-              <small>quicker main content (LCP)</small>
-            </p>
-            <div className="hero-bars" role="img" aria-label="Load time went from 3.8 seconds to 2.6 seconds">
-              <span style={{ width: '100%' }}>3.8s before</span>
-              <span style={{ width: '68%' }}>2.6s now</span>
-            </div>
-            <dl>
-              <div>
-                <dt>Bundle size</dt>
-                <dd>−25%</dd>
-              </div>
-              <div>
-                <dt>Accessibility bugs</dt>
-                <dd>−20%</dd>
-              </div>
-            </dl>
-          </div>
+          <ul className="hero-board" aria-label="What you get">
+            {['Frontend', 'Backend', 'Deployment'].map((g) => (
+              <li key={g}>
+                <Icon name="check" size={14} />
+                {g}
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* The key numbers; a click opens the full quick stats. */}

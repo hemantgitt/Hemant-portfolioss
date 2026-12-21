@@ -1,19 +1,19 @@
 {
   "name": "Hemant Jha",
-  "title": "Senior Frontend Engineer",
-  "availabilityText": "Open to senior roles and freelance projects",
-  "headline": "I build fast, accessible web apps with React and Next.js.",
-  "summary": "Six years of production work across automotive, healthcare, entertainment and government platforms, with a focus on performance, accessibility and security.",
+  "title": "Full Stack Developer",
+  "availabilityText": "Available for freelance projects and roles",
+  "headline": "I build complete web apps, from interface and backend to testing and deployment.",
+  "summary": "Frontend, backend and deployment from one developer, backed by 7+ years of production experience.",
   "facts": [
     {
       "label": "Experience",
-      "value": "6 years",
-      "note": "Production React & Next.js"
+      "value": "7+ years",
+      "note": "Production web apps"
     },
     {
       "label": "Domains",
-      "value": "4 sectors",
-      "note": "Automotive, healthcare, entertainment, government"
+      "value": "6 sectors",
+      "note": "Automotive, healthcare, entertainment, government and more"
     },
     {
       "label": "Most recent role",

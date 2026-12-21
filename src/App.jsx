@@ -4,7 +4,6 @@ import { Hero } from './components/sections/Hero.jsx';
 import { ScrollProgressBar } from './components/ScrollProgressBar.jsx';
 import { AccessibilityPanel } from './components/AccessibilityPanel.jsx';
 import { BackToTop } from './components/BackToTop.jsx';
-import { UpdateBanner } from './components/UpdateBanner.jsx';
 import { AboutSection } from './components/sections/AboutSection.jsx';
 import { SkillsSection } from './components/sections/SkillsSection.jsx';
 import { ExperienceSection } from './components/sections/ExperienceSection.jsx';
@@ -19,7 +18,6 @@ import { ProjectPage } from './components/ProjectPage.jsx';
 import { ServicesSection } from './components/sections/ServicesSection.jsx';
 import { ChatWidget } from './components/chat/ChatWidget.jsx';
 import { useTheme } from './hooks/useTheme.js';
-import { useServiceWorkerUpdate } from './hooks/useServiceWorkerUpdate.js';
 import { useAccentColor } from './hooks/useAccentColor.js';
 import { useAccessibilityPreferences } from './hooks/useAccessibilityPreferences.js';
 import { useReducedMotion } from './hooks/useReducedMotion.js';
@@ -48,7 +46,6 @@ export default function App() {
   const a11y = useAccessibilityPreferences();
   const reducedMotion = useReducedMotion(a11y.motionOff);
   const { active, setActive, showBackToTop, suppress } = useScrollSpy(SECTION_IDS);
-  const { updateAvailable, applyUpdate } = useServiceWorkerUpdate();
   const footerRef = useRef(null);
   const [footerInView, setFooterInView] = useState(false);
   const [projectRouteId] = useState(getInitialProjectRouteId);
@@ -91,7 +88,7 @@ export default function App() {
 
   useEffect(() => {
     if (!isServicesPage) return;
-    document.title = 'Freelance React & Next.js Services | Hemant Jha';
+    document.title = 'Freelance Full Stack Web Development Services | Hemant Jha';
   }, []);
 
   const handleNavigate = useCallback(
@@ -208,8 +205,6 @@ export default function App() {
       </div>
 
       <BackToTop visible={backToTopVisible} onClick={scrollToTop} />
-
-      {updateAvailable && <UpdateBanner onRefresh={applyUpdate} />}
 
       {a11yPanel}
       <ChatWidget />

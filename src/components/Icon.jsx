@@ -8,7 +8,9 @@ import {
   ArrowRight,
   ArrowUp,
   Atom,
+  ALargeSmall,
   Bot,
+  Smartphone,
   Braces,
   Briefcase,
   ChartLine,
@@ -78,10 +80,12 @@ import {
   Users,
   Utensils,
   Volume2,
+  Wallet,
   Wind,
   Wrench,
   X,
   Zap,
+  Info,
 } from 'lucide-react';
 
 /**
@@ -94,6 +98,7 @@ import {
  */
 const REGISTRY = {
   accessibility: Accessibility,
+  'a-large-small': ALargeSmall,
   activity: Activity,
   'align-left': AlignLeft,
   anchor: Anchor,
@@ -171,6 +176,9 @@ const REGISTRY = {
   users: Users,
   utensils: Utensils,
   'volume-2': Volume2,
+  info: Info,
+  smartphone: Smartphone,
+  wallet: Wallet,
   wind: Wind,
   wrench: Wrench,
   x: X,

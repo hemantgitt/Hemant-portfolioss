@@ -99,12 +99,12 @@ export function Header({ active, onNavigate, isDark, onToggleTheme, onOpenA11yPa
             type="button"
             aria-expanded={panelOpen}
             aria-controls="a11y-panel"
-            aria-label="Accessibility preferences"
-            title="Accessibility preferences"
+            aria-label="Text size and display settings"
+            title="Text size and display settings"
             onClick={onOpenA11yPanel}
             className="icon-btn"
           >
-            <Icon name="accessibility" size={16} />
+            <Icon name="a-large-small" size={18} />
           </button>
           <a className="icon-btn desk-flex header-resume" href={site.resumeUrl} download={site.resumeDownloadName} aria-label="Download resume" title="Download resume">
             <Icon name="download" size={16} />

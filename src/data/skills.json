@@ -1,10 +1,12 @@
 {
   "eyebrow": "02 — Skills",
-  "title": "Technologies I work with",
+  "title": "The whole stack, covered",
+  "subtitle": "Everything your app needs, from the first screen to the live server.",
   "groups": [
     {
       "id": "sg-fe",
       "name": "Frontend",
+      "tagline": "What your customers see",
       "icon": "code-xml",
       "items": [
         {
@@ -13,7 +15,7 @@
           "brand": "react"
         },
         {
-          "name": "Next.js (SSR/ISR)",
+          "name": "Next.js",
           "icon": "triangle",
           "brand": "nextdotjs"
         },
@@ -23,7 +25,7 @@
           "brand": "typescript"
         },
         {
-          "name": "JavaScript (ES6+)",
+          "name": "JavaScript",
           "icon": "braces",
           "brand": "javascript"
         },
@@ -32,18 +34,6 @@
           "icon": "wind",
           "brand": "tailwindcss"
         },
-        {
-          "name": "Micro Frontend (Module Federation)",
-          "icon": "layout-template",
-          "brand": "webpack"
-        }
-      ]
-    },
-    {
-      "id": "sg-state",
-      "name": "State & data",
-      "icon": "database",
-      "items": [
         {
           "name": "Redux Toolkit",
           "icon": "refresh-cw",
@@ -55,6 +45,28 @@
           "brand": "reactquery"
         },
         {
+          "name": "Micro Frontends",
+          "icon": "layout-template",
+          "brand": "webpack"
+        }
+      ]
+    },
+    {
+      "id": "sg-be",
+      "name": "Backend & data",
+      "tagline": "Where your business logic runs",
+      "icon": "database",
+      "items": [
+        {
+          "name": "Node.js",
+          "icon": "braces",
+          "brand": "nodedotjs"
+        },
+        {
+          "name": "Express",
+          "icon": "plug"
+        },
+        {
           "name": "REST APIs",
           "icon": "plug"
         },
@@ -62,22 +74,51 @@
           "name": "GraphQL",
           "icon": "share-2",
           "brand": "graphql"
+        },
+        {
+          "name": "PostgreSQL",
+          "icon": "database",
+          "brand": "postgresql"
+        },
+        {
+          "name": "Redis",
+          "icon": "database"
+        }
+      ]
+    },
+    {
+      "id": "sg-cloud",
+      "name": "Cloud & security",
+      "tagline": "How it goes live and stays safe",
+      "icon": "cloud",
+      "items": [
+        {
+          "name": "AWS",
+          "icon": "cloud",
+          "brand": "aws"
+        },
+        {
+          "name": "Docker",
+          "icon": "container",
+          "brand": "docker"
+        },
+        {
+          "name": "GitHub Actions",
+          "icon": "git-branch",
+          "brand": "githubactions"
+        },
+        {
+          "name": "JWT & roles",
+          "icon": "shield-check"
         }
       ]
     },
     {
       "id": "sg-qa",
-      "name": "Quality & performance",
-      "icon": "gauge",
+      "name": "Quality & AI",
+      "tagline": "Tested, fast and delivered sooner",
+      "icon": "zap",
       "items": [
-        {
-          "name": "Core Web Vitals",
-          "icon": "gauge"
-        },
-        {
-          "name": "WCAG 2.1 AA",
-          "icon": "accessibility"
-        },
         {
           "name": "Jest",
           "icon": "flask-conical",
@@ -87,27 +128,14 @@
           "name": "React Testing Library",
           "icon": "test-tube",
           "brand": "testinglibrary"
-        }
-      ]
-    },
-    {
-      "id": "sg-tool",
-      "name": "Tooling & AI",
-      "icon": "wrench",
-      "items": [
-        {
-          "name": "GitHub Actions",
-          "icon": "git-branch",
-          "brand": "githubactions"
         },
         {
-          "name": "Docker",
-          "icon": "container",
-          "brand": "docker"
+          "name": "Core Web Vitals",
+          "icon": "gauge"
         },
         {
-          "name": "AWS (EC2, S3, CloudFront)",
-          "icon": "cloud"
+          "name": "WCAG 2.1 AA",
+          "icon": "accessibility"
         },
         {
           "name": "Claude",
