@@ -1,4 +1,7 @@
+import { SwipeHint } from '../SwipeHint.jsx';
 import { useState } from 'react';
+import { Presence } from '../Presence.jsx';
+import { ServiceModal } from '../ServiceModal.jsx';
 import { SERVICES, PROCESS_STEPS, FAQS } from '../../../shared/services.js';
 import { SectionHeader } from '../SectionHeader.jsx';
 import { Icon } from '../Icon.jsx';
@@ -11,6 +14,17 @@ export function ServicesSection({ reducedMotion, isPage = false }) {
   const [ref, visible] = useIntersectionObserver({ reduced: reducedMotion, threshold: 0.01 });
   const [stepsRef, stepsVisible] = useIntersectionObserver({ reduced: reducedMotion, threshold: 0.3 });
   const [openFaq, setOpenFaq] = useState(0); // one answer open at a time; -1 = none
+  const [detailsFor, setDetailsFor] = useState(null);
+
+  // Close the popup before scrolling: on close it hands focus back to "Know more".
+  // Without a contact form on the page (/services), the link navigates as usual.
+  const quoteFromModal = (e) => {
+    if (!document.getElementById('contact') || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    const { id } = detailsFor;
+    setDetailsFor(null);
+    setTimeout(() => selectService({ preventDefault() {} }, id), 250);
+  };
   const Heading = isPage ? 'h2' : 'h3'; // the page title is the h1 on /services
   return (
     <section id="services" ref={ref} aria-labelledby="services-h" data-readable="Services" className={visible ? 'reveal-in' : 'reveal-init'} style={{ borderTop: isPage ? 'none' : '1px solid var(--border)' }}>
@@ -20,7 +34,7 @@ export function ServicesSection({ reducedMotion, isPage = false }) {
           title="How I can help your business"
           id="services-h"
           level={isPage ? 'h1' : 'h2'}
-          subtitle="Billing tools, food ordering, chat widgets, web apps, speed and accessibility, delivered by one senior engineer you talk to directly."
+          subtitle="Complete applications: frontend, backend, database and deployment, from one developer you talk to directly."
           style={{ marginBottom: 32 }}
         />
 
@@ -48,18 +62,27 @@ export function ServicesSection({ reducedMotion, isPage = false }) {
                 </ul>
               )}
               {isPage && <p className="service-price">{s.startingFrom ? `Starting from ₹${s.startingFrom}` : 'Contact for pricing'}</p>}
-              <a
-                href={`/?service=${s.id}#contact`}
-                className="btn btn-outline service-cta"
-                aria-label={`Get a quote for ${s.title}`}
-                onClick={(e) => selectService(e, s.id)}
-              >
-                Get a quote
-                <Icon name="arrow-right" size={14} />
-              </a>
+              <div className="service-actions">
+                <a
+                  href={`/?service=${s.id}#contact`}
+                  className="btn btn-outline service-cta"
+                  aria-label={`Get a quote for ${s.title}`}
+                  onClick={(e) => selectService(e, s.id)}
+                >
+                  <Icon name="wallet" size={15} />
+                  Get a quote
+                </a>
+                {s.details && (
+                  <button type="button" className="btn btn-primary service-cta" aria-haspopup="dialog" aria-label={`Details about ${s.title}`} onClick={() => setDetailsFor(s)}>
+                    <Icon name="info" size={15} />
+                    Details
+                  </button>
+                )}
+              </div>
             </li>
           ))}
         </ul>
+        <SwipeHint />
 
         <div className="process">
           <div className="process-head">
@@ -110,6 +133,10 @@ export function ServicesSection({ reducedMotion, isPage = false }) {
           </div>
         </div>
       </div>
+
+      <Presence show={Boolean(detailsFor)}>
+        {detailsFor && <ServiceModal service={detailsFor} onClose={() => setDetailsFor(null)} onQuote={quoteFromModal} />}
+      </Presence>
     </section>
   );
 }

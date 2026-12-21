@@ -1,3 +1,4 @@
+import { SwipeHint } from '../SwipeHint.jsx';
 import { useCallback, useEffect, useState } from 'react';
 import projects from '../../data/projects.json';
 import { SectionHeader } from '../SectionHeader.jsx';
@@ -40,6 +41,7 @@ export function ProjectsSection({ reducedMotion }) {
             <ProjectCard key={p.id} project={p} onOpen={openProject} />
           ))}
         </ul>
+        <SwipeHint />
       </div>
       <Presence show={Boolean(current)}>{current && <CaseStudyModal project={current} onClose={closeProject} />}</Presence>
     </section>
