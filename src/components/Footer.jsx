@@ -78,7 +78,9 @@ export function Footer({ reducedMotion } = {}) {
           </p>
           <button type="button" onClick={scrollToTop} className="site-footer-top-btn">
             Back to top
-            <Icon name="arrow-up" size={13} />
+            <span aria-hidden="true">
+              <Icon name="arrow-up" size={16} />
+            </span>
           </button>
         </div>
       </div>

@@ -59,6 +59,16 @@ export default function App() {
     return () => document.removeEventListener('keydown', onKey);
   }, [a11y]);
 
+  // A press anywhere outside the panel closes it; its own trigger buttons are left alone.
+  useEffect(() => {
+    if (!a11y.panelOpen) return undefined;
+    const onDown = (e) => {
+      if (!e.target.closest('#a11y-panel, [aria-controls="a11y-panel"]')) a11y.closePanel();
+    };
+    document.addEventListener('pointerdown', onDown);
+    return () => document.removeEventListener('pointerdown', onDown);
+  }, [a11y]);
+
   // The footer has its own "Back to top" button, so the fixed FAB (bottom-
   // right, same corner the footer's button sits in at page-bottom widths)
   // needs to step aside once the footer is on screen -- otherwise the two
@@ -105,10 +115,6 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
     setActive('home');
   }, [suppress, setActive, reducedMotion]);
-
-  const handleReadAloudFromAccessibility = useCallback(() => {
-    a11y.readSection('about');
-  }, [a11y]);
 
   const backToTopVisible = useMemo(
     () => showBackToTop && !a11y.panelOpen && !footerInView,
@@ -194,7 +200,7 @@ export default function App() {
         <ServicesSection reducedMotion={reducedMotion} />
         <ExperienceSection reducedMotion={reducedMotion} />
         <ImpactSection reducedMotion={reducedMotion} />
-        <AccessibilitySection reducedMotion={reducedMotion} onOpenPanel={a11y.openPanel} onReadAloud={handleReadAloudFromAccessibility} />
+        <AccessibilitySection reducedMotion={reducedMotion} a11y={a11y} />
         <EngineeringSection reducedMotion={reducedMotion} />
         <EducationSection reducedMotion={reducedMotion} />
         <ContactSection reducedMotion={reducedMotion} />

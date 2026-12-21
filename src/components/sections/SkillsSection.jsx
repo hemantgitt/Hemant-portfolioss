@@ -1,6 +1,6 @@
 import skills from '../../data/skills.json';
 import { SectionHeader } from '../SectionHeader.jsx';
-import { SkillBadge } from '../SkillBadge.jsx';
+import { SkillRow } from '../SkillRow.jsx';
 import { Icon } from '../Icon.jsx';
 import { useIntersectionObserver } from '../../hooks/useIntersectionObserver.js';
 
@@ -20,14 +20,7 @@ export function SkillsSection({ reducedMotion }) {
                 <h3 id={g.id}>{g.name}</h3>
                 <p>{g.tagline}</p>
               </div>
-              <ul aria-labelledby={g.id}>
-                {g.items.map((s) => (
-                  <SkillBadge key={s.name} {...s} />
-                ))}
-              </ul>
-              <span className="stack-arrow" aria-hidden="true">
-                <Icon name="arrow-right" size={14} />
-              </span>
+              <SkillRow labelledBy={g.id} items={g.items} />
             </li>
           ))}
         </ol>
