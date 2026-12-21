@@ -46,14 +46,6 @@
  */
 
 /**
- * @typedef {Object} ImpactStat
- * @property {string} project
- * @property {string} value
- * @property {string} label
- * @property {string} note
- */
-
-/**
  * @typedef {Object} SkillItem
  * @property {string} name
  * @property {string} icon

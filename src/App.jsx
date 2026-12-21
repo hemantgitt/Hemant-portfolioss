@@ -8,7 +8,6 @@ import { AboutSection } from './components/sections/AboutSection.jsx';
 import { SkillsSection } from './components/sections/SkillsSection.jsx';
 import { ExperienceSection } from './components/sections/ExperienceSection.jsx';
 import { ProjectsSection } from './components/sections/ProjectsSection.jsx';
-import { ImpactSection } from './components/sections/ImpactSection.jsx';
 import { EngineeringSection } from './components/sections/EngineeringSection.jsx';
 import { EducationSection } from './components/sections/EducationSection.jsx';
 import { ContactSection } from './components/sections/ContactSection.jsx';
@@ -198,7 +197,6 @@ export default function App() {
         <ProjectsSection reducedMotion={reducedMotion} />
         <ServicesSection reducedMotion={reducedMotion} />
         <ExperienceSection reducedMotion={reducedMotion} />
-        <ImpactSection reducedMotion={reducedMotion} />
         <EngineeringSection reducedMotion={reducedMotion} />
         <EducationSection reducedMotion={reducedMotion} />
         <ContactSection reducedMotion={reducedMotion} />
