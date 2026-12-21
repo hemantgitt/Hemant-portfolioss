@@ -34,8 +34,31 @@ async function sendNumber(phone) {
 // Messages with a phone number or email address never go to the AI.
 const PERSONAL = /\d(?:[\s-]?\d){7,}|\S+@\S+\.\S+/;
 
+const SESSION_LIMIT = 15; // AI questions per visit
+const readStore = () => {
+  try {
+    return JSON.parse(sessionStorage.getItem('chat-ai')) ?? {};
+  } catch {
+    return {};
+  }
+};
+
 /** Gemini's answer through /api/chat, or null so the fixed answers are used. */
 async function askAI(history, content) {
+  const { count = 0, answers = {} } = readStore();
+  // A repeated question reuses its answer. Very short ones ("tell me more") depend on the chat.
+  const key = content.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const repeatable = key.split(' ').length > 2;
+  if (repeatable && answers[key]) return answers[key];
+  if (count >= SESSION_LIMIT) return null;
+  const save = (reply) => {
+    try {
+      sessionStorage.setItem('chat-ai', JSON.stringify({ count: reply ? count + 1 : count, answers: reply && repeatable ? { ...answers, [key]: reply } : answers }));
+    } catch {
+      // Storage is blocked: the server limits still apply.
+    }
+    return reply;
+  };
   const messages = [...history, { role: 'user', content }]
     .filter((m) => !PERSONAL.test(m.content))
     .slice(-7)
@@ -47,9 +70,9 @@ async function askAI(history, content) {
       body: JSON.stringify({ messages }),
       signal: AbortSignal.timeout(10000),
     });
-    return res.ok ? (await res.json()).reply || null : null;
+    return save(res.ok ? (await res.json()).reply || null : null);
   } catch {
-    return null;
+    return save(null);
   }
 }
 
@@ -174,7 +197,7 @@ export function ChatWidget() {
     setMessages((m) => [...m, { role: 'user', content }]);
     setInput('');
     setTyping(true);
-    // After "Share your contact number", a message with digits is the number.
+    // After "Call back", a message with digits is the number.
     if (askPhone && /\d/.test(content)) {
       shareNumber(content);
       return;
@@ -184,7 +207,9 @@ export function ChatWidget() {
     const cta = !intent || intent.lead ? content : null;
     setAskPhone(Boolean(phone));
     const fixed = () => reply({ content: answer, points, map, cta });
-    if (phone || map || chatbot.questions.includes(content) || PERSONAL.test(content)) {
+    // Greetings and thanks do not need the AI.
+    const smallTalk = ['greeting', 'thanks'].includes(intent?.id) && content.split(/\s+/).length <= 3;
+    if (phone || map || smallTalk || chatbot.questions.includes(content) || PERSONAL.test(content)) {
       replyTimer.current = setTimeout(fixed, REPLY_DELAY);
       return;
     }
@@ -297,7 +322,9 @@ export function ChatWidget() {
               <Icon name="send" size={16} />
             </button>
           </form>
-          <p className="chat-note">AI answers may be wrong. Don’t share personal details.</p>
+          <p className="chat-note">
+            {askPhone ? 'Your number goes only to Hemant, not to the AI.' : 'AI answers may be wrong. Please don’t share sensitive details.'}
+          </p>
         </div>
       </Presence>
     </>
