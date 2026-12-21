@@ -545,11 +545,7 @@ kbd { border: 1px solid var(--border); padding: 2px 6px; border-radius: 5px; fon
 .nav-list .nav-link-highlight[aria-current="true"] { color: var(--text); background: var(--accent-tint-strong); }
 .mobile-nav-link.nav-link-highlight { display: flex; border-radius: var(--radius-sm); margin: 4px 0; }
 .nav-badge { font-size: 0.6rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding: 1px 6px; border-radius: 999px; background: var(--accent); color: var(--accent-contrast); }
-.header-hire { font-size: 0.84rem; padding: 10px 20px; border-radius: 999px; white-space: nowrap; }
 .header-bar .icon-btn { border-radius: 50%; }
-.btn-primary.header-hire { color: var(--accent-contrast); }
-.header-hire { display: none; }
-@media (min-width: 480px) { .header-hire { display: inline-flex; } }
 
 
 /* ── Project cards ────────────────────────────────────────────────────── */
@@ -1098,7 +1094,7 @@ button.service-cta { cursor: pointer; font-family: var(--font-h); }
 /* Contact button above the chat button; it breathes gently until opened. */
 @keyframes contact-breathe { 50% { transform: scale(1.12); } }
 .contact-fab > .fab { bottom: 70px; }
-.contact-fab > .fab[aria-expanded="false"] { animation: contact-breathe 2.4s ease-in-out infinite; }
+.contact-fab > .fab[aria-expanded="false"] { animation: contact-breathe 2.4s ease-in-out infinite, chat-ring 2.4s ease-out infinite; }
 .contact-fab ul { position: fixed; right: 16px; bottom: 124px; z-index: 67; display: grid; gap: 4px; min-width: 168px; padding: 8px; border-radius: 22px; background: var(--surface); border: 1px solid var(--border-strong); box-shadow: var(--shadow-lg); animation: fab-in 0.2s ease; }
 .contact-fab a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border-radius: 16px; color: var(--text); text-decoration: none; font-family: var(--font-h); font-weight: 600; font-size: 0.88rem; }
 .contact-fab a:hover, .contact-fab a:focus-visible { background: var(--surface2); color: var(--text); }
@@ -1333,29 +1329,89 @@ button.service-cta { cursor: pointer; font-family: var(--font-h); }
 .chat-form:focus-within { box-shadow: 0 0 0 4px var(--accent-tint); }
 .chat-form button { transition: scale 0.2s ease, rotate 0.2s ease, background 0.2s ease; }
 .chat-form button:not(:disabled):hover { scale: 1.1; rotate: -12deg; }
-.chat-fab:not(.is-open) { animation: fab-in 0.25s ease, chat-ring 2.8s ease-out infinite; }
 @keyframes chat-ring { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 65%, transparent); } 60%, 100% { box-shadow: 0 0 0 16px transparent; } }
-:root[data-motion="off"] :is(.chat-row, .chat-msg-user, .chat-whatsapp, .chat-questions button, .chat-header::after, .chat-subtitle::before, .chat-fab) { animation: none; transition: none; }
-@media (prefers-reduced-motion: reduce) { .chat-row, .chat-msg-user, .chat-whatsapp, .chat-questions button, .chat-header::after, .chat-subtitle::before, .chat-fab:not(.is-open) { animation: none !important; } }
+:root[data-motion="off"] :is(.chat-row, .chat-msg-user, .chat-whatsapp, .chat-questions button, .chat-header::after, .chat-subtitle::before) { animation: none; transition: none; }
+@media (prefers-reduced-motion: reduce) { .chat-row, .chat-msg-user, .chat-whatsapp, .chat-questions button, .chat-header::after, .chat-subtitle::before { animation: none !important; } }
 
 /* ---- Header motion (self-contained: delete this block to revert) ---- */
 .header-bar .icon-btn { transition: translate 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease, background 0.2s ease; }
-.header-bar .icon-btn:hover { translate: 0 -2px; border-color: var(--accent); box-shadow: 0 8px 18px -8px var(--accent); }
+.header-bar .icon-btn, .header-bar .icon-btn:hover { border-color: transparent; }
+.header-bar .icon-btn:hover { translate: 0 -3px; }
 .header-bar .icon-btn:active { scale: 0.92; }
 .header-bar .icon-btn svg { transition: rotate 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), scale 0.3s ease; }
-/* Sun / moon spins in when the theme changes and turns on hover. */
-.header-bar .icon-btn[aria-label^="Switch to"] svg { animation: hdr-spin 0.5s ease-out; }
-.header-bar .icon-btn[aria-label^="Switch to"]:hover svg { rotate: 60deg; }
 /* "AA" grows, the way the text would. */
 .header-bar .icon-btn[aria-controls="a11y-panel"]:hover svg { scale: 1.22; }
-@keyframes hdr-spin { from { rotate: -120deg; scale: 0.4; opacity: 0; } }
-/* Start a Project: a light sweeps across every few seconds. */
-.header-hire { position: relative; overflow: hidden; isolation: isolate; transition: translate 0.2s ease, box-shadow 0.25s ease; }
-.header-hire::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,255,255,0.55), transparent); transform: skewX(-20deg); animation: hdr-shine 3.6s ease-in-out infinite; pointer-events: none; }
-.header-hire:hover { translate: 0 -2px; box-shadow: 0 10px 22px -8px var(--accent); }
 @keyframes hdr-shine { 0%, 55% { left: -60%; } 85%, 100% { left: 130%; } }
 .logo-scale-hover svg { transition: rotate 0.35s ease; }
 .site-header .logo-scale-hover:hover svg { rotate: -8deg; }
-:root[data-motion="off"] .header-bar * , :root[data-motion="off"] .header-hire::after { animation: none !important; transition: none !important; }
-@media (prefers-reduced-motion: reduce) { .header-bar .icon-btn svg, .header-hire::after { animation: none !important; } }
 /* ---- End header motion ---- */
+:root[data-motion="off"] .contact-fab > .fab { animation: none; }
+
+/* "View resume": the eye is shut until you point at the button, then opens and blinks. */
+.resume-eye { display: grid; flex: none; }
+.resume-eye svg { grid-area: 1 / 1; transition: opacity 0.2s ease, scale 0.25s ease; }
+.resume-eye svg:last-child { opacity: 0; scale: 1 0.1; }
+.resume-btn:is(:hover, :focus-visible) .resume-eye svg:first-child { opacity: 0; scale: 1 0.1; }
+.resume-btn:is(:hover, :focus-visible) .resume-eye svg:last-child { opacity: 1; scale: 1.2; animation: eye-blink 1.6s ease-in-out 0.45s 2; }
+@keyframes eye-blink { 0%, 80%, 100% { scale: 1.2; } 90% { scale: 1.2 0.15; } }
+/* Touch screens have no hover, so the eye opens and shuts by itself. */
+@media (hover: none) {
+  .resume-eye svg:first-child { animation: eye-shut 3s step-end infinite; }
+  .resume-eye svg:last-child { scale: 1; animation: eye-open 3s step-end infinite; }
+}
+@keyframes eye-shut { 0% { opacity: 1; } 30% { opacity: 0; } }
+@keyframes eye-open { 0% { opacity: 0; } 30% { opacity: 1; } }
+:root[data-motion="off"] .resume-eye svg { animation: none !important; transition: none; }
+@media (prefers-reduced-motion: reduce) { .resume-eye svg { animation: none !important; } }
+
+/* Hero buttons: "Start a project" glows and shines, "View resume" gets a moving colour border on hover. */
+.hero-actions .btn { position: relative; isolation: isolate; overflow: hidden; transition: translate 0.25s ease, box-shadow 0.3s ease, border-color 0.25s ease; }
+.hero-actions .btn:hover { translate: 0 -3px; }
+.start-btn { animation: start-glow 2.6s ease-in-out infinite; }
+.start-btn::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,255,255,0.6), transparent); transform: skewX(-20deg); animation: hdr-shine 3.6s ease-in-out infinite; pointer-events: none; }
+.start-btn svg { transition: translate 0.25s ease, rotate 0.25s ease, scale 0.25s ease; }
+.start-btn:hover svg { rotate: -45deg; scale: 1.35; translate: 4px 0; }
+@keyframes start-glow { 0%, 100% { box-shadow: 0 6px 18px -10px var(--accent); } 50% { box-shadow: 0 10px 34px -6px var(--accent); } }
+@property --spin { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+.resume-btn::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 2px; background: conic-gradient(from var(--spin), #8b7bff, #2dd4bf, #f5a524, #ec4899, #8b7bff); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); opacity: 0; transition: opacity 0.25s ease; pointer-events: none; }
+.resume-btn:is(:hover, :focus-visible) { border-color: transparent; box-shadow: 0 10px 28px -10px var(--accent); }
+.resume-btn:is(:hover, :focus-visible)::before { opacity: 1; animation: resume-spin 2s linear infinite; }
+@keyframes resume-spin { to { --spin: 360deg; } }
+@media (hover: none) { .resume-btn::before { opacity: 1; animation: resume-spin 4s linear infinite; } }
+:root[data-motion="off"] :is(.start-btn, .start-btn::after, .resume-btn::before) { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .start-btn, .start-btn::after, .resume-btn::before { animation: none !important; } }
+
+/* Header right side: a live status pill, and the two tools in a capsule like the nav. */
+.header-tools { display: flex; align-items: center; gap: 2px; }
+.header-status { align-items: center; gap: 9px; min-height: 40px; padding: 0 16px; border-radius: 999px; background: var(--accent-tint); color: var(--text); font-family: var(--font-h); font-weight: 600; font-size: 0.82rem; white-space: nowrap; text-decoration: none; transition: translate 0.25s ease, box-shadow 0.25s ease; }
+.site-header .header-status:hover { color: var(--text); translate: 0 -2px; box-shadow: 0 10px 22px -10px var(--accent); }
+.header-status svg { transition: rotate 0.25s ease; }
+.header-status:hover svg { rotate: -45deg; }
+.header-status-dot { width: 9px; height: 9px; border-radius: 50%; background: #22c55e; animation: chat-online 1.8s ease-out infinite; }
+@media (min-width: 980px) { .header-tools { padding: 3px; border-radius: 999px; background: var(--surface2); } .header-tools .icon-btn { width: 36px; height: 36px; } }
+/* Narrower laptops have less room beside the nav. */
+@media (max-width: 1139px) { .header-status { display: none !important; } }
+:root[data-motion="off"] .header-status-dot { animation: none; }
+@media (prefers-reduced-motion: reduce) { .header-status-dot { animation: none; } }
+/* The hover lift must not slide a button out from under the pointer: this fills the gap it leaves. */
+.header-bar .icon-btn { position: relative; }
+.header-bar .icon-btn:hover::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 6px; }
+
+/* Theme switch: the knob slides between sun (light) and moon (dark). */
+.theme-switch { position: relative; flex: none; width: 58px; height: 30px; margin-inline: 2px; border: 0; border-radius: 999px; background: var(--border-strong); cursor: pointer; transition: background 0.3s ease; }
+.theme-switch[aria-checked="true"] { background: var(--brand); }
+.theme-switch span { position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: #fff; color: #121116; box-shadow: 0 2px 6px rgba(0,0,0,0.3); transition: translate 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.theme-switch[aria-checked="true"] span { translate: 28px 0; }
+/* A taller press area than the track itself. */
+.theme-switch::after { content: ''; position: absolute; inset: -7px 0; }
+:root[data-motion="off"] :is(.theme-switch, .theme-switch span) { transition: none; }
+/* Smaller switch, and a solid circle behind AA so the two carry equal weight. */
+.theme-switch { width: 46px; height: 26px; }
+.theme-switch span { width: 20px; height: 20px; }
+.theme-switch[aria-checked="true"] span { translate: 20px 0; }
+.header-bar .header-tools { gap: 8px; }
+.header-bar .header-tools .icon-btn[aria-controls="a11y-panel"] { background: var(--surface); border-color: var(--border-strong); color: var(--text); }
+.header-bar .header-tools .icon-btn[aria-controls="a11y-panel"]:hover { border-color: var(--accent); }
+.header-bar .header-tools .icon-btn[aria-controls="a11y-panel"] svg { width: 21px; height: 21px; }
+.header-bar .header-tools .icon-btn[aria-expanded="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+@media (min-width: 980px) { .header-bar .header-tools { padding: 3px 3px 3px 10px; } }

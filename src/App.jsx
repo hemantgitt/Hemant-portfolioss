@@ -157,7 +157,7 @@ export default function App() {
           onNavigate={handleNavigate}
           isDark={isDark}
           onToggleTheme={toggleTheme}
-          onOpenA11yPanel={a11y.openPanel}
+          onOpenA11yPanel={a11y.panelOpen ? a11y.closePanel : a11y.openPanel}
           panelOpen={a11y.panelOpen}
         />
         {isServicesPage ? (
@@ -187,7 +187,7 @@ export default function App() {
         onNavigate={handleNavigate}
         isDark={isDark}
         onToggleTheme={toggleTheme}
-        onOpenA11yPanel={a11y.openPanel}
+        onOpenA11yPanel={a11y.panelOpen ? a11y.closePanel : a11y.openPanel}
         panelOpen={a11y.panelOpen}
       />
 
