@@ -49,7 +49,7 @@ image's real pixel dimensions — they're used as the `<img>` element's
 Projects section and case-study modal both read from this file.
 
 Every other section works the same way — edit the matching JSON file under
-`src/data/` (`experience.json`, `skills.json`, `impact.json`, etc.).
+`src/data/` (`experience.json`, `skills.json`, `engineering.json`, etc.).
 
 ## Pages
 
