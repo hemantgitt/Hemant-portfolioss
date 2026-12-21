@@ -45,7 +45,10 @@
 // again on the next deploy (a byte-identical sw.js is never re-fetched or
 // re-installed by the browser) -- bump it whenever this file OR the set of
 // files it needs to precache changes.
-const CACHE_NAME = 'hjha-portfolio-v18';
+// v19: only /assets/ is cache-first. Other files keep their names when they
+// change (images, and every source file on the dev server), so cache-first
+// kept showing old copies.
+const CACHE_NAME = 'hjha-portfolio-v19';
 const APP_SHELL = ['/', '/index.html', '/manifest.webmanifest', '/favicon.svg', '/offline.html'];
 // Cached separately from APP_SHELL (not with cache.addAll, which fails the
 // *entire* install atomically if even one URL 404s) — the filename has a
@@ -120,13 +123,18 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  const fromNetwork = () =>
+    fetch(event.request).then((response) => {
+      if (response.ok) {
+        const copy = response.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+      }
+      return response;
+    });
+
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request).then((response) => {
-        if (response.ok) caches.open(CACHE_NAME).then((cache) => cache.put(event.request, response.clone()));
-        return response;
-      });
-    })
+    url.pathname.startsWith('/assets/')
+      ? caches.match(event.request).then((cached) => cached || fromNetwork())
+      : fromNetwork().catch(() => caches.match(event.request).then((cached) => cached || Response.error()))
   );
 });

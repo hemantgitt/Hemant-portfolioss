@@ -93,7 +93,7 @@
         "invoicing",
         "billing"
       ],
-      "answer": "Expense tracker and invoicing (demo in progress):",
+      "answer": "Smart Invoice & Payment Tracker (demo in progress):",
       "points": [
         "Expense entry and categories",
         "Admin panel",
@@ -112,7 +112,7 @@
         "food order",
         "food ordering"
       ],
-      "answer": "Food ordering system (demo in progress):",
+      "answer": "Restaurant QR Menu & Order System (demo in progress):",
       "points": [
         "Digital menu",
         "Cart and order placement",
@@ -129,7 +129,7 @@
         "widget",
         "chat bot"
       ],
-      "answer": "Chat widget for your website (demo in progress):",
+      "answer": "AI Customer Support Widget (demo in progress):",
       "points": [
         "Matches your brand",
         "Answers from your own content",
@@ -151,9 +151,9 @@
       ],
       "answer": "Hemant offers:",
       "points": [
-        "Expense tracker and invoicing",
-        "Food ordering system",
-        "Chat widget / AI chatbot",
+        "Smart Invoice & Payment Tracker",
+        "Restaurant QR Menu & Order System",
+        "AI Customer Support Widget",
         "Frontend development (React / Next.js)",
         "Performance optimisation",
         "Accessibility audits and fixes (WCAG 2.1 AA)"
@@ -295,9 +295,9 @@
       ],
       "answer": "Hemant is currently building:",
       "points": [
-        "Expense tracker with admin panel and invoicing",
-        "Food ordering system: menu, cart, orders and admin",
-        "Chat widget for websites",
+        "Smart Invoice & Payment Tracker",
+        "Restaurant QR Menu & Order System",
+        "AI Customer Support Widget",
         "Need something else? Tell Hemant what you have in mind"
       ],
       "lead": true
