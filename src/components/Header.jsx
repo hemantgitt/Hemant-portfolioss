@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import nav from '../data/nav.json';
 import site from '../data/site.json';
 import { Icon } from './Icon.jsx';
@@ -6,24 +6,15 @@ import { Logo } from './Logo.jsx';
 import { useReducedMotion } from '../hooks/useReducedMotion.js';
 import { useModal } from '../hooks/useModal.js';
 import { NAV_SUPPRESS_MS } from '../constants/config.js';
-import { Presence } from './Presence.jsx';
-
-const ACCENT_SWATCHES = [
-  { key: 'purple', label: 'Purple', color: '#6e5bf0' },
-  { key: 'maroon', label: 'Maroon', color: '#bf3852' },
-  { key: 'teal', label: 'Teal', color: '#14b8a6' },
-  { key: 'emerald', label: 'Emerald', color: '#10b981' },
-];
 
 /**
  * @param {{
  *   active: string, onNavigate: (id: string, suppressMs: number) => void,
  *   isDark: boolean, onToggleTheme: () => void,
- *   accent: 'purple'|'maroon'|'teal'|'emerald', onSetAccent: (accent: string) => void,
  *   onOpenA11yPanel: () => void, panelOpen: boolean,
  * }} props
  */
-export function Header({ active, onNavigate, isDark, onToggleTheme, accent = 'purple', onSetAccent, onOpenA11yPanel, panelOpen }) {
+export function Header({ active, onNavigate, isDark, onToggleTheme, onOpenA11yPanel, panelOpen }) {
   // On a standalone page (e.g. /projects/:id -- see ProjectPage.jsx), nav
   // links point to "/#about" etc, a real cross-page navigation back to the
   // homepage's scroll position, instead of "#about", which on any page
@@ -36,33 +27,6 @@ export function Header({ active, onNavigate, isDark, onToggleTheme, accent = 'pu
   const onServicesPage = typeof window !== 'undefined' && /^\/services\/?$/.test(window.location.pathname);
   const hrefFor = (href) => (!onStandalonePage || (onServicesPage && href === '#services') ? href : `/${href}`);
   const mobileNavRef = useModal(menuOpen);
-  const [appearanceOpen, setAppearanceOpen] = useState(false);
-  const appearanceRef = useRef(null);
-  const appearanceTriggerRef = useRef(null);
-  useEffect(() => {
-    if (!appearanceOpen) return undefined;
-    const onDocClick = (e) => {
-      if (appearanceRef.current?.contains(e.target) || appearanceTriggerRef.current?.contains(e.target)) return;
-      setAppearanceOpen(false);
-    };
-    const onKey = (e) => {
-      if (e.key === 'Escape') {
-        setAppearanceOpen(false);
-        appearanceTriggerRef.current?.focus();
-      }
-    };
-    document.addEventListener('mousedown', onDocClick);
-    document.addEventListener('keydown', onKey);
-    return () => {
-      document.removeEventListener('mousedown', onDocClick);
-      document.removeEventListener('keydown', onKey);
-    };
-  }, [appearanceOpen]);
-
-  const pickAccent = (key) => {
-    onSetAccent(key);
-  };
-
   const handleNavClick = (e, href) => {
     if (onStandalonePage) {
       setMenuOpen(false);
@@ -122,57 +86,15 @@ export function Header({ active, onNavigate, isDark, onToggleTheme, accent = 'pu
         </nav>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <div style={{ position: 'relative' }}>
-            <button
-              ref={appearanceTriggerRef}
-              type="button"
-              aria-haspopup="dialog"
-              aria-expanded={appearanceOpen}
-              aria-label="Theme and color settings"
-              title="Change theme and color"
-              onClick={() => setAppearanceOpen((v) => !v)}
-              className="icon-btn theme-btn"
-            >
-              <Icon name="palette" size={16} />
-              <span className="theme-btn-label">Theme</span>
-            </button>
-            <Presence show={appearanceOpen}>
-              <div ref={appearanceRef} role="dialog" aria-label="Appearance settings" className="appearance-pop">
-                <div className="a11y-group">
-                  <h3>Theme</h3>
-                  <div className="appearance-row">
-                    <button type="button" aria-pressed={!isDark} onClick={() => isDark && onToggleTheme()} className="a11y-size">
-                      <Icon name="sun" size={14} />
-                      Light
-                    </button>
-                    <button type="button" aria-pressed={isDark} onClick={() => !isDark && onToggleTheme()} className="a11y-size">
-                      <Icon name="moon" size={14} />
-                      Dark
-                    </button>
-                  </div>
-                </div>
-                <div className="a11y-group">
-                  <h3>Accent color</h3>
-                  <div className="appearance-row">
-                    {ACCENT_SWATCHES.map((a) => (
-                      <button
-                        key={a.key}
-                        type="button"
-                        aria-pressed={accent === a.key}
-                        aria-label={a.label}
-                        title={a.label}
-                        onClick={() => pickAccent(a.key)}
-                        className="a11y-swatch"
-                        style={{ '--swatch': a.color }}
-                      >
-                        <span aria-hidden="true" />
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </Presence>
-          </div>
+          <button
+            type="button"
+            aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+            title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+            onClick={onToggleTheme}
+            className="icon-btn"
+          >
+            <Icon name={isDark ? 'sun' : 'moon'} size={16} />
+          </button>
           <button
             type="button"
             aria-expanded={panelOpen}

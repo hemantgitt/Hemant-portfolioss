@@ -986,20 +986,6 @@ a.chat-whatsapp:hover { color: #fff; background: #0c653d; }
 .a11y-keys { padding-left: 1.1em; list-style: disc; font-size: 0.8rem; line-height: 1.6; color: var(--muted); }
 .a11y-keys strong { color: var(--text); }
 
-/* ── Header appearance popover (shares the accessibility panel's controls) ── */
-.appearance-pop { position: absolute; top: calc(100% + 10px); right: 0; z-index: 80; width: min(264px, calc(100vw - 24px)); display: grid; gap: 8px; padding: 8px; border-radius: 28px; background: var(--surface); border: 1px solid var(--border-strong); box-shadow: var(--shadow-lg); }
-.appearance-row { display: flex; justify-content: space-between; gap: 6px; }
-.appearance-row .a11y-size { display: flex; align-items: center; justify-content: center; gap: 6px; }
-/* The trigger sits left of other buttons on phones, so pin the popover to the screen edge. */
-@media (max-width: 640px) { .appearance-pop { position: fixed; top: 60px; right: 12px; } }
-/* Palette icon plus the word, so it reads as "change the theme". The word
-   drops out only where the desktop nav leaves no room for it. */
-.header-bar .theme-btn { display: flex; align-items: center; justify-content: center; gap: 7px; width: auto; padding-inline: 14px; border-radius: 999px; font-family: var(--font-h); font-weight: 600; font-size: 0.82rem; }
-@media (min-width: 900px) and (max-width: 1099px) {
-  .theme-btn-label { display: none; }
-  .header-bar .theme-btn { padding-inline: 11px; }
-}
-@media (max-width: 360px) { .theme-btn-label { display: none; } }
 
 /* Theme / accent change: the new colours grow from the clicked control. */
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
@@ -1028,17 +1014,20 @@ a.chat-whatsapp:hover { color: #fff; background: #0c653d; }
 @keyframes fade-in { from { opacity: 0; } }
 @keyframes fade-out { to { opacity: 0; } }
 .chat-panel, .a11y-panel { transform-origin: bottom right; animation: pop-in 0.25s cubic-bezier(0.16,1,0.3,1) both; }
-.appearance-pop { transform-origin: top right; animation: pop-in 0.2s cubic-bezier(0.16,1,0.3,1) both; }
 .quick-stats-backdrop { animation: fade-in 0.2s ease both; }
 .quick-stats-dialog { animation: pop-in 0.25s cubic-bezier(0.16,1,0.3,1) both; }
-.chat-panel.is-closing, .a11y-panel.is-closing, .appearance-pop.is-closing, .chat-teaser.is-closing { animation: pop-out 0.2s ease forwards; pointer-events: none; }
+.chat-panel.is-closing, .a11y-panel.is-closing, .chat-teaser.is-closing { animation: pop-out 0.2s ease forwards; pointer-events: none; }
 .quick-stats-backdrop.is-closing, .case-study-root.is-closing { animation: fade-out 0.2s ease forwards; pointer-events: none; }
 .quick-stats-backdrop.is-closing .quick-stats-dialog { animation: pop-out 0.2s ease forwards; }
 /* The mobile menu stays in the DOM, so CSS alone can animate both ways. */
+/* Floats over the page: an in-flow menu shifts every section while it closes,
+   so a tapped link would scroll past its target. */
+#mobile-nav { position: absolute; top: 100%; left: 20px; right: 20px; max-height: calc(100dvh - 90px); overflow-y: auto; }
+@media (max-width: 640px) { #mobile-nav { left: 0; right: 0; } }
 #mobile-nav { transition: opacity 0.2s ease, transform 0.2s ease, display 0.2s allow-discrete; }
 #mobile-nav[hidden] { opacity: 0; transform: translateY(-8px); }
 @starting-style { #mobile-nav:not([hidden]) { opacity: 0; transform: translateY(-8px); } }
-:root[data-motion="off"] :is(.chat-panel, .a11y-panel, .appearance-pop, .quick-stats-backdrop, .quick-stats-dialog, .case-study-root) { animation: none; }
+:root[data-motion="off"] :is(.chat-panel, .a11y-panel, .quick-stats-backdrop, .quick-stats-dialog, .case-study-root) { animation: none; }
 /* Fallback where view transitions don't exist: every colour fades together. */
 :root.theme-fading, :root.theme-fading *, :root.theme-fading *::before, :root.theme-fading *::after { transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease, fill 0.5s ease, stroke 0.5s ease, box-shadow 0.5s ease !important; }
 /* Laptop screens: trim the vertical gaps a little so the hero stats clear the fold. */

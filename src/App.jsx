@@ -155,8 +155,6 @@ export default function App() {
           onNavigate={handleNavigate}
           isDark={isDark}
           onToggleTheme={toggleTheme}
-          accent={accent}
-          onSetAccent={setAccent}
           onOpenA11yPanel={a11y.openPanel}
           panelOpen={a11y.panelOpen}
         />
@@ -187,8 +185,6 @@ export default function App() {
         onNavigate={handleNavigate}
         isDark={isDark}
         onToggleTheme={toggleTheme}
-        accent={accent}
-        onSetAccent={setAccent}
         onOpenA11yPanel={a11y.openPanel}
         panelOpen={a11y.panelOpen}
       />
