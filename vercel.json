@@ -2,5 +2,6 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "framework": "vite",
+  "redirects": [{ "source": "/uploads/Hemant_Jha_Senior_Frontend_6YOE_17th_Dec.pdf", "destination": "/uploads/Hemant_Jha_Resume_Dec_2026.pdf", "permanent": false }],
   "rewrites": [{ "source": "/projects/:id", "destination": "/index.html" }]
 }

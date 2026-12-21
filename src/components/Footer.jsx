@@ -74,7 +74,7 @@ export function Footer({ reducedMotion } = {}) {
 
         <div className="site-footer-bottom">
           <p>
-            © {year} {site.logoInitials}{site.logoTag}
+            © {year} {site.logoInitials}{site.logoTag}. All rights reserved.
           </p>
           <button type="button" onClick={scrollToTop} className="site-footer-top-btn">
             Back to top

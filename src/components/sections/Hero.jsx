@@ -12,7 +12,7 @@ const HERO_PHOTO_VERSION = 1;
 const STACK = ['react', 'nextdotjs', 'typescript', 'nodedotjs', 'postgresql', 'aws'];
 
 const STATS = [
-  { value: '7+', unit: 'yrs', label: 'In production' },
+  { value: '6+', unit: 'yrs', label: 'In production' },
   { value: '6', unit: '', label: 'Industry sectors' },
   { value: '1', unit: '', label: 'Developer, start to finish' },
 ];

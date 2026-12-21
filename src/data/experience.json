@@ -2,7 +2,7 @@
   "eyebrow": "05 — Experience",
   "title": "Where I've worked",
   "items": [
-    { "company": "Appinventiv", "summary": "Automotive, healthcare and entertainment apps, from dealership tools to ticket booking.", "title": "Senior Software Engineer, Frontend", "meta": "Noida · Sep 2024 – Jul 2026",
+    { "company": "Appinventiv", "logo": "/images/appinventiv.png", "summary": "Automotive, healthcare and entertainment apps, from dealership tools to ticket booking.", "title": "Senior Software Engineer, Frontend", "meta": "Noida · Sep 2024 – Jul 2026",
       "points": [
         "Sonny’s Quivio (Automotive): Split dealership workflows into React, TypeScript, and Vite micro-frontends with Redux Toolkit/Saga, MSAL auth, Jest/Cypress tests, and AI-assisted PR reviews, lifting sprint velocity by 10%.",
         "Design System & Client Handoffs: Built reusable Material UI components and design tokens from Figma with UI/UX teams, cutting post-release UI bugs by 15% and speeding up QA handoffs.",
@@ -10,7 +10,7 @@
         "PVR INOX (Entertainment): Migrated booking and checkout flows to Next.js App Router (SSR/ISR), shadcn/ui, and AI search, achieving 2.6s LCP, 25% smaller bundles, and 12% lower drop-off."
       ], "projects": ["Sonny's Quivio", "Evaria - Cycles & Wellness", "PVR INOX"],
       "tech": ["Next.js", "React", "TypeScript", "Redux Toolkit", "GraphQL", "Vite"] },
-    { "company": "UV Technologies", "summary": "Government web apps, including the UPSC exam portal. Mentored 4 engineers.", "title": "Senior Frontend Developer", "meta": "Noida · Nov 2022 – Aug 2024",
+    { "company": "UV Technologies", "logo": "/images/uv-mark.png", "summary": "Government web apps, including the UPSC exam portal. Mentored 4 engineers.", "title": "Senior Frontend Developer", "meta": "Noida · Nov 2022 – Aug 2024",
       "points": [
         "Client Delivery & Mentorship: Led frontend delivery for public-sector web apps in Next.js, React, and TypeScript; mentored 4 engineers, set review standards, and added AI-assisted PR reviews to sprints.",
         "UPSC Examination Platform (Government): Delivered a Next.js SSR portal for peak exam traffic, cutting page load times by 20% via server caching, pagination, and audit-ready flows.",
@@ -18,7 +18,7 @@
         "Compliance & Localization: Drove WCAG 2.1 AA compliance (axe DevTools) and i18n support across keyboard navigation, screen readers, and public-sector norms."
       ], "projects": ["UPSC Examination Platform"],
       "tech": ["Next.js", "React", "TypeScript", "Material UI", "i18n"] },
-    { "company": "Blue9 Technologies", "summary": "A translation workspace and responsive React interfaces.", "title": "Software Engineer", "meta": "Gurugram · Aug 2020 – Oct 2022",
+    { "company": "Blue9 Technologies", "logo": "/images/blue9.jpg", "summary": "A translation workspace and responsive React interfaces.", "title": "Software Engineer", "meta": "Gurugram · Aug 2020 – Oct 2022",
       "points": [
         "Client UI Execution: Translated Figma design systems into responsive, accessible React.js interfaces with Material UI and reusable design tokens.",
         "Arab EZ Translator: Built the core translation workspace with a custom rich-text editor, inline formatting, live word count, and syntax highlighting for side-by-side editing.",
