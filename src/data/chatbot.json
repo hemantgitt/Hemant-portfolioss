@@ -1,5 +1,5 @@
 {
-  "greeting": "👋 Hi! How can I help you?",
+  "greeting": "👋 Hi! I'm Hemant's AI assistant. Ask me about his projects, skills or your new website.",
   "fallback": {
     "answer": "I don't have an answer for that yet. Ask Hemant directly on WhatsApp, or try one of the questions below."
   },
@@ -242,6 +242,7 @@
       "id": "experience",
       "keywords": [
         "experience",
+        "exp",
         "years",
         "background",
         "company",
@@ -345,6 +346,11 @@
       "lead": true
     },
     {
+      "id": "thanks",
+      "keywords": ["thanks", "thank you", "ok", "okay", "bye"],
+      "answer": "You're welcome! Ask me anything else about Hemant's work."
+    },
+    {
       "id": "greeting",
       "keywords": [
         "hi",
@@ -360,10 +366,10 @@
     "text": "How may I help you?"
   },
   "questions": [
-    "Do you want a new website?",
-    "Do you want to redesign your website?",
-    "How much will it cost?",
-    "Share your contact number",
-    "Where are you based?"
+    "New website",
+    "Redesign",
+    "Pricing",
+    "Call back",
+    "Location"
   ]
 }
