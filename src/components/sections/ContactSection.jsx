@@ -4,7 +4,7 @@ import { SectionHeader } from '../SectionHeader.jsx';
 import { Icon } from '../Icon.jsx';
 import { LinkedInIcon } from '../LinkedInIcon.jsx';
 import { ContactForm } from '../ContactForm.jsx';
-import { MapView, MAP_URL } from '../MapView.jsx';
+import { MAP_URL } from '../MapView.jsx';
 import { useIntersectionObserver } from '../../hooks/useIntersectionObserver.js';
 
 // Every way to reach me, listed once.
@@ -40,7 +40,6 @@ export function ContactSection({ reducedMotion }) {
                 </li>
               ))}
             </ul>
-            <MapView className="contact-panel-map" />
           </div>
           <div className="contact-card-form">
             <ContactForm />

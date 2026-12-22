@@ -28,6 +28,10 @@ export function SkillsSection({ reducedMotion }) {
             </li>
           ))}
         </ol>
+        <p className="practice-note">
+          <Icon name="check-check" size={16} />
+          {skills.note}
+        </p>
       </div>
     </section>
   );

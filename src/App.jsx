@@ -1,14 +1,12 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Header } from './components/Header.jsx';
 import { Hero } from './components/sections/Hero.jsx';
 import { ScrollProgressBar } from './components/ScrollProgressBar.jsx';
 import { AccessibilityPanel } from './components/AccessibilityPanel.jsx';
 import { BackToTop } from './components/BackToTop.jsx';
-import { AboutSection } from './components/sections/AboutSection.jsx';
 import { SkillsSection } from './components/sections/SkillsSection.jsx';
 import { ExperienceSection } from './components/sections/ExperienceSection.jsx';
 import { ProjectsSection } from './components/sections/ProjectsSection.jsx';
-import { EngineeringSection } from './components/sections/EngineeringSection.jsx';
 import { EducationSection } from './components/sections/EducationSection.jsx';
 import { ContactSection } from './components/sections/ContactSection.jsx';
 import { Footer } from './components/Footer.jsx';
@@ -81,10 +79,12 @@ export default function App() {
   }, []);
 
   // The page is rendered by JS, so jump to a #section from the URL once it exists.
-  useEffect(() => {
+  // Layout effect: the jump happens before the first paint, so the hero never flashes.
+  useLayoutEffect(() => {
     if (window.location.hash.length < 2) return undefined;
     const jump = () => document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
     // Again after load: late fonts and images can move the target.
+    jump();
     const timer = setTimeout(jump, 0);
     window.addEventListener('load', jump, { once: true });
     document.fonts?.ready.then(jump);
@@ -192,12 +192,10 @@ export default function App() {
 
       <main id="main" style={{ flex: 1 }}>
         <Hero />
-        <AboutSection reducedMotion={reducedMotion} />
         <SkillsSection reducedMotion={reducedMotion} />
         <ProjectsSection reducedMotion={reducedMotion} />
         <ServicesSection reducedMotion={reducedMotion} />
         <ExperienceSection reducedMotion={reducedMotion} />
-        <EngineeringSection reducedMotion={reducedMotion} />
         <EducationSection reducedMotion={reducedMotion} />
         <ContactSection reducedMotion={reducedMotion} />
       </main>

@@ -5,13 +5,13 @@ import { Logo } from './Logo.jsx';
 import { LinkedInIcon } from './LinkedInIcon.jsx';
 import { useIntersectionObserver } from '../hooks/useIntersectionObserver.js';
 
-// Home is the logo link; About and Skills are not in the header nav.
-const LINKS = [{ label: 'About', href: '#about' }, { label: 'Skills', href: '#skills' }, ...nav.filter((item) => item.href !== '#home')];
+// Home is the logo link; Skills is not in the header nav.
+const LINKS = [{ label: 'Skills', href: '#skills' }, ...nav.filter((item) => item.href !== '#home')];
 
 /** @param {{ reducedMotion?: boolean }} props */
 export function Footer({ reducedMotion } = {}) {
   const year = new Date().getFullYear();
-  // On a standalone page (e.g. /projects/:id) the "#about"-style hrefs need the
+  // On a standalone page (e.g. /projects/:id) the "#skills"-style hrefs need the
   // "/" prefix to navigate back to the homepage's sections.
   const onStandalonePage = typeof window !== 'undefined' && window.location.pathname !== '/';
   const hrefFor = (href) => (onStandalonePage ? `/${href}` : href);

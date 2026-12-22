@@ -1,6 +1,5 @@
 // Website chat answers from Gemini. The API key stays here, on the server.
 import { z } from 'zod';
-import about from '../src/data/about.json' with { type: 'json' };
 import experience from '../src/data/experience.json' with { type: 'json' };
 import projects from '../src/data/projects.json' with { type: 'json' };
 import skills from '../src/data/skills.json' with { type: 'json' };
@@ -15,7 +14,6 @@ const LIMIT = 8; // requests per minute per visitor
 const facts = {
   person: { name: site.name, title: site.title, location: site.location, email: site.email, phoneAndWhatsApp: site.phone, linkedin: site.linkedinUrl, github: site.githubUrl },
   totalExperience: '6+ years in production',
-  about: [about.intro, ...about.points.map((p) => `${p.title}: ${p.text}`)],
   // What Hemant offers to clients. The demo products below are examples, not the service list.
   serviceCategories: [
     'Web application development (full stack, frontend to backend)',
