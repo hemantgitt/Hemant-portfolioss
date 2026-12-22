@@ -76,6 +76,15 @@ async function askAI(history, content) {
   }
 }
 
+/** Splits "- item" lines of an AI answer into bullet points. */
+function toMessage(text) {
+  const lines = text.split('\n').map((l) => l.trim()).filter(Boolean);
+  const bullet = /^[-•*]\s+/;
+  const points = lines.filter((l) => bullet.test(l)).map((l) => l.replace(bullet, '').replace(/\*\*/g, ''));
+  const content = lines.filter((l) => !bullet.test(l)).join('\n').replace(/\*\*/g, '');
+  return points.length ? { content, points } : { content: text.replace(/\*\*/g, '') };
+}
+
 function Message({ role, content, points, map }) {
   const bubble = (
     <div className={`chat-msg${role === 'user' ? ' chat-msg-user' : ''}`}>
@@ -214,7 +223,7 @@ export function ChatWidget() {
       return;
     }
     const ai = await askAI(messages, content);
-    if (ai) reply({ content: ai, cta });
+    if (ai) reply({ ...toMessage(ai), cta });
     else fixed();
   };
 
