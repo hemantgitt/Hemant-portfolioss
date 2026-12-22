@@ -31,8 +31,14 @@ export function ServicesSection({ reducedMotion, isPage = false }) {
   return (
     <section id="services" ref={ref} aria-labelledby="services-h" data-readable="Services" className={visible ? 'reveal-in' : 'reveal-init'} style={{ borderTop: isPage ? 'none' : '1px solid var(--border)' }}>
       <div className="section-inner">
+        {isPage && (
+          <a href="/#services" className="icon-btn" style={{ width: 'fit-content', display: 'inline-flex', alignItems: 'center', gap: 8, padding: '8px 14px', marginBottom: 24, textDecoration: 'none', color: 'var(--text)', fontFamily: 'var(--font-h)', fontWeight: 600, fontSize: '0.85rem' }}>
+            <Icon name="arrow-right" size={14} style={{ transform: 'rotate(180deg)' }} />
+            Back to home
+          </a>
+        )}
         <SectionHeader
-          eyebrow={isPage ? 'Freelance services' : '04 — Services'}
+          eyebrow={isPage ? 'Freelance services' : '03 — Services'}
           title="How I can help your business"
           id="services-h"
           level={isPage ? 'h1' : 'h2'}
@@ -88,6 +94,19 @@ export function ServicesSection({ reducedMotion, isPage = false }) {
         </ul>
         <SwipeHint />
 
+        {!isPage && (
+          <p className="services-more">
+            <a href="/services" className="btn btn-primary services-more-btn">
+              How it works, and your questions answered
+              <span aria-hidden="true" className="services-more-arrow">
+                <Icon name="arrow-right" size={16} />
+              </span>
+            </a>
+          </p>
+        )}
+
+        {isPage && (
+          <>
         <div className="process">
           <div className="process-head">
             <Heading>How a project runs</Heading>
@@ -142,6 +161,8 @@ export function ServicesSection({ reducedMotion, isPage = false }) {
             ))}
           </div>
         </div>
+          </>
+        )}
       </div>
 
       <Presence show={Boolean(detailsFor)}>

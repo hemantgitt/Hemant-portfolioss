@@ -26,7 +26,7 @@ export function useAccessibilityPreferences() {
   const [motionOff, setMotionOff] = useState(() => !!(readStoredPrefs() || {}).motionOff);
   const [fontScale, setFontScaleState] = useState(() => (readStoredPrefs() || {}).fontScale || 'md');
   const [panelOpen, setPanelOpen] = useState(false);
-  const [readTarget, setReadTargetState] = useState(readable[0]?.id || 'about');
+  const [readTarget, setReadTargetState] = useState(readable[0]?.id || 'performance');
   const [speak, setSpeak] = useState('idle'); // 'idle' | 'playing' | 'paused'
   const [speakStatus, setSpeakStatus] = useState('');
   const utteranceRef = useRef(null);

@@ -1,5 +1,4 @@
 [
-  { "id": "about", "label": "About — professional summary" },
   { "id": "performance", "label": "Performance approach" },
   { "id": "contact", "label": "Contact details" }
 ]

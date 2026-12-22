@@ -1,5 +1,5 @@
 {
-  "eyebrow": "02 — Skills",
+  "eyebrow": "01 — Skills",
   "title": "The whole stack, covered",
   "subtitle": "Everything your app needs, from the first screen to the live server.",
   "groups": [
@@ -154,5 +154,6 @@
         }
       ]
     }
-  ]
+  ],
+  "note": "I review every AI-written change before it ships."
 }
