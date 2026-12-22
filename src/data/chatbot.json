@@ -17,6 +17,10 @@
         "Built end to end, with testing and deployment",
         "Works well on phone, tablet and desktop",
         "Tell us what your business does"
+      ],
+      "followUps": [
+        "Pricing",
+        "How long does it take?"
       ]
     },
     {
@@ -33,6 +37,10 @@
         "Faster loading",
         "Accessibility fixes",
         "Share your current website link on WhatsApp"
+      ],
+      "followUps": [
+        "Pricing",
+        "How long does it take?"
       ]
     },
     {
@@ -56,7 +64,11 @@
         "based in",
         "location"
       ],
-      "answer": "Hemant is based in Najafgarh, Delhi 110043."
+      "answer": "Hemant is based in Najafgarh, Delhi 110043.",
+      "followUps": [
+        "Start a project",
+        "Call back"
+      ]
     },
     {
       "id": "hire",
@@ -79,6 +91,10 @@
         "Message Hemant on WhatsApp with the button below",
         "Share what you need built",
         "You get a quote and a timeline"
+      ],
+      "followUps": [
+        "Pricing",
+        "How long does it take?"
       ]
     },
     {
@@ -157,6 +173,10 @@
         "Automation and AI chatbots",
         "Backend, APIs and databases",
         "Deployment, performance and security"
+      ],
+      "followUps": [
+        "Pricing",
+        "Start a project"
       ]
     },
     {
@@ -179,7 +199,11 @@
         "Share your requirement on WhatsApp",
         "Hemant replies with a quote"
       ],
-      "lead": true
+      "lead": true,
+      "followUps": [
+        "How long does it take?",
+        "Start a project"
+      ]
     },
     {
       "id": "timeline",
@@ -197,7 +221,11 @@
         "A discovery call comes first",
         "You get a written estimate with milestones before work starts"
       ],
-      "lead": true
+      "lead": true,
+      "followUps": [
+        "Pricing",
+        "Start a project"
+      ]
     },
     {
       "id": "support",
@@ -215,6 +243,10 @@
         "So is the support window after launch",
         "Deployment to Vercel or your existing host",
         "Hosting and domain costs are paid by you"
+      ],
+      "followUps": [
+        "Pricing",
+        "Start a project"
       ]
     },
     {
@@ -235,7 +267,11 @@
         "Freelance projects",
         "For start dates, ask on WhatsApp"
       ],
-      "lead": true
+      "lead": true,
+      "followUps": [
+        "Pricing",
+        "Start a project"
+      ]
     },
     {
       "id": "experience",
@@ -256,6 +292,10 @@
         "6+ years of production React and Next.js work",
         "Automotive, healthcare, entertainment and government platforms",
         "Based in Najafgarh, Delhi"
+      ],
+      "followUps": [
+        "Skills",
+        "Projects"
       ]
     },
     {
@@ -290,6 +330,10 @@
         "PostgreSQL, SQL and Redis",
         "AWS deployment and security",
         "Testing, performance and accessibility"
+      ],
+      "followUps": [
+        "Projects",
+        "Start a project"
       ]
     },
     {
@@ -311,7 +355,11 @@
         "AI Customer Support Widget",
         "Need something else? Tell Hemant what you have in mind"
       ],
-      "lead": true
+      "lead": true,
+      "followUps": [
+        "Skills",
+        "Start a project"
+      ]
     },
     {
       "id": "resume",
@@ -326,10 +374,25 @@
       ]
     },
     {
+      "id": "email",
+      "keywords": [
+        "email",
+        "email address",
+        "e mail",
+        "mail id",
+        "gmail",
+        "mail"
+      ],
+      "answer": "Hemant's email:",
+      "points": [
+        "hemantjha8191@gmail.com"
+      ],
+      "lead": true
+    },
+    {
       "id": "contact",
       "keywords": [
         "contact",
-        "email",
         "phone",
         "number",
         "whatsapp",
@@ -339,14 +402,19 @@
       ],
       "answer": "Contact Hemant:",
       "points": [
-        "WhatsApp or call: +91-8700858191",
-        "Or use the contact form on this site"
+        "WhatsApp or call: +91-8700858191"
       ],
       "lead": true
     },
     {
       "id": "thanks",
-      "keywords": ["thanks", "thank you", "ok", "okay", "bye"],
+      "keywords": [
+        "thanks",
+        "thank you",
+        "ok",
+        "okay",
+        "bye"
+      ],
       "answer": "You're welcome! Ask me anything else about Hemant's work."
     },
     {
@@ -365,6 +433,7 @@
     "text": "How may I help you?"
   },
   "questions": [
+    "Start a project",
     "New website",
     "Redesign",
     "Pricing",
