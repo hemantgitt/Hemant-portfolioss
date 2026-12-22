@@ -39,13 +39,14 @@ export function ServicesSection({ reducedMotion, isPage = false }) {
         )}
         <SectionHeader
           eyebrow={isPage ? 'Freelance services' : '03 — Services'}
-          title="How I can help your business"
+          title={isPage ? 'Process and questions' : 'How I can help your business'}
           id="services-h"
           level={isPage ? 'h1' : 'h2'}
-          subtitle="Complete applications: frontend, backend, database and deployment, from one developer you talk to directly."
+          subtitle={isPage ? 'How a project runs, and answers to common questions.' : 'Complete applications: frontend, backend, database and deployment, from one developer you talk to directly.'}
           style={{ marginBottom: 32 }}
         />
 
+        {!isPage && (<>
         <ul className="services-grid swipe-row">
           {SERVICES.map((s) => (
             <li key={s.id} className="feature-card service-card">
@@ -93,6 +94,7 @@ export function ServicesSection({ reducedMotion, isPage = false }) {
           ))}
         </ul>
         <SwipeHint />
+        </>)}
 
         {!isPage && (
           <p className="services-more">
