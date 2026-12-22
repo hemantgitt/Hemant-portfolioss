@@ -70,6 +70,8 @@ export function Hero() {
           <img
             className="hero-cutout"
             src={`/images/hero-cutout.webp?v=${HERO_PHOTO_VERSION}`}
+            srcSet={`/images/hero-cutout-720.webp?v=${HERO_PHOTO_VERSION} 720w, /images/hero-cutout.webp?v=${HERO_PHOTO_VERSION} 882w`}
+            sizes="(max-width: 600px) 94vw, 700px"
             alt={`${hero.name}, ${hero.title}`}
             width={882}
             height={890}

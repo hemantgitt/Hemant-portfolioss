@@ -110,7 +110,7 @@ function Message({ role, content, points, map }) {
   if (role === 'user') return bubble;
   return (
     <div className="chat-row">
-      <img src="/images/hero-photo.jpg?v=2" alt="" width={32} height={32} />
+      <img src="/images/hero-photo-64.webp" alt="" width={32} height={32} />
       {bubble}
     </div>
   );

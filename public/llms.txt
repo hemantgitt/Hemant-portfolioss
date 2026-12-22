@@ -1,0 +1,9 @@
+# Hemant Jha
+
+> Full stack developer (React, Next.js, TypeScript, Node.js) with 6+ years in production. Takes freelance projects: web apps, business websites, backend and APIs, deployment.
+
+## Pages
+
+- [Home](https://hemant-jha-portfolio.vercel.app/): skills, case studies, services, experience, education and contact.
+- [Services and process](https://hemant-jha-portfolio.vercel.app/services): how a project runs, and answers to common client questions.
+- [Sitemap](https://hemant-jha-portfolio.vercel.app/sitemap.xml): all pages, including the case studies under /projects/.

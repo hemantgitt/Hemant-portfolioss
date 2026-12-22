@@ -25,9 +25,12 @@
     <meta name="twitter:description" content="Hemant Jha, Full Stack Developer. Complete web apps from frontend and backend to testing and deployment, with React, Next.js and TypeScript, performance and WCAG 2.1 AA accessibility." />
     <meta name="twitter:image" content="https://hemant-jha-portfolio.vercel.app/images/og-cover.jpg" />
 
+    <link rel="preload" as="image" type="image/webp" fetchpriority="high" href="/images/hero-cutout.webp?v=1" imagesrcset="/images/hero-cutout-720.webp?v=1 720w, /images/hero-cutout.webp?v=1 882w" imagesizes="(max-width: 600px) 94vw, 700px" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" />
+    <!-- Fonts load without blocking the first paint (swap shows system text meanwhile). -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" /></noscript>
 
     <!-- Bump ?v= whenever favicon.svg (or any icon below) changes, so browsers
          don't keep serving a stale cached favicon indefinitely. -->

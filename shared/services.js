@@ -5,7 +5,7 @@
 export const SERVICES = [
   {
     id: 'expense',
-    image: '/images/services/expense.jpg',
+    image: '/images/services/expense.webp',
     icon: 'receipt',
     badge: 'Demo in progress',
     title: 'Smart Invoice & Payment Tracker',
@@ -28,7 +28,7 @@ export const SERVICES = [
   },
   {
     id: 'food',
-    image: '/images/services/food.jpg',
+    image: '/images/services/food.webp',
     icon: 'utensils',
     badge: 'Demo in progress',
     title: 'Restaurant QR Menu & Order System',
@@ -49,7 +49,7 @@ export const SERVICES = [
   },
   {
     id: 'chatbot',
-    image: '/images/services/chatbot.jpg',
+    image: '/images/services/chatbot.webp',
     icon: 'bot',
     badge: 'Demo in progress',
     title: 'AI Customer Support Widget',
