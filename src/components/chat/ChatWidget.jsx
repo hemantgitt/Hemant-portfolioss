@@ -1,5 +1,5 @@
 import { ContactFab } from '../ContactFab.jsx';
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { Icon } from '../Icon.jsx';
 import { Logo } from '../Logo.jsx';
 import chatbot from '../../data/chatbot.json';
@@ -15,14 +15,14 @@ const FOCUSABLE = 'button:not([disabled]), a[href], textarea, input, [tabindex]:
 const whatsappHref = (question) =>
   `${site.whatsappUrl}?text=${encodeURIComponent(question ? `Hi Hemant, ${question}` : 'Hi Hemant, I want to discuss a project.')}`;
 
-/** Emails a visitor's number to Hemant through the contact form's service. */
-async function sendNumber(phone) {
+/** Emails a chat request to Hemant through the contact form's service. */
+async function sendRequest(subject, name, message) {
   if (!site.web3formsKey) return false;
   const form = new FormData();
   form.append('access_key', site.web3formsKey);
-  form.append('subject', 'Call back request from the website chat');
-  form.append('name', 'Website chat visitor');
-  form.append('message', `Please call me back on ${phone}.`);
+  form.append('subject', subject);
+  form.append('name', name);
+  form.append('message', message);
   try {
     const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: form });
     return (await res.json()).success === true;
@@ -31,10 +31,39 @@ async function sendNumber(phone) {
   }
 }
 
+const sendNumber = (phone) => sendRequest('Call back request from the website chat', 'Website chat visitor', `Please call me back on ${phone}.`);
+
+const PROJECT_TYPES = ['Web app', 'Business website', 'Redesign', 'Mobile app', 'Automation or chatbot', 'Something else'];
+const BUDGETS = ['Under ₹25,000', '₹25,000 – ₹75,000', '₹75,000 – ₹2 lakh', 'Above ₹2 lakh', 'Not sure yet'];
+const START = 'Start a project';
+const CANCEL = 'Cancel';
+const FOLLOW_UPS = new Set(chatbot.intents.flatMap((i) => i.followUps ?? []));
+
+const cleanPhone = (text) => text.replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, '');
+const validPhone = (phone) => /^[6-9]\d{9}$/.test(phone);
+
 // Phone numbers and email addresses never go to the AI.
 const PERSONAL = /\d(?:[\s-]?\d){7,}|\S+@\S+\.\S+/;
 
 const SESSION_LIMIT = 15; // AI questions per visit
+const LOG_KEY = 'chat-log';
+const loadLog = () => {
+  try {
+    const log = JSON.parse(sessionStorage.getItem(LOG_KEY));
+    return Array.isArray(log) ? log : [];
+  } catch {
+    return [];
+  }
+};
+/** Phone numbers and emails are masked before the chat is kept for a refresh. */
+const saveLog = (messages) => {
+  try {
+    const safe = messages.map((m) => (m.role === 'user' ? { ...m, content: m.content.replace(new RegExp(PERSONAL, 'g'), '[hidden]') } : m));
+    sessionStorage.setItem(LOG_KEY, JSON.stringify(safe.slice(-40)));
+  } catch {
+    /* storage full or blocked: the chat just will not survive a refresh */
+  }
+};
 const readStore = () => {
   try {
     return JSON.parse(sessionStorage.getItem('chat-ai')) ?? {};
@@ -122,10 +151,12 @@ function Message({ role, content, points, map }) {
 export function ChatWidget() {
   const [open, setOpen] = useState(false);
   const [teaser, setTeaser] = useState(true); // until closed with the cross
-  const [messages, setMessages] = useState([]); // {role, content, points?, cta?}
+  const [messages, setMessages] = useState(loadLog); // {role, content, points?, cta?, options?, follow?, flow?}
   const [typing, setTyping] = useState(false);
   const [input, setInput] = useState('');
-  const [askPhone, setAskPhone] = useState(false);
+  const [askPhone, setAskPhone] = useState(() => Boolean(loadLog().at(-1)?.phone));
+  const [copied, setCopied] = useState(false);
+  const [editing, setEditing] = useState(null); // index of the message being edited
   const panelRef = useRef(null);
   const triggerRef = useRef(null);
   const closeRef = useRef(null);
@@ -163,6 +194,10 @@ export function ChatWidget() {
   }, [open]);
 
   useEffect(() => {
+    saveLog(messages);
+  }, [messages]);
+
+  useEffect(() => {
     logRef.current?.scrollTo({ top: logRef.current.scrollHeight });
   }, [messages, typing, open]);
 
@@ -190,8 +225,8 @@ export function ChatWidget() {
   };
 
   const shareNumber = async (content) => {
-    const phone = content.replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, '');
-    if (!/^[6-9]\d{9}$/.test(phone)) {
+    const phone = cleanPhone(content);
+    if (!validPhone(phone)) {
       reply({ content: 'That does not look right. Type a 10-digit mobile number.' });
       return;
     }
@@ -200,12 +235,101 @@ export function ChatWidget() {
     else reply({ content: 'I could not send your number. Please message Hemant on WhatsApp.', cta: `my number is ${phone}` });
   };
 
+  /** One step of the "Start a project" questions. Answers here never go to the AI. */
+  const runFlow = async (flow, content) => {
+    const { step, data } = flow;
+    const cancel = { options: [CANCEL] };
+    if (content === CANCEL) {
+      reply({ content: 'No problem. Ask me anything else about Hemant’s work.' });
+      return;
+    }
+    if (step === 'type') {
+      replyTimer.current = setTimeout(() => reply({ content: 'And roughly what budget do you have in mind?', options: [...BUDGETS, CANCEL], flow: { step: 'budget', data: { ...data, type: content } } }), REPLY_DELAY);
+    } else if (step === 'budget') {
+      replyTimer.current = setTimeout(() => reply({ content: 'What is your name?', ...cancel, flow: { step: 'name', data: { ...data, budget: content } } }), REPLY_DELAY);
+    } else if (step === 'name') {
+      const name = content.slice(0, 60);
+      replyTimer.current = setTimeout(() => reply({ content: `Thanks ${name}. Type your 10-digit mobile number. It goes only to Hemant, not to the AI.`, ...cancel, flow: { step: 'phone', data: { ...data, name } } }), REPLY_DELAY);
+    } else {
+      const phone = cleanPhone(content);
+      if (!validPhone(phone)) {
+        reply({ content: 'That does not look right. Type a 10-digit mobile number.', ...cancel, flow });
+        return;
+      }
+      const ok = await sendRequest(
+        'New project enquiry from the website chat',
+        data.name,
+        `Project: ${data.type}\nBudget: ${data.budget}\nName: ${data.name}\nPhone: ${phone}`,
+      );
+      if (ok) reply({ content: `Thank you ${data.name}! Hemant will call you on ${phone} about your ${data.type.toLowerCase()}.` });
+      else reply({ content: 'I could not send your details. Please message Hemant on WhatsApp.', cta: `I want to discuss: ${data.type}, budget ${data.budget}` });
+    }
+  };
+
+  const clearChat = () => {
+    clearTimeout(replyTimer.current);
+    setMessages([]);
+    setTyping(false);
+    setEditing(null);
+    setAskPhone(false);
+    setInput('');
+  };
+
+  const copyLast = async () => {
+    const m = messages.findLast((x) => x.role === 'assistant');
+    if (!m) return;
+    try {
+      const text = [m.content, ...(m.points ?? [])].join('\n');
+      // A reply with an email or a phone number copies just that.
+      const email = text.match(/[\w.+-]+@[\w-]+\.[\w.]+/)?.[0];
+      const found = text.match(/\+?\d[\d\s-]{8,}\d/)?.[0];
+      const number = found && /^[6-9]\d{9}$/.test(cleanPhone(found)) ? found : null;
+      await navigator.clipboard.writeText(email ?? number ?? text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    } catch {
+      /* clipboard blocked: nothing to do */
+    }
+  };
+
+  const startEdit = (index) => {
+    setEditing(index);
+    setInput(messages[index].content);
+    // Go back to the state before this message, so the new text is answered fresh.
+    setAskPhone(Boolean(messages[index - 1]?.phone));
+    inputRef.current?.focus();
+  };
+
+  const cancelEdit = () => {
+    setEditing(null);
+    setInput('');
+    setAskPhone(Boolean(messages.at(-1)?.phone));
+  };
+
   const send = async (text) => {
     const content = text.trim().slice(0, MAX_CHARS);
     if (!content || typing) return;
-    setMessages((m) => [...m, { role: 'user', content }]);
+    // Editing replaces that message and every reply after it, like WhatsApp.
+    const history = editing === null ? messages : messages.slice(0, editing);
+    setEditing(null);
+    setMessages([...history, { role: 'user', content }]);
     setInput('');
     setTyping(true);
+    clearTimeout(replyTimer.current);
+    const flow = history.at(-1)?.flow;
+    if (content === START) {
+      setAskPhone(false);
+      replyTimer.current = setTimeout(
+        () => reply({ content: 'Great! A few quick questions so Hemant can reply properly. What do you want to build?', options: [...PROJECT_TYPES, CANCEL], flow: { step: 'type', data: {} } }),
+        REPLY_DELAY,
+      );
+      return;
+    }
+    if (flow) {
+      setAskPhone(false);
+      runFlow(flow, content);
+      return;
+    }
     // After "Call back", a message with enough digits is the number.
     if (askPhone && content.replace(/\D/g, '').length >= 6) {
       shareNumber(content);
@@ -215,22 +339,26 @@ export function ChatWidget() {
     const { answer, points, map, phone } = intent ?? chatbot.fallback;
     const cta = !intent || intent.lead ? content : null;
     setAskPhone(Boolean(phone));
-    const fixed = () => reply({ content: answer, points, map, cta });
+    const fixed = () => reply({ content: answer, points, map, cta, phone: Boolean(phone), follow: intent?.followUps });
     // Greetings and thanks do not need the AI.
     const smallTalk = ['greeting', 'thanks'].includes(intent?.id) && content.split(/\s+/).length <= 3;
-    if (phone || map || smallTalk || chatbot.questions.includes(content) || PERSONAL.test(content)) {
+    if (phone || map || smallTalk || chatbot.questions.includes(content) || FOLLOW_UPS.has(content) || PERSONAL.test(content)) {
       replyTimer.current = setTimeout(fixed, REPLY_DELAY);
       return;
     }
-    const ai = await askAI(messages, content);
-    if (ai) reply({ ...toMessage(ai), cta });
+    const ai = await askAI(history, content);
+    if (ai) reply({ ...toMessage(ai), cta, follow: intent?.followUps });
     else fixed();
   };
 
   const last = messages.at(-1);
+  const lastUser = messages.findLastIndex((m) => m.role === 'user');
   const announcement = last?.role === 'assistant' ? [last.content, ...(last.points ?? [])].join('. ') : '';
   const asked = new Set(messages.filter((m) => m.role === 'user').map((m) => m.content));
-  const questions = chatbot.questions.filter((q) => !asked.has(q));
+  const base = last?.role === 'assistant' && last.options ? last.options : last?.follow ?? chatbot.questions;
+  const unasked = base.filter((q) => !asked.has(q));
+  // Follow-ups already asked: fall back to the usual questions.
+  const questions = last?.options ? base : unasked.length ? unasked : chatbot.questions.filter((q) => !asked.has(q));
 
   return (
     <>
@@ -271,14 +399,29 @@ export function ChatWidget() {
                 <p className="chat-subtitle">Instant answers</p>
               </div>
             </div>
-            <button ref={closeRef} type="button" className="icon-btn" onClick={() => setOpen(false)} aria-label="Close chat">
-              <Icon name="x" size={16} />
-            </button>
+            <div className="chat-header-actions">
+              {messages.length > 0 && (
+                <button type="button" className="icon-btn" onClick={clearChat} aria-label="Clear chat and start again" title="Start again">
+                  <Icon name="rotate-ccw" size={15} />
+                </button>
+              )}
+              <button ref={closeRef} type="button" className="icon-btn" onClick={() => setOpen(false)} aria-label="Close chat">
+                <Icon name="x" size={16} />
+              </button>
+            </div>
           </div>
           <div ref={logRef} className="chat-log">
             <Message {...{ role: 'assistant', content: chatbot.greeting }} />
             {messages.map((m, i) => (
-              <Message key={i} {...m} />
+              <Fragment key={i}>
+                <Message {...m} />
+                {i === lastUser && !typing && editing === null && (
+                  <button type="button" className="chat-edit" onClick={() => startEdit(i)} aria-label={`Edit your message: ${m.content}`}>
+                    <Icon name="pen-line" size={12} />
+                    Edit
+                  </button>
+                )}
+              </Fragment>
             ))}
             {typing && (
               <div className="chat-msg chat-typing" aria-hidden="true">
@@ -286,6 +429,12 @@ export function ChatWidget() {
                 <span />
                 <span />
               </div>
+            )}
+            {!typing && last?.role === 'assistant' && !last.options && (
+              <button type="button" className="chat-edit chat-copy" onClick={copyLast}>
+                <Icon name={copied ? 'check' : 'copy'} size={12} />
+                {copied ? 'Copied' : 'Copy'}
+              </button>
             )}
             {!typing && last?.cta && (
               <a className="chat-whatsapp" href={whatsappHref(last.cta)} target="_blank" rel="noopener noreferrer">
@@ -304,6 +453,14 @@ export function ChatWidget() {
             )}
           </div>
           <p className="sr-only" aria-live="polite">{announcement}</p>
+          {editing !== null && (
+            <p className="chat-editing">
+              Editing your message
+              <button type="button" onClick={cancelEdit}>
+                Cancel
+              </button>
+            </p>
+          )}
           <form
             className="chat-form"
             onSubmit={(e) => {

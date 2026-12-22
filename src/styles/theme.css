@@ -1373,3 +1373,11 @@ button.service-cta { cursor: pointer; font-family: var(--font-h); }
 :root[data-motion="off"] :is(.services-more-btn, .services-more-arrow) { animation: none; transition: none; }
 @media (prefers-reduced-motion: reduce) { .services-more-btn, .services-more-arrow { animation: none !important; } }
 @media (max-width: 480px) { .services-more-btn { font-size: 0.88rem; } }
+
+/* Edit your last chat message */
+.chat-edit { flex: none; align-self: flex-end; display: inline-flex; align-items: center; gap: 5px; margin-top: -4px; padding: 4px 8px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: 600 0.75rem var(--font-h); cursor: pointer; }
+.chat-edit:hover, .chat-edit:focus-visible { color: var(--accent-text, var(--accent)); background: var(--accent-tint); }
+.chat-editing { display: flex; align-items: center; justify-content: space-between; margin: 0 10px 6px; padding: 6px 14px; border-radius: 14px; background: var(--accent-tint); color: var(--text); font-size: 0.8rem; }
+.chat-editing button { border: 0; background: transparent; color: var(--accent-text, var(--accent)); font: 700 0.8rem var(--font-h); cursor: pointer; }
+.chat-header-actions { display: flex; align-items: center; gap: 8px; }
+.chat-copy { align-self: flex-start; margin: -4px 0 0 42px; }
