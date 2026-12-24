@@ -9,6 +9,24 @@ import { ServiceVisual, hasServiceVisual } from '../ServiceVisual.jsx';
 import { useIntersectionObserver } from '../../hooks/useIntersectionObserver.js';
 import { selectService } from '../../utils/selectService.js';
 
+function ServiceImage({ s }) {
+  return (
+    <img
+      className="service-image"
+      src={s.cardImage ?? s.image}
+      alt={s.cardImageAlt ?? ''}
+      width="720"
+      height="480"
+      loading="lazy"
+      decoding="async"
+      onError={(e) => {
+        // The project screenshot is missing: use the standard card image.
+        if (s.cardImage && !e.currentTarget.src.endsWith(s.image)) e.currentTarget.src = s.image;
+      }}
+    />
+  );
+}
+
 /** Services cards, process strip and FAQ. Used on the home page and /services.
  * @param {{ reducedMotion?: boolean, isPage?: boolean }} props */
 export function ServicesSection({ reducedMotion, isPage = false }) {
@@ -51,19 +69,13 @@ export function ServicesSection({ reducedMotion, isPage = false }) {
           {SERVICES.map((s) => (
             <li key={s.id} className="feature-card service-card">
               {s.image ? (
-                <img
-                  className="service-image"
-                  src={s.cardImage ?? s.image}
-                  alt={s.cardImageAlt ?? ''}
-                  width="720"
-                  height="480"
-                  loading="lazy"
-                  decoding="async"
-                  onError={(e) => {
-                    // Your own screenshot is missing: use the standard card image.
-                    if (s.cardImage && !e.currentTarget.src.endsWith(s.image)) e.currentTarget.src = s.image;
-                  }}
-                />
+                s.demo ? (
+                  <a className="service-image-link" href={s.demo.url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${s.title} live demo`}>
+                    <ServiceImage s={s} />
+                  </a>
+                ) : (
+                  <ServiceImage s={s} />
+                )
               ) : hasServiceVisual(s.id) ? (
                 <ServiceVisual id={s.id} reducedMotion={reducedMotion} />
               ) : (
@@ -71,43 +83,23 @@ export function ServicesSection({ reducedMotion, isPage = false }) {
                   <Icon name={s.icon} size={16} />
                 </span>
               )}
-              {s.badge && <span className="service-badge">{s.badge}</span>}
+              {s.badge &&
+                (s.demo ? (
+                  <a className="service-badge service-badge-link" href={s.demo.url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${s.title} live demo`}>
+                    {s.badge}
+                    <Icon name="arrow-up-right" size={11} />
+                  </a>
+                ) : (
+                  <span className="service-badge">{s.badge}</span>
+                ))}
               <Heading>{s.title}</Heading>
               <p className="service-desc">{s.description}</p>
-              {isPage && (
-                <ul className="service-deliverables">
-                  {s.deliverables.map((d) => (
-                    <li key={d}>
-                      <Icon name="check" size={14} />
-                      {d}
-                    </li>
-                  ))}
-                </ul>
+              {s.details && (
+                <button type="button" className="btn btn-primary service-cta service-details-btn" aria-haspopup="dialog" aria-label={`Details about ${s.title}`} onClick={() => setDetailsFor(s)}>
+                  <Icon name="info" size={15} />
+                  Details
+                </button>
               )}
-              {isPage && <p className="service-price">{s.startingFrom ? `Starting from ₹${s.startingFrom}` : 'Contact for pricing'}</p>}
-              <div className="service-actions">
-                {s.demo && (
-                  <a href={s.demo.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary service-cta service-demo">
-                    {s.demo.label}
-                    <Icon name="arrow-right" size={15} />
-                  </a>
-                )}
-                <a
-                  href={`/?service=${s.id}#contact`}
-                  className="btn btn-outline service-cta"
-                  aria-label={`Get a quote for ${s.title}`}
-                  onClick={(e) => selectService(e, s.id)}
-                >
-                  <Icon name="wallet" size={15} />
-                  Get a quote
-                </a>
-                {s.details && (
-                  <button type="button" className="btn btn-primary service-cta" aria-haspopup="dialog" aria-label={`Details about ${s.title}`} onClick={() => setDetailsFor(s)}>
-                    <Icon name="info" size={15} />
-                    Details
-                  </button>
-                )}
-              </div>
             </li>
           ))}
         </ul>

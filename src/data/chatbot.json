@@ -128,11 +128,11 @@
         "food order",
         "food ordering"
       ],
-      "answer": "Restaurant QR Menu & Order System (demo in progress):",
+      "answer": "Parosa: QR menu and live orders for restaurants (live demo available):",
       "points": [
-        "Digital menu",
-        "Cart and order placement",
-        "Admin panel for menu and orders",
+        "Guests scan the table QR and order from their phone",
+        "Staff see new orders live and manage tables and QR cards",
+        "Sales dashboard and print-ready bills",
         "For restaurants, cafes and cloud kitchens"
       ]
     },
