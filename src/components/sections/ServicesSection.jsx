@@ -51,7 +51,19 @@ export function ServicesSection({ reducedMotion, isPage = false }) {
           {SERVICES.map((s) => (
             <li key={s.id} className="feature-card service-card">
               {s.image ? (
-                <img className="service-image" src={s.image} alt="" width="720" height="480" loading="lazy" decoding="async" />
+                <img
+                  className="service-image"
+                  src={s.cardImage ?? s.image}
+                  alt={s.cardImageAlt ?? ''}
+                  width="720"
+                  height="480"
+                  loading="lazy"
+                  decoding="async"
+                  onError={(e) => {
+                    // Your own screenshot is missing: use the standard card image.
+                    if (s.cardImage && !e.currentTarget.src.endsWith(s.image)) e.currentTarget.src = s.image;
+                  }}
+                />
               ) : hasServiceVisual(s.id) ? (
                 <ServiceVisual id={s.id} reducedMotion={reducedMotion} />
               ) : (
@@ -74,6 +86,12 @@ export function ServicesSection({ reducedMotion, isPage = false }) {
               )}
               {isPage && <p className="service-price">{s.startingFrom ? `Starting from ₹${s.startingFrom}` : 'Contact for pricing'}</p>}
               <div className="service-actions">
+                {s.demo && (
+                  <a href={s.demo.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary service-cta service-demo">
+                    {s.demo.label}
+                    <Icon name="arrow-right" size={15} />
+                  </a>
+                )}
                 <a
                   href={`/?service=${s.id}#contact`}
                   className="btn btn-outline service-cta"

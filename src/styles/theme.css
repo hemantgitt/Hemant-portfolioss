@@ -1381,3 +1381,8 @@ button.service-cta { cursor: pointer; font-family: var(--font-h); }
 .chat-editing button { border: 0; background: transparent; color: var(--accent-text, var(--accent)); font: 700 0.8rem var(--font-h); cursor: pointer; }
 .chat-header-actions { display: flex; align-items: center; gap: 8px; }
 .chat-copy { align-self: flex-start; margin: -4px 0 0 42px; }
+
+/* Service details popup: live demo button and screenshot */
+.service-modal-image { display: block; width: 100%; height: auto; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--surface2); }
+
+.service-demo { flex: 1 1 100%; justify-content: center; }
