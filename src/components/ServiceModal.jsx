@@ -86,8 +86,16 @@ export function ServiceModal({ service, onClose, onQuote, closing }) {
               <li key={t}>{t}</li>
             ))}
           </ul>
+        </div>
 
-          <a href={`/?service=${service.id}#contact`} className="btn btn-primary service-modal-cta" onClick={onQuote}>
+        <div className="service-modal-bar">
+          {service.demo && (
+            <a href={service.demo.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary service-modal-action">
+              {service.demo.label}
+              <Icon name="arrow-up-right" size={15} />
+            </a>
+          )}
+          <a href={`/?service=${service.id}#contact`} className={`btn ${service.demo ? 'btn-outline' : 'btn-primary'} service-modal-action`} onClick={onQuote}>
             <Icon name="wallet" size={15} />
             Get a quote
           </a>

@@ -637,10 +637,6 @@ kbd { border: 1px solid var(--border); padding: 2px 6px; border-radius: 5px; fon
 .service-card { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 .service-card :is(h2, h3) { margin: 0; font-family: var(--font-h); font-size: 1.1rem; }
 .service-desc { color: var(--muted); line-height: 1.55; font-size: 0.92rem; }
-.service-deliverables { display: grid; gap: 7px; font-size: 0.86rem; }
-.service-deliverables li { display: flex; gap: 8px; align-items: flex-start; }
-.service-deliverables svg { color: var(--accent); flex: none; margin-top: 3px; }
-.service-price { margin-top: auto; padding-top: 6px; font-family: var(--font-h); font-weight: 700; }
 .service-image { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; border-radius: var(--radius-md); background: #fff; }
 .service-cta { min-height: 44px; padding-inline: 18px; font-size: 0.87rem; }
 .services-subhead { margin: 56px 0 18px; font-family: var(--font-h); font-size: 1.3rem; }
@@ -857,8 +853,8 @@ a.chat-whatsapp:hover { color: #fff; background: #0c653d; }
   to { clip-path: circle(var(--vt-r) at var(--vt-x) var(--vt-y)); }
 }
 
-.service-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
 button.service-cta { cursor: pointer; font-family: var(--font-h); }
+.service-details-btn { width: 100%; justify-content: center; margin-top: auto; }
 
 /* "Details" popup: backdrop and pop animation come from .quick-stats-*. */
 .service-modal-backdrop { position: fixed; inset: 0; z-index: 85; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(6,6,8,0.6); backdrop-filter: blur(4px); }
@@ -876,7 +872,6 @@ button.service-cta { cursor: pointer; font-family: var(--font-h); }
 .service-modal-steps span { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--accent-tint); border: 1px solid var(--accent); font-size: 0.75rem; font-weight: 700; }
 .service-modal-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .service-modal-tags li { padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border-strong); font-size: 0.8rem; }
-.service-modal-cta { justify-content: center; min-height: 48px; margin-top: 6px; }
 
 /* ── Popups: one way in, one way out (Presence adds .is-closing) ── */
 @keyframes pop-in { from { opacity: 0; transform: translateY(12px) scale(0.96); } to { opacity: 1; transform: none; } }
@@ -1385,4 +1380,15 @@ button.service-cta { cursor: pointer; font-family: var(--font-h); }
 /* Service details popup: live demo button and screenshot */
 .service-modal-image { display: block; width: 100%; height: auto; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--surface2); }
 
-.service-demo { flex: 1 1 100%; justify-content: center; }
+/* Service cards: demo image and badge links */
+.service-image-link { display: block; border-radius: var(--radius-md); overflow: hidden; cursor: pointer; }
+.service-image-link .service-image { transition: transform 0.35s ease; }
+.service-image-link:is(:hover, :focus-visible) .service-image { transform: scale(1.03); }
+.service-badge-link { display: inline-flex; align-items: center; gap: 4px; width: fit-content; cursor: pointer; text-decoration: none; transition: background 0.2s ease; }
+.service-badge-link:is(:hover, :focus-visible) { background: var(--accent-tint-strong, var(--accent-tint)); }
+:root[data-motion="off"] .service-image-link .service-image { transition: none; transform: none !important; }
+@media (prefers-reduced-motion: reduce) { .service-image-link .service-image { transition: none; transform: none !important; } }
+
+/* Details popup: actions stay at the bottom while the content scrolls */
+.service-modal-bar { position: sticky; bottom: 0; z-index: 1; display: flex; gap: 10px; padding: 12px 20px; background: var(--surface); border-top: 1px solid var(--border); }
+.service-modal-action { flex: 1 1 0; min-width: 0; justify-content: center; min-height: 46px; padding-inline: 12px; font-size: 0.88rem; }
