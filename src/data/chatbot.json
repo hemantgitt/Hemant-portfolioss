@@ -109,11 +109,11 @@
         "invoicing",
         "billing"
       ],
-      "answer": "Smart Invoice & Payment Tracker (demo in progress):",
+      "answer": "Paylane: GST invoices and payments (live demo at paylane-peach.vercel.app):",
       "points": [
-        "Expense entry and categories",
-        "Admin panel",
-        "Invoice creation",
+        "GST invoices with CGST, SGST or IGST",
+        "Paid, pending and overdue payments at a glance",
+        "Dashboard and WhatsApp reminders",
         "Can be changed to fit your business"
       ]
     },

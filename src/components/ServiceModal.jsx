@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Icon } from './Icon.jsx';
 import { useModal } from '../hooks/useModal.js';
@@ -10,7 +10,8 @@ import { useModal } from '../hooks/useModal.js';
  */
 export function ServiceModal({ service, onClose, onQuote, closing }) {
   const dialogRef = useModal(true);
-  const { intro, features, steps, goodFor } = service.details;
+  const { intro, features, steps, goodFor, image } = service.details;
+  const [imageFailed, setImageFailed] = useState(false);
 
   useEffect(() => {
     const onKey = (e) => {
@@ -51,6 +52,10 @@ export function ServiceModal({ service, onClose, onQuote, closing }) {
 
         <div className="service-modal-body">
           <p className="service-desc">{intro}</p>
+
+          {image && !imageFailed && (
+            <img className="service-modal-image" src={image.src} alt={image.alt} loading="lazy" decoding="async" onError={() => setImageFailed(true)} />
+          )}
 
           <h3>What you get</h3>
           <ul className="service-modal-features">
