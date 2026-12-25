@@ -114,6 +114,13 @@ function toMessage(text) {
   return points.length ? { content, points } : { content: text.replace(/\*\*/g, '') };
 }
 
+/** The HJ mark in a round accent chip. */
+const BotAvatar = ({ size }) => (
+  <span className="chat-avatar" aria-hidden="true">
+    <Logo size={size} />
+  </span>
+);
+
 function Message({ role, content, points, map }) {
   const bubble = (
     <div className={`chat-msg${role === 'user' ? ' chat-msg-user' : ''}`}>
@@ -139,7 +146,7 @@ function Message({ role, content, points, map }) {
   if (role === 'user') return bubble;
   return (
     <div className="chat-row">
-      <img src="/images/hero-photo-64.webp" alt="" width={32} height={32} />
+      <BotAvatar size={32} />
       {bubble}
     </div>
   );
@@ -390,18 +397,15 @@ export function ChatWidget() {
         <div ref={panelRef} className="chat-panel" role="dialog" aria-modal="true" aria-labelledby="chat-title" onKeyDown={onKeyDown}>
           <div className="chat-header">
             <div className="chat-brand">
-              <Logo size={40} />
+              <BotAvatar size={40} />
               <div>
-                <p id="chat-title">
-                  {site.logoInitials}
-                  {site.logoTag}
-                </p>
-                <p className="chat-subtitle">Instant answers</p>
+                <p id="chat-title">Sahayak</p>
+                <p className="chat-subtitle">Hemant’s AI assistant</p>
               </div>
             </div>
             <div className="chat-header-actions">
               {messages.length > 0 && (
-                <button type="button" className="icon-btn" onClick={clearChat} aria-label="Clear chat and start again" title="Start again">
+                <button type="button" className="icon-btn" onClick={() => { logRef.current.focus(); clearChat(); }} aria-label="Clear chat and start again" title="Start again">
                   <Icon name="rotate-ccw" size={15} />
                 </button>
               )}
@@ -410,7 +414,7 @@ export function ChatWidget() {
               </button>
             </div>
           </div>
-          <div ref={logRef} className="chat-log">
+          <div ref={logRef} className="chat-log" tabIndex={-1}>
             <Message {...{ role: 'assistant', content: chatbot.greeting }} />
             {messages.map((m, i) => (
               <Fragment key={i}>
@@ -445,7 +449,14 @@ export function ChatWidget() {
             {!typing && questions.length > 0 && (
               <div className="chat-questions">
                 {questions.map((q) => (
-                  <button key={q} type="button" onClick={() => send(q)}>
+                  <button
+                    key={q}
+                    type="button"
+                    onClick={() => {
+                      logRef.current.focus();
+                      send(q);
+                    }}
+                  >
                     {q}
                   </button>
                 ))}
@@ -456,7 +467,7 @@ export function ChatWidget() {
           {editing !== null && (
             <p className="chat-editing">
               Editing your message
-              <button type="button" onClick={cancelEdit}>
+              <button type="button" onClick={() => { logRef.current.focus(); cancelEdit(); }}>
                 Cancel
               </button>
             </p>

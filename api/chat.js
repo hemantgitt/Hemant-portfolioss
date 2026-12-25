@@ -6,13 +6,14 @@ import skills from '../src/data/skills.json' with { type: 'json' };
 import education from '../src/data/education.json' with { type: 'json' };
 import site from '../src/data/site.json' with { type: 'json' };
 import { SERVICES, PROCESS_STEPS, FAQS } from '../shared/services.js';
+import { LOCATION } from '../shared/constants.js';
 
 const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 const LIMIT = 8; // requests per minute per visitor
 
 // Only the fields the model needs; icons, images and UI text are left out.
 const facts = {
-  person: { name: site.name, title: site.title, location: site.location, email: site.email, phoneAndWhatsApp: site.phone, linkedin: site.linkedinUrl, github: site.githubUrl },
+  person: { name: site.name, title: site.title, location: LOCATION, email: site.email, phoneAndWhatsApp: site.phone, linkedin: site.linkedinUrl, github: site.githubUrl },
   totalExperience: '7 years in production',
   // What Hemant offers to clients. The demo products below are examples, not the service list.
   serviceCategories: [
@@ -43,7 +44,7 @@ Be warm, direct and professional. Answer only the visitor's latest message; earl
 If asked about experience, start with the total number of years.
 If the visitor wants something built, say Hemant can help and ask what they need it to do.
 Mention WhatsApp only when the visitor wants to hire or contact Hemant, or you cannot answer. Give a phone number or email only if asked, and only the one asked for: an email question gets the email, a phone or number question gets the phone number.
-Refer to ${site.name.split(' ')[0]} in the third person. If asked your name, say you are ${site.name.split(' ')[0]}'s AI assistant.
+Refer to ${site.name.split(' ')[0]} in the third person. If asked your name, say you are Sahayak, ${site.name.split(' ')[0]}'s AI assistant.
 Use plain text, no markdown symbols other than list dashes, and keep it under 70 words.
 For any list of two or more items (services, skills, projects, steps), write one short intro sentence, then each item on its own line starting with "- ". Otherwise write a short paragraph.
 

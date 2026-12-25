@@ -1,5 +1,6 @@
 import { memo } from 'react';
 import { Icon } from './Icon.jsx';
+import { SHOW_CLIENT_LOGOS } from '../constants/config.js';
 
 /**
  * @param {{ project: import('../data/types.js').Project, onOpen: (id: string) => void }} props
@@ -8,9 +9,11 @@ function ProjectCardBase({ project, onOpen }) {
   return (
     <li className="card-hover project-card">
       <div className="project-card-head">
-        <span aria-hidden="true" className="project-card-logo" style={{ background: project.imageBg }}>
-          <img src={project.image} alt="" width={project.imageWidth} height={project.imageHeight} loading="lazy" decoding="async" />
-        </span>
+        {SHOW_CLIENT_LOGOS && (
+          <span aria-hidden="true" className="project-card-logo" style={{ background: project.imageBg }}>
+            <img src={project.image} alt="" width={project.imageWidth} height={project.imageHeight} loading="lazy" decoding="async" />
+          </span>
+        )}
         <div>
           <h3>{project.name}</h3>
           <p className="project-card-category">{project.category}</p>

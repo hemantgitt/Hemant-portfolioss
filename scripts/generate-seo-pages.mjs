@@ -8,6 +8,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SERVICES } from '../shared/services.js';
+import { SITE_URL } from '../shared/constants.js';
 import { OUT_DIR } from './paths.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -16,8 +17,6 @@ function fail(message) {
   console.error(`\ngenerate-seo-pages: ${message}`);
   process.exit(1);
 }
-
-const SITE_URL = 'https://hemant-jha-portfolio.vercel.app';
 
 const escapeHtml = (s) =>
   String(s)
@@ -40,12 +39,13 @@ const pages = [
   {
     path: '/',
     file: 'index.html',
-    title: 'Hemant Jha | Full Stack Developer - React, Next.js',
+    title: 'Hemant Jha | Senior Full-Stack Developer for Web Apps',
     description: site.description,
     h1: site.name,
-    lead: hero.title,
+    lead: hero.headline,
     body: [hero.summary],
     links: [
+      ['#services', 'Products'],
       ['#projects', 'Projects'],
       ['#experience', 'Experience'],
       ['#contact', 'Contact'],
@@ -58,7 +58,7 @@ const pages = [
     description: 'Full stack web development with testing and deployment, React, Node.js, PostgreSQL and AWS, plus AI chat widgets by Hemant Jha.',
     h1: 'How I can help your business',
     lead: 'Freelance services',
-    body: SERVICES.map((s) => `${s.title}: ${s.description}`),
+    body: SERVICES.filter((s) => s.visible !== false).map((s) => `${s.title}: ${s.description}`),
     links: [['/#contact', 'Get a quote'], ['/', `${site.name} — Portfolio`]],
   },
   ...projects.map((p) => ({

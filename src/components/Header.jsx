@@ -85,10 +85,9 @@ export function Header({ active, onNavigate, isDark, onToggleTheme, onOpenA11yPa
                   href={hrefFor(item.href)}
                   onClick={(e) => handleNavClick(e, item.href)}
                   aria-current={active === item.href.slice(1) ? 'true' : undefined}
-                  className={`nav-link${item.highlight ? ' nav-link-highlight' : ''}`}
+                  className="nav-link"
                 >
                   {item.label}
-                  {item.highlight && <span className="nav-badge">New</span>}
                 </a>
               </li>
             ))}
@@ -159,10 +158,9 @@ export function Header({ active, onNavigate, isDark, onToggleTheme, onOpenA11yPa
                 href={hrefFor(item.href)}
                 onClick={(e) => handleNavClick(e, item.href)}
                 aria-current={active === item.href.slice(1) ? 'true' : undefined}
-                className={`mobile-nav-link${item.highlight ? ' nav-link-highlight' : ''}`}
+                className="mobile-nav-link"
               >
                 {item.label}
-                {item.highlight && <span className="nav-badge">New</span>}
               </a>
             </li>
           ))}

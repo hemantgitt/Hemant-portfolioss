@@ -1,5 +1,6 @@
 import contact from '../../data/contact.json';
 import site from '../../data/site.json';
+import { LOCATION } from '../../../shared/constants.js';
 import { SectionHeader } from '../SectionHeader.jsx';
 import { Icon } from '../Icon.jsx';
 import { LinkedInIcon } from '../LinkedInIcon.jsx';
@@ -14,7 +15,7 @@ const LINKS = [
   { label: 'Email', value: site.email, href: site.emailHref, icon: <Icon name="mail" size={15} /> },
   { label: 'LinkedIn', value: 'Connect with me', href: site.linkedinUrl, icon: <LinkedInIcon size={15} /> },
   { label: 'GitHub', value: 'See my code', href: site.githubUrl, icon: <Icon name="git-branch" size={15} /> },
-  { label: 'Location', value: 'Najafgarh, Delhi 110043', href: MAP_URL, icon: <Icon name="map-pin" size={15} /> },
+  { label: 'Location', value: LOCATION, href: MAP_URL, icon: <Icon name="map-pin" size={15} /> },
 ];
 
 export function ContactSection({ reducedMotion }) {

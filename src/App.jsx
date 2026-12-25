@@ -21,7 +21,9 @@ import { useScrollSpy } from './hooks/useScrollSpy.js';
 import nav from './data/nav.json';
 import { Presence } from './components/Presence.jsx';
 
-const SECTION_IDS = nav.map((n) => n.href.slice(1));
+// Page order. Sections without a nav link highlight the link before them.
+const SECTION_IDS = ['home', 'services', 'projects', 'skills', 'experience', 'education', 'contact'];
+const NAV_IDS = nav.map((n) => n.href.slice(1));
 
 // Computed once at module scope, not per-render: a direct load of
 // /projects/:id (not a same-page overlay transition, which ProjectsSection
@@ -41,7 +43,7 @@ export default function App() {
   const { accent, setAccent } = useAccentColor('purple');
   const a11y = useAccessibilityPreferences();
   const reducedMotion = useReducedMotion(a11y.motionOff);
-  const { active, setActive, showBackToTop, suppress } = useScrollSpy(SECTION_IDS);
+  const { active, setActive, showBackToTop, suppress } = useScrollSpy(SECTION_IDS, NAV_IDS);
   const footerRef = useRef(null);
   const [footerInView, setFooterInView] = useState(false);
   const [projectRouteId] = useState(getInitialProjectRouteId);
@@ -81,8 +83,10 @@ export default function App() {
   // The page is rendered by JS, so jump to a #section from the URL once it exists.
   // Layout effect: the jump happens before the first paint, so the hero never flashes.
   useLayoutEffect(() => {
-    if (window.location.hash.length < 2) return undefined;
-    const jump = () => document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+    // Read once: the scroll spy rewrites the hash while the page settles.
+    const target = window.location.hash.slice(1);
+    if (!target) return undefined;
+    const jump = () => document.getElementById(target)?.scrollIntoView({ behavior: 'instant' });
     // Again after load: late fonts and images can move the target.
     jump();
     const timer = setTimeout(jump, 0);
@@ -192,9 +196,9 @@ export default function App() {
 
       <main id="main" style={{ flex: 1 }}>
         <Hero />
-        <SkillsSection reducedMotion={reducedMotion} />
-        <ProjectsSection reducedMotion={reducedMotion} />
         <ServicesSection reducedMotion={reducedMotion} />
+        <ProjectsSection reducedMotion={reducedMotion} />
+        <SkillsSection reducedMotion={reducedMotion} />
         <ExperienceSection reducedMotion={reducedMotion} />
         <EducationSection reducedMotion={reducedMotion} />
         <ContactSection reducedMotion={reducedMotion} />

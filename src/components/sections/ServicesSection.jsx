@@ -9,8 +9,10 @@ import { selectService } from '../../utils/selectService.js';
 
 function ServiceImage({ s }) {
   return (
+    <span className="service-thumb">
     <img
-      className={`service-image${s.cardImage ? ' service-image--shot' : ''}`}
+      className="service-image"
+      style={s.cardCrop && { scale: String(s.cardCrop.scale), transformOrigin: s.cardCrop.origin }}
       src={s.cardImage ?? s.image}
       alt={s.cardImageAlt ?? ''}
       width="720"
@@ -22,6 +24,7 @@ function ServiceImage({ s }) {
         if (s.cardImage && !e.currentTarget.src.endsWith(s.image)) e.currentTarget.src = s.image;
       }}
     />
+    </span>
   );
 }
 
@@ -45,7 +48,7 @@ export function ServicesSection({ reducedMotion, isPage = false }) {
   };
   const Heading = isPage ? 'h2' : 'h3'; // the page title is the h1 on /services
   return (
-    <section id="services" ref={ref} aria-labelledby="services-h" data-readable="Services" className={visible ? 'reveal-in' : 'reveal-init'} style={{ borderTop: isPage ? 'none' : '1px solid var(--border)' }}>
+    <section id="services" ref={ref} aria-labelledby="services-h" data-readable="Products" className={visible ? 'reveal-in' : 'reveal-init'} style={{ borderTop: isPage ? 'none' : '1px solid var(--border)' }}>
       <div className="section-inner">
         {isPage && (
           <a href="/#services" className="icon-btn" style={{ width: 'fit-content', display: 'inline-flex', alignItems: 'center', gap: 8, padding: '8px 14px', marginBottom: 24, textDecoration: 'none', color: 'var(--text)', fontFamily: 'var(--font-h)', fontWeight: 600, fontSize: '0.85rem' }}>
@@ -54,8 +57,8 @@ export function ServicesSection({ reducedMotion, isPage = false }) {
           </a>
         )}
         <SectionHeader
-          eyebrow={isPage ? 'Freelance services' : '03 — Services'}
-          title={isPage ? 'Process and questions' : 'How I can help your business'}
+          eyebrow={isPage ? 'Freelance services' : '01 — Products'}
+          title={isPage ? 'Process and questions' : 'Live products you can try'}
           id="services-h"
           level={isPage ? 'h1' : 'h2'}
           subtitle={isPage ? 'How a project runs, and answers to common questions.' : 'Complete applications: frontend, backend, database and deployment, from one developer you talk to directly.'}
@@ -64,7 +67,7 @@ export function ServicesSection({ reducedMotion, isPage = false }) {
 
         {!isPage && (<>
         <ul className="services-grid swipe-row">
-          {SERVICES.map((s) => (
+          {SERVICES.filter((s) => s.visible !== false).map((s) => (
             <li key={s.id} className="feature-card service-card">
               {s.image ? (
                 <ServiceImage s={s} />

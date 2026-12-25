@@ -3,6 +3,7 @@ import nav from '../data/nav.json';
 import { Icon } from './Icon.jsx';
 import { Logo } from './Logo.jsx';
 import { LinkedInIcon } from './LinkedInIcon.jsx';
+import { GitHubIcon } from './GitHubIcon.jsx';
 import { useIntersectionObserver } from '../hooks/useIntersectionObserver.js';
 
 // Home is the logo link; Skills is not in the header nav.
@@ -57,6 +58,11 @@ export function Footer({ reducedMotion } = {}) {
             <li>
               <a href={site.linkedinUrl} rel="noopener" aria-label="LinkedIn" title="LinkedIn">
                 <LinkedInIcon size={17} />
+              </a>
+            </li>
+            <li>
+              <a href={site.githubUrl} target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+                <GitHubIcon size={17} />
               </a>
             </li>
           </ul>
