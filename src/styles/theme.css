@@ -1346,8 +1346,6 @@ button.service-cta { cursor: pointer; font-family: var(--font-h); }
 .header-place svg { flex: none; }
 @media (max-width: 360px) { .header-role { font-size: 0.62rem; gap: 4px; } }
 
-}
-
 /* Hero: calm type, light buttons. The primary button uses the site accent (--accent). */
 .hero-title { font-size: clamp(2.2rem, 4vw, 3.1rem); line-height: 1.12; letter-spacing: -0.02em; font-weight: 600; }
 .hero-summary { font-size: 1.05rem; line-height: 1.6; max-width: 44ch; color: color-mix(in srgb, var(--text) 74%, transparent); }
