@@ -3,11 +3,11 @@
   "title": "Full Stack Developer",
   "availabilityText": "Available for freelance projects and roles",
   "headline": "I build complete web apps, from interface and backend to testing and deployment.",
-  "summary": "Frontend, backend and deployment from one developer, backed by 6+ years of production experience.",
+  "summary": "Ordering systems, booking apps and dashboards for small businesses. Fast, secure and easy to use.",
   "facts": [
     {
       "label": "Experience",
-      "value": "6+ years",
+      "value": "7 years",
       "note": "Production web apps"
     },
     {
@@ -25,5 +25,6 @@
       "value": "4 engineers",
       "note": "Code review standards adopted team-wide"
     }
-  ]
+  ],
+  "proof": "7 years experience · Live demos you can try"
 }

@@ -69,6 +69,11 @@ export function Footer({ reducedMotion } = {}) {
                 <a href={hrefFor(item.href)}>{item.label}</a>
               </li>
             ))}
+            <li>
+              <a href={site.resumeUrl} target="_blank" rel="noopener noreferrer">
+                Resume
+              </a>
+            </li>
           </ul>
         </nav>
 
