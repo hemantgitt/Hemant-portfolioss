@@ -1,5 +1,5 @@
 {
-  "greeting": "👋 Hi! I'm Hemant's AI assistant. Ask me about his projects, skills or your new website.",
+  "greeting": "Hi, I'm Sahayak, Hemant's AI assistant. Ask me about his projects, pricing or your new web app.",
   "fallback": {
     "answer": "I don't have an answer for that yet. Ask Hemant directly on WhatsApp, or try one of the questions below."
   },
@@ -64,7 +64,7 @@
         "based in",
         "location"
       ],
-      "answer": "Hemant is based in Najafgarh, Delhi 110043.",
+      "answer": "Hemant is based in Delhi, India.",
       "followUps": [
         "Start a project",
         "Call back"
@@ -291,7 +291,7 @@
         "Senior Software Engineer (Frontend)",
         "7 years of production React and Next.js work",
         "Automotive, healthcare, entertainment and government platforms",
-        "Based in Najafgarh, Delhi"
+        "Based in Delhi, India"
       ],
       "followUps": [
         "Skills",
@@ -434,9 +434,9 @@
   },
   "questions": [
     "Start a project",
+    "Pricing",
     "New website",
     "Redesign",
-    "Pricing",
     "Call back",
     "Location"
   ]

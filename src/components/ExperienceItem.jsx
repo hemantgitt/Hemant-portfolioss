@@ -1,16 +1,18 @@
 import { memo } from 'react';
 import { Icon } from './Icon.jsx';
+import { SHOW_CLIENT_LOGOS } from '../constants/config.js';
 
 /** One job as a row that opens for the full points.
  * @param {{ item: import('../data/types.js').ExperienceEntry, open: boolean, onToggle: (company: string) => void }} props */
 function ExperienceItemBase({ item, open, onToggle }) {
   const panelId = `job-${item.company.replace(/\W+/g, '-')}`;
+  const logo = SHOW_CLIENT_LOGOS ? item.logo : null;
   return (
     <li className={`job${open ? ' is-open' : ''}`}>
       <h3>
         <button type="button" className="job-summary-row" aria-expanded={open} aria-controls={panelId} onClick={() => onToggle(item.company)}>
-          <span className={`job-mark${item.logo ? ' has-logo' : ''}`} aria-hidden="true">
-            {item.logo ? <img src={item.logo} alt="" width="44" height="44" loading="lazy" /> : item.company[0]}
+          <span className={`job-mark${logo ? ' has-logo' : ''}`} aria-hidden="true">
+            {logo ? <img src={logo} alt="" width="44" height="44" loading="lazy" /> : item.company[0]}
           </span>
           <span className="job-head">
             <strong>{item.company}</strong>

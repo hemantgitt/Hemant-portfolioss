@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { Icon } from './Icon.jsx';
 import { CaseStudyBody } from './CaseStudyBody.jsx';
 import { useModal } from '../hooks/useModal.js';
+import { SHOW_CLIENT_LOGOS } from '../constants/config.js';
 
 /** @param {{ project: import('../data/types.js').Project, onClose: () => void }} props */
 export function CaseStudyModal({ closing, project, onClose }) {
@@ -41,9 +42,11 @@ export function CaseStudyModal({ closing, project, onClose }) {
 
         <div className="cs-content">
           <header className="cs-head">
-            <span aria-hidden="true" className="cs-logo" style={{ background: project.imageBg }}>
-              <img src={project.image} alt="" width={project.imageWidth} height={project.imageHeight} />
-            </span>
+            {SHOW_CLIENT_LOGOS && (
+              <span aria-hidden="true" className="cs-logo" style={{ background: project.imageBg }}>
+                <img src={project.image} alt="" width={project.imageWidth} height={project.imageHeight} />
+              </span>
+            )}
             <div>
               <h2 id="cs-title">{project.name}</h2>
               <p className="project-card-category">{project.category}</p>

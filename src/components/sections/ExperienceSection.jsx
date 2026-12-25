@@ -7,7 +7,7 @@ import { useIntersectionObserver } from '../../hooks/useIntersectionObserver.js'
 export function ExperienceSection({ reducedMotion }) {
   const [ref, visible] = useIntersectionObserver({ reduced: reducedMotion });
   const [listRef, listVisible] = useIntersectionObserver({ reduced: reducedMotion, threshold: 0.3 });
-  const [openJob, setOpenJob] = useState(null); // one job open at a time
+  const [openJob, setOpenJob] = useState(experience.items[0].company); // one job open at a time; newest first
   const toggle = (company) => setOpenJob((current) => (current === company ? null : company));
   return (
     <section id="experience" ref={ref} aria-labelledby="work-h" className={visible ? 'reveal-in' : 'reveal-init'} style={{ borderTop: '1px solid var(--border)' }}>

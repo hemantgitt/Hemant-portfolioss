@@ -9,10 +9,12 @@ export const SERVICES = [
     icon: 'receipt',
     // Screenshot of the live app; the card falls back to `image` if the file is missing.
     cardImage: '/projects/paylane-card.webp',
-    cardImageAlt: 'Paylane GST invoicing app',
+    cardImageAlt: 'Paylane dashboard: total outstanding and invoice actions',
+    // Zoom into the readable part of the screenshot: scale and zoom origin.
+    cardCrop: { scale: 1.45, origin: '0% 0%' },
     category: 'SaaS · Finance',
     tech: ['Next.js', 'Supabase', 'PWA'],
-    result: 'Create a GST invoice and see who has paid, from your phone.',
+    result: 'Create GST invoices and see who has paid, on phone or computer.',
     demo: { label: 'View live demo', url: 'https://paylane-peach.vercel.app/login' },
     title: 'Paylane: GST Invoices & Payments',
     details: {
@@ -30,7 +32,7 @@ export const SERVICES = [
       steps: ['You share your billing format', 'I build and set up your app', 'You start billing online'],
       goodFor: ['Shops', 'Traders', 'Freelancers', 'Agencies', 'Service businesses', 'Small companies'],
     },
-    description: 'Create GST invoices and see who has paid, on phone or computer.',
+    description: 'A web app for small businesses to create GST invoices and track payments.',
     deliverables: ['GST invoices', 'Payment tracking', 'Dashboard and WhatsApp reminders'],
     startingFrom: '',
   },
@@ -38,7 +40,8 @@ export const SERVICES = [
     id: 'food',
     image: '/images/services/food.webp',
     cardImage: '/projects/parosa-card.webp',
-    cardImageAlt: 'Parosa restaurant ordering app',
+    cardImageAlt: 'Parosa guest menu with popular dishes',
+    cardCrop: { scale: 1.4, origin: '41% 46%' },
     icon: 'utensils',
     category: 'SaaS · Restaurant',
     tech: ['Next.js', 'Tailwind', 'Supabase'],
@@ -65,6 +68,7 @@ export const SERVICES = [
   },
   {
     id: 'chatbot',
+    visible: false, // not shown as a card until the demo is ready
     image: '/images/services/chatbot.webp',
     icon: 'bot',
     badge: 'Demo in progress',

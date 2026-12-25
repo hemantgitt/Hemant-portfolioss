@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { validateContact, cleanPhone, NAME_MAX, EMAIL_MAX, MESSAGE_MAX } from '../../shared/contactSchema.js';
 import { SERVICE_OPTIONS, BUDGET_OPTIONS } from '../../shared/services.js';
 import { SELECT_SERVICE_EVENT } from '../utils/selectService.js';
@@ -19,12 +19,18 @@ const FIELD_STYLE = {
 const FIELD_CLASS = 'contact-form-field';
 
 /** @param {{ id: string, label: string, error?: string, hint?: string, children: (props: object) => React.ReactNode }} props */
-function Field({ id, label, error, hint, children }) {
+function Field({ id, label, error, hint, required, children }) {
   return (
     <div style={{ display: 'grid', gap: 7 }}>
       <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 8 }}>
         <label htmlFor={id} style={{ fontFamily: 'var(--font-h)', fontWeight: 600, fontSize: '0.78rem', letterSpacing: '0.01em', color: 'var(--muted)' }}>
           {label}
+          {required && (
+            <span aria-hidden="true" style={{ color: 'var(--danger)' }}>
+              {' '}
+              *
+            </span>
+          )}
         </label>
         {hint && <span style={{ fontSize: '0.74rem', color: 'var(--muted)' }}>{hint}</span>}
       </div>
@@ -32,11 +38,12 @@ function Field({ id, label, error, hint, children }) {
         id,
         className: FIELD_CLASS,
         style: FIELD_STYLE,
+        'aria-required': required || undefined,
         'aria-invalid': error ? 'true' : undefined,
         'aria-describedby': error ? `${id}-error` : undefined,
       })}
       {error && (
-        <p id={`${id}-error`} role="alert" style={{ margin: 0, fontSize: '0.8rem', color: 'var(--danger, #e5484d)' }}>
+        <p id={`${id}-error`} role="alert" style={{ margin: 0, fontSize: '0.8rem', color: 'var(--danger)' }}>
           {error}
         </p>
       )}
@@ -48,6 +55,25 @@ function Field({ id, label, error, hint, children }) {
  * message to the address its access key was created with. The key is meant to be
  * public. Until `web3formsKey` is set in site.json, submitting opens the
  * visitor's email app instead. */
+// One message per 30 seconds from this browser. A courtesy limit, not protection:
+// anyone can post to Web3Forms without this page.
+const SEND_GAP_MS = 30_000;
+const SENT_KEY = 'contact-last-send';
+const msSinceSend = () => {
+  try {
+    return Date.now() - Number(localStorage.getItem(SENT_KEY) || 0);
+  } catch {
+    return Infinity;
+  }
+};
+const markSent = () => {
+  try {
+    localStorage.setItem(SENT_KEY, String(Date.now()));
+  } catch {
+    /* storage blocked: no limit */
+  }
+};
+
 const EMPTY = { name: '', email: '', phone: '', service: '', budget: '', message: '', botcheck: '' };
 
 function serviceFromUrl() {
@@ -59,6 +85,7 @@ export function ContactForm() {
   const [values, setValues] = useState(() => ({ ...EMPTY, service: serviceFromUrl() }));
   const [errors, setErrors] = useState({});
   const [sending, setSending] = useState(false);
+  const sendingRef = useRef(false); // blocks a second submit before the button is disabled
   const [toast, setToast] = useState({ type: 'success', message: '' });
 
   useEffect(() => {
@@ -82,6 +109,7 @@ export function ContactForm() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (sendingRef.current) return;
     const { data, errors: fieldErrors } = validateContact(values);
     setErrors(fieldErrors);
     if (!data) {
@@ -108,6 +136,13 @@ export function ContactForm() {
       return;
     }
 
+    const wait = SEND_GAP_MS - msSinceSend();
+    if (wait > 0) {
+      setToast({ type: 'error', message: `Please wait ${Math.ceil(wait / 1000)} seconds before sending again.` });
+      return;
+    }
+    markSent();
+    sendingRef.current = true;
     setSending(true);
     setToast({ type: 'success', message: '' });
     try {
@@ -133,6 +168,7 @@ export function ContactForm() {
       console.error('Contact form error:', err);
       setToast({ type: 'error', message: `Could not send your message. Please email ${site.email} directly.` });
     } finally {
+      sendingRef.current = false;
       setSending(false);
     }
   };
@@ -143,10 +179,10 @@ export function ContactForm() {
       <input className="sr-only" name="botcheck" tabIndex={-1} aria-hidden="true" autoComplete="off" value={values.botcheck} onChange={setField('botcheck')} />
 
       <div className="contact-form-row">
-        <Field id="contact-name" label="Your Name" error={errors.name}>
+        <Field id="contact-name" label="Your Name" required error={errors.name}>
           {(props) => <input {...props} type="text" name="name" autoComplete="name" maxLength={NAME_MAX} value={values.name} onChange={setField('name')} onBlur={checkField('name')} required />}
         </Field>
-        <Field id="contact-email" label="Your Email" error={errors.email}>
+        <Field id="contact-email" label="Your Email" required error={errors.email}>
           {(props) => <input {...props} type="email" name="email" autoComplete="email" maxLength={EMAIL_MAX} value={values.email} onChange={setField('email')} onBlur={checkField('email')} required />}
         </Field>
       </div>
@@ -172,7 +208,7 @@ export function ContactForm() {
           </Field>
         ))}
       </div>
-      <Field id="contact-message" label="Message" hint={`${values.message.length}/${MESSAGE_MAX}`} error={errors.message}>
+      <Field id="contact-message" label="Message" required hint={`${values.message.length}/${MESSAGE_MAX}`} error={errors.message}>
         {(props) => (
           <textarea
             {...props}

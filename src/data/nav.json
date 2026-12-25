@@ -1,7 +1,7 @@
 [
   { "label": "Home", "href": "#home" },
+  { "label": "Products", "href": "#services" },
   { "label": "Projects", "href": "#projects" },
-  { "label": "Services", "href": "#services", "highlight": true },
   { "label": "Experience", "href": "#experience" },
   { "label": "Contact", "href": "#contact" }
 ]
