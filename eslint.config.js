@@ -28,7 +28,7 @@ export default [
     },
   },
   {
-    files: ['api/**/*.js'],
+    files: ['api/**/*.js', 'scripts/**/*.mjs'],
     languageOptions: { ecmaVersion: 'latest', globals: { ...globals.node } },
   },
   prettierConfig,
