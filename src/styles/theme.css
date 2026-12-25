@@ -261,10 +261,10 @@ button { font: inherit; }
 
 /* Header logo hover: scale-up on the logo mark only, so the surrounding
    name/title text doesn't visually jump around when the pointer is near. */
-.logo-scale-hover svg { transition: transform 0.2s cubic-bezier(0.16,1,0.3,1); }
-.logo-scale-hover:hover svg, .logo-scale-hover:focus-visible svg { transform: scale(1.12); }
-:root[data-motion="off"] .logo-scale-hover svg { transition: none; }
-:root[data-motion="off"] .logo-scale-hover:hover svg { transform: none; }
+.logo-scale-hover > svg { transition: transform 0.2s cubic-bezier(0.16,1,0.3,1); }
+.logo-scale-hover:hover > svg, .logo-scale-hover:focus-visible > svg { transform: scale(1.12); }
+:root[data-motion="off"] .logo-scale-hover > svg { transition: none; }
+:root[data-motion="off"] .logo-scale-hover:hover > svg { transform: none; }
 
 .mobile-nav-link { display: block; padding: 12px 10px; min-height: 44px; text-decoration: none; color: var(--text); font-family: var(--font-h); font-weight: 500; border-radius: 10px; }
 .mobile-nav-link:hover { background: var(--surface2); }
@@ -588,7 +588,6 @@ kbd { border: 1px solid var(--border); padding: 2px 6px; border-radius: 5px; fon
 .hero { position: relative; overflow: hidden; background: var(--bg); }
 .hero-grid { max-width: 1180px; margin: 0 auto; padding: 20px 20px 36px; display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "visual" "open" "stats"; }
 .hero-copy { grid-area: copy; display: grid; gap: 18px; justify-items: start; align-content: end; }
-.hero-intro { font-family: var(--font-h); font-weight: 600; font-size: 0.9rem; padding: 6px 12px; border-radius: 999px; background: var(--accent-tint); color: var(--accent-text, var(--accent)); }
 .hero-title { font-family: var(--font-h); font-size: clamp(2.5rem, 6vw, 4.4rem); font-weight: 600; line-height: 1.02; letter-spacing: -0.03em; text-wrap: balance; }
 .hero-summary { max-width: 50ch; line-height: 1.65; color: var(--muted); text-wrap: pretty; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -636,8 +635,9 @@ kbd { border: 1px solid var(--border); padding: 2px 6px; border-radius: 5px; fon
 .services-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
 .service-card { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 .service-card :is(h2, h3) { margin: 0; font-family: var(--font-h); font-size: 1.1rem; }
-.service-desc { color: var(--muted); line-height: 1.55; font-size: 0.92rem; }
-.service-image { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; border-radius: var(--radius-md); background: #fff; }
+.service-desc { color: color-mix(in srgb, var(--text) 78%, transparent); line-height: 1.55; font-size: 0.92rem; }
+.service-image { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; border: 1px solid var(--border-strong); border-radius: var(--radius-md); background: #fff; }
+.service-image--shot { object-fit: cover; background: var(--surface2); }
 .service-cta { min-height: 44px; padding-inline: 18px; font-size: 0.87rem; }
 .services-subhead { margin: 56px 0 18px; font-family: var(--font-h); font-size: 1.3rem; }
 .faq { display: grid; gap: 10px; max-width: 760px; }
@@ -751,7 +751,7 @@ a.chat-whatsapp:hover { color: #fff; background: #0c653d; }
   /* A slim bar flush with the top, instead of a floating card. */
   .site-header { padding: 0 !important; }
   .header-bar { gap: 8px !important; padding: 8px 12px 8px 16px !important; }
-  .header-bar .logo-scale-hover svg { width: 30px; height: 30px; }
+  .header-bar .logo-scale-hover > svg { width: 30px; height: 30px; }
   .header-name { display: grid; line-height: 1.2; white-space: nowrap; }
   .header-bar .icon-btn { width: 40px; height: 40px; border-color: transparent; }
   #mobile-nav { margin: 8px 12px 0 !important; max-height: calc(100dvh - 76px); overflow-y: auto; }
@@ -854,7 +854,6 @@ a.chat-whatsapp:hover { color: #fff; background: #0c653d; }
 }
 
 button.service-cta { cursor: pointer; font-family: var(--font-h); }
-.service-details-btn { width: 100%; justify-content: center; margin-top: auto; }
 
 /* "Details" popup: backdrop and pop animation come from .quick-stats-*. */
 .service-modal-backdrop { position: fixed; inset: 0; z-index: 85; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(6,6,8,0.6); backdrop-filter: blur(4px); }
@@ -1040,8 +1039,6 @@ button.service-cta { cursor: pointer; font-family: var(--font-h); }
 
 /* Phones: both hero buttons share one row, and the photo is sized so the first screen ends with it instead of slicing the card below. */
 @media (max-width: 640px) {
-  .hero-actions { display: grid; grid-template-columns: 1.15fr 1fr; gap: 10px; width: 100%; }
-  .hero-actions .btn { justify-content: center; padding-inline: 10px; gap: 7px; font-size: 0.88rem; }
   .hero-visual { max-width: clamp(235px, calc((100svh - 410px) / 1.04), 100%); }
   .hero-open { margin-top: clamp(0px, calc(100svh - 772px), 90px); }
   .hero-board { right: auto; left: -6px; }
@@ -1098,38 +1095,6 @@ button.service-cta { cursor: pointer; font-family: var(--font-h); }
 
 /* Animated illustrations on the service cards without a photo. */
 .sv { container-type: inline-size; position: relative; width: 100%; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--radius-md); background: radial-gradient(circle at 30% 20%, #322a66, #16131f 70%); color: #fff; font: 600 clamp(11px, 4.2cqw, 15px)/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; }
-.sv-stage, .sv-stage > span { position: absolute; inset: 0; }
-.sv-stage i { display: block; }
-.sv-stage > .sv-browser, .sv-stage > .sv-terminal { inset: 11% 9%; border-radius: 12px; background: #0e0d13; border: 1px solid rgba(255,255,255,0.12); }
-.sv-dots { position: absolute; top: 8px; left: 10px; display: flex; gap: 5px; }
-.sv-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.28); }
-.sv-stage > .sv-browser { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1.3fr 1fr; gap: 8px; padding: 26px 12px 12px; }
-.sv-block { border-radius: 7px; background: rgba(255,255,255,0.13); }
-.sv-hero { grid-column: 1 / -1; background: var(--brand); }
-.sv-phone { position: absolute; right: -5%; bottom: -6%; width: 25%; height: 78%; display: grid; grid-template-rows: 1.4fr 1fr 1fr; gap: 5px; padding: 8px 6px; border-radius: 14px; background: #0e0d13; border: 2px solid rgba(255,255,255,0.5); }
-.sv-phone i { border-radius: 4px; background: rgba(255,255,255,0.16); }
-.sv-phone i:first-child { background: var(--brand); }
-.sv-chip { position: absolute; left: 8%; top: 18%; padding: 6px 12px; border-radius: 999px; background: #0e0d13; border: 1px solid rgba(255,255,255,0.18); }
-.sv-ok { top: auto; bottom: 16%; color: #4ade80; border-color: rgba(74,222,128,0.5); }
-.sv-db { position: absolute; right: 12%; top: 28%; width: 22%; display: grid; gap: 5px; }
-.sv-db i { aspect-ratio: 3 / 1; border-radius: 50%; background: var(--brand); box-shadow: 0 4px 0 rgba(0,0,0,0.35); }
-.sv-wire { position: absolute; left: 18%; right: 36%; top: 50%; border-top: 2px dashed rgba(255,255,255,0.25); }
-.sv-wire i { position: absolute; top: -6px; left: 0; width: 10px; height: 10px; border-radius: 50%; background: #4ade80; opacity: 0; }
-.sv-stage > .sv-terminal { display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 22px 16px 8px; }
-.sv-line b { color: #4ade80; }
-.sv-stage:not(.is-in) .sv-in { opacity: 0; }
-.sv-stage.is-in .sv-in { animation: process-up 0.4s ease-out calc(var(--d) * 0.28s) both; }
-.sv-stage.is-in .sv-wire i { animation: sv-travel 1.2s ease-in-out 0.5s both; }
-@keyframes sv-travel { 0% { left: 0; opacity: 1; } 50% { left: calc(100% - 10px); opacity: 1; } 99% { opacity: 1; } 100% { left: 0; opacity: 0; } }
-:root[data-motion="off"] .sv-stage * { animation: none !important; }
-@media (prefers-reduced-motion: reduce) { .sv-stage * { animation: none !important; } }
-.sv-block { display: grid; place-items: center; color: #d9d7e2; }
-.sv-hero { place-content: center start; padding-left: 9%; color: var(--on-brand); font-size: 1.15em; }
-.sv-type { display: inline-block; white-space: nowrap; overflow: hidden; width: 13ch; border-right: 2px solid currentColor; }
-.sv-stage.is-in .sv-type { animation: sv-typing 1.4s steps(12) 0.5s both, sv-caret 0.8s step-end 6; }
-@keyframes sv-typing { from { width: 0; } }
-@keyframes sv-caret { 50% { border-color: transparent; } }
-.sv-stage > .sv-browser { padding-right: 21%; }
 
 /* FAQ: questions slide in one by one, question marks drift on the panel, the open card gets a glow. */
 .faq-aside { position: relative; overflow: hidden; isolation: isolate; }
@@ -1266,44 +1231,12 @@ button.service-cta { cursor: pointer; font-family: var(--font-h); }
 /* "AA" grows, the way the text would. */
 .header-bar .icon-btn[aria-controls="a11y-panel"]:hover svg { scale: 1.22; }
 @keyframes hdr-shine { 0%, 55% { left: -60%; } 85%, 100% { left: 130%; } }
-.logo-scale-hover svg { transition: rotate 0.35s ease; }
-.site-header .logo-scale-hover:hover svg { rotate: -8deg; }
+.logo-scale-hover > svg { transition: rotate 0.35s ease; }
+.site-header .logo-scale-hover:hover > svg { rotate: -8deg; }
 /* ---- End header motion ---- */
 :root[data-motion="off"] .contact-fab > .fab { animation: none; }
 
-/* "View resume": the eye is shut until you point at the button, then opens and blinks. */
-.resume-eye { display: grid; flex: none; }
-.resume-eye svg { grid-area: 1 / 1; transition: opacity 0.2s ease, scale 0.25s ease; }
-.resume-eye svg:last-child { opacity: 0; scale: 1 0.1; }
-.resume-btn:is(:hover, :focus-visible) .resume-eye svg:first-child { opacity: 0; scale: 1 0.1; }
-.resume-btn:is(:hover, :focus-visible) .resume-eye svg:last-child { opacity: 1; scale: 1.2; animation: eye-blink 1.6s ease-in-out 0.45s 2; }
-@keyframes eye-blink { 0%, 80%, 100% { scale: 1.2; } 90% { scale: 1.2 0.15; } }
-/* Touch screens have no hover, so the eye opens and shuts by itself. */
-@media (hover: none) {
-  .resume-eye svg:first-child { animation: eye-shut 3s step-end infinite; }
-  .resume-eye svg:last-child { scale: 1; animation: eye-open 3s step-end infinite; }
-}
-@keyframes eye-shut { 0% { opacity: 1; } 30% { opacity: 0; } }
-@keyframes eye-open { 0% { opacity: 0; } 30% { opacity: 1; } }
-:root[data-motion="off"] .resume-eye svg { animation: none !important; transition: none; }
-@media (prefers-reduced-motion: reduce) { .resume-eye svg { animation: none !important; } }
 
-/* Hero buttons: "Start a project" glows and shines, "View resume" gets a moving colour border on hover. */
-.hero-actions .btn { position: relative; isolation: isolate; overflow: hidden; transition: translate 0.25s ease, box-shadow 0.3s ease, border-color 0.25s ease; }
-.hero-actions .btn:hover { translate: 0 -3px; }
-.start-btn { animation: start-glow 2.6s ease-in-out infinite; }
-.start-btn::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,255,255,0.6), transparent); transform: skewX(-20deg); animation: hdr-shine 3.6s ease-in-out infinite; pointer-events: none; }
-.start-btn svg { transition: translate 0.25s ease, rotate 0.25s ease, scale 0.25s ease; }
-.start-btn:hover svg { rotate: -45deg; scale: 1.35; translate: 4px 0; }
-@keyframes start-glow { 0%, 100% { box-shadow: 0 6px 18px -10px var(--accent); } 50% { box-shadow: 0 10px 34px -6px var(--accent); } }
-@property --spin { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
-.resume-btn::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 2px; background: conic-gradient(from var(--spin), #8b7bff, #2dd4bf, #f5a524, #ec4899, #8b7bff); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); opacity: 0; transition: opacity 0.25s ease; pointer-events: none; }
-.resume-btn:is(:hover, :focus-visible) { border-color: transparent; box-shadow: 0 10px 28px -10px var(--accent); }
-.resume-btn:is(:hover, :focus-visible)::before { opacity: 1; animation: resume-spin 2s linear infinite; }
-@keyframes resume-spin { to { --spin: 360deg; } }
-@media (hover: none) { .resume-btn::before { opacity: 1; animation: resume-spin 4s linear infinite; } }
-:root[data-motion="off"] :is(.start-btn, .start-btn::after, .resume-btn::before) { animation: none !important; }
-@media (prefers-reduced-motion: reduce) { .start-btn, .start-btn::after, .resume-btn::before { animation: none !important; } }
 
 /* Header right side: a live status pill, and the two tools in a capsule like the nav. */
 .header-tools { display: flex; align-items: center; gap: 2px; }
@@ -1380,15 +1313,65 @@ button.service-cta { cursor: pointer; font-family: var(--font-h); }
 /* Service details popup: live demo button and screenshot */
 .service-modal-image { display: block; width: 100%; height: auto; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--surface2); }
 
-/* Service cards: demo image and badge links */
-.service-image-link { display: block; border-radius: var(--radius-md); overflow: hidden; cursor: pointer; }
-.service-image-link .service-image { transition: transform 0.35s ease; }
-.service-image-link:is(:hover, :focus-visible) .service-image { transform: scale(1.03); }
-.service-badge-link { display: inline-flex; align-items: center; gap: 4px; width: fit-content; cursor: pointer; text-decoration: none; transition: background 0.2s ease; }
-.service-badge-link:is(:hover, :focus-visible) { background: var(--accent-tint-strong, var(--accent-tint)); }
-:root[data-motion="off"] .service-image-link .service-image { transition: none; transform: none !important; }
-@media (prefers-reduced-motion: reduce) { .service-image-link .service-image { transition: none; transform: none !important; } }
-
 /* Details popup: actions stay at the bottom while the content scrolls */
 .service-modal-bar { position: sticky; bottom: 0; z-index: 1; display: flex; gap: 10px; padding: 12px 20px; background: var(--surface); border-top: 1px solid var(--border); }
 .service-modal-action { flex: 1 1 0; min-width: 0; justify-content: center; min-height: 46px; padding-inline: 12px; font-size: 0.88rem; }
+
+/* Service cards: category, result, tech chips, two actions, whole card opens Details */
+.service-card { cursor: pointer; }
+.service-card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px -10px rgba(0,0,0,0.55); }
+.service-card:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+.service-category { font-family: var(--font-h); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-text, var(--accent)); }
+.service-result { font-size: 0.88rem; font-weight: 600; line-height: 1.45; color: var(--text); }
+.service-tech { display: flex; flex-wrap: wrap; gap: 6px; }
+.service-tech li { padding: 3px 10px; border: 1px solid var(--border-strong); border-radius: 999px; font-size: 0.72rem; font-family: var(--font-h); color: color-mix(in srgb, var(--text) 78%, transparent); }
+.service-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 4px; }
+.service-actions .service-cta { width: auto; min-height: 44px; padding-inline: 16px; gap: 6px; }
+.service-details-btn { position: static; }
+/* The Details button stretches over the card; the Live demo link stays above it. */
+.service-details-btn::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.service-demo-btn { position: relative; z-index: 2; }
+:root[data-motion="off"] .service-card:hover { transform: none; box-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .service-card:hover { transform: none; } }
+/* Phones: one card per row instead of a swipe row */
+@media (max-width: 640px) {
+  #services .services-grid.swipe-row { display: grid !important; grid-template-columns: 1fr; gap: 16px !important; overflow: visible; scroll-snap-type: none; margin-inline: 0 !important; padding: 0 !important; }
+}
+
+/* Header: role and place under the name */
+.header-brand { display: grid; gap: 2px; min-width: 0; }
+.header-role { display: flex; align-items: center; gap: 6px; font-family: var(--font-h); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.03em; white-space: nowrap; color: color-mix(in srgb, var(--text) 72%, transparent); }
+.header-role-dot { width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacity: 0.6; flex: none; }
+.header-place { display: inline-flex; align-items: center; gap: 3px; color: var(--accent-text, var(--accent)); text-transform: uppercase; }
+.header-place svg { flex: none; }
+@media (max-width: 360px) { .header-role { font-size: 0.62rem; gap: 4px; } }
+
+}
+
+/* Hero: calm type, light buttons. The primary button uses the site accent (--accent). */
+.hero-title { font-size: clamp(2.2rem, 4vw, 3.1rem); line-height: 1.12; letter-spacing: -0.02em; font-weight: 600; }
+.hero-summary { font-size: 1.05rem; line-height: 1.6; max-width: 44ch; color: color-mix(in srgb, var(--text) 74%, transparent); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; width: auto; }
+.hero-actions .btn { height: 44px; min-height: 44px; padding: 0 18px; border-radius: 12px; font-size: 15px; font-weight: 500; gap: 8px; box-shadow: none; white-space: nowrap; transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease; }
+.hero-actions .btn:active { transform: scale(0.98); }
+.hero-actions .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.hero-secondary { background: transparent; color: var(--text); border: 1px solid var(--border-strong); }
+.hero-secondary:hover { background: var(--accent-tint); }
+.hero-proof { font-size: 0.85rem; letter-spacing: 0.01em; color: color-mix(in srgb, var(--text) 68%, transparent); }
+@media (max-width: 640px) {
+  .hero-title { font-size: 32px; }
+  .hero-summary { font-size: 16px; max-width: 34ch; }
+  .start-btn svg { display: none; }
+  .hero-stats strong { font-size: 2.6rem; }
+  .hero-stats small { font-size: 0.8rem; }
+  .hero-grid { row-gap: 14px; }
+  .hero-visual { max-width: min(260px, 72%); }
+}
+@media (max-width: 359px) {
+  .hero-actions { flex-direction: column; align-items: stretch; width: 100%; }
+  .hero-actions .btn { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-actions .btn { transition: none; } .hero-actions .btn:active { transform: none; } }
+:root[data-motion="off"] .hero-actions .btn { transition: none; }
+:root[data-motion="off"] .hero-actions .btn:active { transform: none; }
+@media (min-width: 641px) and (max-width: 900px) { .hero-title { font-size: 2.2rem; } }

@@ -13,7 +13,7 @@ const LIMIT = 8; // requests per minute per visitor
 // Only the fields the model needs; icons, images and UI text are left out.
 const facts = {
   person: { name: site.name, title: site.title, location: site.location, email: site.email, phoneAndWhatsApp: site.phone, linkedin: site.linkedinUrl, github: site.githubUrl },
-  totalExperience: '6+ years in production',
+  totalExperience: '7 years in production',
   // What Hemant offers to clients. The demo products below are examples, not the service list.
   serviceCategories: [
     'Web application development (full stack, frontend to backend)',
@@ -23,7 +23,7 @@ const facts = {
     'Backend, APIs and databases',
     'Deployment, performance, security and accessibility',
   ],
-  demoProducts: SERVICES.map((s) => ({ title: s.title, status: s.badge, about: s.description, includes: s.deliverables, startingFrom: s.startingFrom || undefined })),
+  demoProducts: SERVICES.map((s) => ({ title: s.title, status: s.badge || (s.demo ? 'Live demo' : undefined), category: s.category, builtWith: s.tech, about: s.description, includes: s.deliverables, startingFrom: s.startingFrom || undefined })),
   process: PROCESS_STEPS,
   faqs: FAQS,
   experience: experience.items.map((e) => ({ company: e.company, role: e.title, when: e.meta, work: e.points })),

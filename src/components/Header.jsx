@@ -61,9 +61,19 @@ export function Header({ active, onNavigate, isDark, onToggleTheme, onOpenA11yPa
           style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none', color: 'var(--text)', marginRight: 'auto', lineHeight: 1.3 }}
         >
           <Logo size={36} />
-          <span className="header-name" style={{ fontFamily: 'var(--font-h)', fontWeight: 700, fontSize: '1.12rem', letterSpacing: '-0.02em', whiteSpace: 'nowrap' }}>
-            {site.logoInitials}
-            <span style={{ color: 'var(--accent-text, var(--accent))' }}>{site.logoTag}</span>
+          <span className="header-brand">
+            <span className="header-name" style={{ fontFamily: 'var(--font-h)', fontWeight: 700, fontSize: '1.12rem', letterSpacing: '-0.02em', whiteSpace: 'nowrap' }}>
+              {site.logoInitials}
+              <span style={{ color: 'var(--accent-text, var(--accent))' }}>{site.logoTag}</span>
+            </span>
+            <span className="header-role">
+              A Senior Dev
+              <span aria-hidden="true" className="header-role-dot" />
+              <span className="header-place">
+                <Icon name="map-pin" size={10} />
+                Delhi <span aria-hidden="true">→</span> You
+              </span>
+            </span>
           </span>
         </a>
 

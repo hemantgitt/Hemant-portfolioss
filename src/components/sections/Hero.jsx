@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import hero from '../../data/hero.json';
-import site from '../../data/site.json';
 import { BrandIcon } from '../BrandIcon.jsx';
 import { Icon } from '../Icon.jsx';
 import { QuickStatsModal } from '../QuickStatsModal.jsx';
@@ -12,7 +11,7 @@ const HERO_PHOTO_VERSION = 1;
 const STACK = ['react', 'nextdotjs', 'typescript', 'nodedotjs', 'postgresql', 'aws'];
 
 const STATS = [
-  { value: '6+', unit: 'yrs', label: 'In production' },
+  { value: '7', unit: 'yrs', label: 'In production' },
   { value: '6', unit: '', label: 'Industry sectors' },
   { value: '1', unit: '', label: 'Developer, start to finish' },
 ];
@@ -24,11 +23,8 @@ export function Hero() {
     <section id="home" aria-labelledby="hero-h" className="hero">
       <div className="hero-grid">
         <div className="hero-copy">
-          <p className="hero-intro">
-            {hero.name}, {hero.title}
-          </p>
           <h1 id="hero-h" className="hero-title hero-title-in">
-            Complete web apps, built end to end
+            Need a web app? I’ll build it, end to end.
           </h1>
           <p className="hero-summary">{hero.summary}</p>
           <div className="hero-actions">
@@ -36,14 +32,11 @@ export function Hero() {
               Start a project
               <Icon name="arrow-down-right" size={15} />
             </a>
-            <a href={site.resumeUrl} target="_blank" rel="noopener noreferrer" className="btn btn-outline resume-btn">
-              <span aria-hidden="true" className="resume-eye">
-                <Icon name="eye-closed" size={16} />
-                <Icon name="eye" size={16} />
-              </span>
-              View resume
+            <a href="#projects" className="btn hero-secondary">
+              See my work
             </a>
           </div>
+          <p className="hero-proof">{hero.proof}</p>
         </div>
 
         <div className="hero-open">

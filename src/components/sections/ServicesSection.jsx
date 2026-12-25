@@ -1,18 +1,16 @@
-import { SwipeHint } from '../SwipeHint.jsx';
 import { useState } from 'react';
 import { Presence } from '../Presence.jsx';
 import { ServiceModal } from '../ServiceModal.jsx';
 import { SERVICES, PROCESS_STEPS, FAQS } from '../../../shared/services.js';
 import { SectionHeader } from '../SectionHeader.jsx';
 import { Icon } from '../Icon.jsx';
-import { ServiceVisual, hasServiceVisual } from '../ServiceVisual.jsx';
 import { useIntersectionObserver } from '../../hooks/useIntersectionObserver.js';
 import { selectService } from '../../utils/selectService.js';
 
 function ServiceImage({ s }) {
   return (
     <img
-      className="service-image"
+      className={`service-image${s.cardImage ? ' service-image--shot' : ''}`}
       src={s.cardImage ?? s.image}
       alt={s.cardImageAlt ?? ''}
       width="720"
@@ -69,41 +67,39 @@ export function ServicesSection({ reducedMotion, isPage = false }) {
           {SERVICES.map((s) => (
             <li key={s.id} className="feature-card service-card">
               {s.image ? (
-                s.demo ? (
-                  <a className="service-image-link" href={s.demo.url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${s.title} live demo`}>
-                    <ServiceImage s={s} />
-                  </a>
-                ) : (
-                  <ServiceImage s={s} />
-                )
-              ) : hasServiceVisual(s.id) ? (
-                <ServiceVisual id={s.id} reducedMotion={reducedMotion} />
+                <ServiceImage s={s} />
               ) : (
                 <span className="icon-chip">
                   <Icon name={s.icon} size={16} />
                 </span>
               )}
-              {s.badge &&
-                (s.demo ? (
-                  <a className="service-badge service-badge-link" href={s.demo.url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${s.title} live demo`}>
-                    {s.badge}
-                    <Icon name="arrow-up-right" size={11} />
-                  </a>
-                ) : (
-                  <span className="service-badge">{s.badge}</span>
-                ))}
+              {s.category ? <span className="service-category">{s.category}</span> : s.badge && <span className="service-badge">{s.badge}</span>}
               <Heading>{s.title}</Heading>
               <p className="service-desc">{s.description}</p>
-              {s.details && (
-                <button type="button" className="btn btn-primary service-cta service-details-btn" aria-haspopup="dialog" aria-label={`Details about ${s.title}`} onClick={() => setDetailsFor(s)}>
-                  <Icon name="info" size={15} />
-                  Details
-                </button>
+              {s.result && <p className="service-result">{s.result}</p>}
+              {s.tech && (
+                <ul className="service-tech" aria-label="Built with">
+                  {s.tech.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ul>
               )}
+              <div className="service-actions">
+                {s.demo && (
+                  <a href={s.demo.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary service-cta service-demo-btn" aria-label={`${s.title}: live demo (opens in a new tab)`}>
+                    Live demo
+                    <Icon name="external-link" size={14} />
+                  </a>
+                )}
+                {s.details && (
+                  <button type="button" className={`btn ${s.demo ? 'btn-outline' : 'btn-primary'} service-cta service-details-btn`} aria-haspopup="dialog" aria-label={`Details about ${s.title}`} onClick={() => setDetailsFor(s)}>
+                    Details
+                  </button>
+                )}
+              </div>
             </li>
           ))}
         </ul>
-        <SwipeHint />
         </>)}
 
         {!isPage && (

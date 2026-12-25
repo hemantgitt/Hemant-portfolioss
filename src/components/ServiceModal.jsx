@@ -41,7 +41,7 @@ export function ServiceModal({ service, onClose, onQuote, closing }) {
           <span aria-hidden="true" className="quick-stats-header-glow" />
           <div className="service-modal-head">
             <div>
-              {service.badge && <span className="service-badge">{service.badge}</span>}
+              {(service.badge || service.category) && <span className="service-badge">{service.badge || service.category}</span>}
               <h2 id="service-modal-title">{service.title}</h2>
             </div>
             <button type="button" onClick={onClose} aria-label="Close" className="icon-btn">

@@ -10,7 +10,9 @@ export const SERVICES = [
     // Screenshot of the live app; the card falls back to `image` if the file is missing.
     cardImage: '/projects/paylane-card.webp',
     cardImageAlt: 'Paylane GST invoicing app',
-    badge: 'Live demo',
+    category: 'SaaS · Finance',
+    tech: ['Next.js', 'Supabase', 'PWA'],
+    result: 'Create a GST invoice and see who has paid, from your phone.',
     demo: { label: 'View live demo', url: 'https://paylane-peach.vercel.app/login' },
     title: 'Paylane: GST Invoices & Payments',
     details: {
@@ -38,7 +40,9 @@ export const SERVICES = [
     cardImage: '/projects/parosa-card.webp',
     cardImageAlt: 'Parosa restaurant ordering app',
     icon: 'utensils',
-    badge: 'Live demo',
+    category: 'SaaS · Restaurant',
+    tech: ['Next.js', 'Tailwind', 'Supabase'],
+    result: 'Order from phone, see it live on the laptop.',
     demo: { label: 'View live demo', url: 'https://real-time-ordering-system.vercel.app/' },
     title: 'Parosa: QR Menu & Live Orders',
     details: {
@@ -81,67 +85,13 @@ export const SERVICES = [
     deliverables: ['Chat widget matching your brand', 'Answers based on your own content', 'Lead capture to your inbox'],
     startingFrom: '',
   },
-  {
-    id: 'frontend',
-    icon: 'code-xml',
-    title: 'Frontend development',
-    details: {
-      intro: 'The part your customers see and use: fast, clean and comfortable on every screen.',
-      features: [
-        { icon: 'smartphone', title: 'Responsive design', text: 'Works on phone, tablet and desktop.' },
-        { icon: 'code-xml', title: 'React / Next.js', text: 'Modern, maintainable code.' },
-        { icon: 'plug', title: 'API integration', text: 'Connected to your backend and third-party services.' },
-        { icon: 'gauge', title: 'Fast and accessible', text: 'Quick loading and usable by everyone.' },
-      ],
-      steps: ['We agree on the screens', 'I build with regular previews', 'You review and it goes live'],
-      goodFor: ['Business websites', 'Web apps', 'Dashboards', 'Online stores'],
-    },
-    description: 'Fast, responsive React and Next.js interfaces that work well on every screen.',
-    deliverables: ['Responsive React / Next.js UI', 'State management and API integration', 'Accessible, search-friendly pages'],
-    startingFrom: '',
-  },
-  {
-    id: 'backend',
-    icon: 'database',
-    title: 'Backend & database',
-    details: {
-      intro: 'The engine behind your app: it stores your data safely and runs your business rules.',
-      features: [
-        { icon: 'plug', title: 'APIs', text: 'REST APIs with Node.js and Express.' },
-        { icon: 'database', title: 'Database', text: 'PostgreSQL / SQL design that keeps data organised.' },
-        { icon: 'shield-check', title: 'Login and roles', text: 'Secure sign-in and the right access for each user.' },
-        { icon: 'zap', title: 'Speed with Redis', text: 'Caching so frequent requests stay fast.' },
-      ],
-      steps: ['We map your data and workflows', 'I build and test the APIs', 'Connected to your app and documented'],
-      goodFor: ['Web apps', 'Admin panels', 'Booking systems', 'Billing tools'],
-    },
-    description: 'Secure APIs with Node.js and Express, backed by PostgreSQL and Redis.',
-    deliverables: ['REST APIs with Node.js and Express', 'PostgreSQL / SQL database design', 'Login, roles and Redis caching'],
-    startingFrom: '',
-  },
-  {
-    id: 'cloud',
-    icon: 'cloud',
-    title: 'Deployment & security',
-    details: {
-      intro: 'I take your app from my computer to a live, secure setup your customers can rely on.',
-      features: [
-        { icon: 'cloud', title: 'AWS setup', text: 'Hosting on AWS, set up for your app.' },
-        { icon: 'flask-conical', title: 'Testing', text: 'Key flows checked before every release.' },
-        { icon: 'shield-check', title: 'Security', text: 'Protected logins, data and APIs.' },
-        { icon: 'refresh-cw', title: 'Release and handover', text: 'A repeatable deploy process and clear notes.' },
-      ],
-      steps: ['I review your app and needs', 'Set up, test and secure it', 'Go live with handover'],
-      goodFor: ['New launches', 'Moving to AWS', 'Growing apps'],
-    },
-    description: 'Your app tested, secured and running on AWS, ready for real users.',
-    deliverables: ['AWS setup and deployment', 'Testing before every release', 'Security hardening and handover'],
-    startingFrom: '',
-  },
 ];
 
 export const SERVICE_OPTIONS = [
   ...SERVICES.map((s) => ({ value: s.id, label: s.title })),
+  { value: 'frontend', label: 'Frontend development' },
+  { value: 'backend', label: 'Backend & database' },
+  { value: 'cloud', label: 'Deployment & security' },
   { value: 'job', label: 'Job opportunity' },
   { value: 'other', label: 'Something else' },
 ];
