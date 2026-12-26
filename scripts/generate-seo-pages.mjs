@@ -107,7 +107,7 @@ for (const page of pages) {
     page.body.map((t) => `<p style="line-height:1.6;">${escapeHtml(t)}</p>`).join('') +
     list +
     `<p style="margin-top:24px;">${links}</p>` +
-    `<button type="button" onclick="location.reload()" style="cursor:pointer;border:none;border-radius:10px;padding:10px 20px;margin-top:24px;font-weight:600;font-size:0.85rem;color:#fff;background:#6e5bf0;">Reload</button>` +
+    `<button type="button" onclick="location.reload()" style="cursor:pointer;border:none;border-radius:10px;padding:10px 20px;margin-top:24px;font-weight:600;font-size:0.85rem;color:#121116;background:#f3f3f6;">Reload</button>` +
     `</div></main>`;
   // Replace the whole #root container (the loading fallback sits inside
   // it) with the static block, so only one thing is ever on screen.

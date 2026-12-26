@@ -1,12 +1,12 @@
-import { ContactFab } from '../ContactFab.jsx';
+import { WhatsAppFab } from '../WhatsAppFab.jsx';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { Icon } from '../Icon.jsx';
-import { Logo } from '../Logo.jsx';
 import chatbot from '../../data/chatbot.json';
 import site from '../../data/site.json';
 import { matchIntent } from '../../utils/matchIntent.js';
 import { MapView, MAP_URL } from '../MapView.jsx';
 import { Presence } from '../Presence.jsx';
+import { BOT_IMAGE, OPEN_CHAT_EVENT } from './openChat.js';
 
 const MAX_CHARS = 200;
 const REPLY_DELAY = 500;
@@ -116,9 +116,7 @@ function toMessage(text) {
 
 /** The HJ mark in a round accent chip. */
 const BotAvatar = ({ size }) => (
-  <span className="chat-avatar" aria-hidden="true">
-    <Logo size={size} />
-  </span>
+  <img className="chat-avatar" src={BOT_IMAGE} width={size} height={size} alt="" />
 );
 
 function Message({ role, content, points, map }) {
@@ -171,6 +169,25 @@ export function ChatWidget() {
   const logRef = useRef(null);
   const replyTimer = useRef(null);
   const wasOpen = useRef(false);
+  const openerRef = useRef(null); // set when the chat is opened from the hero
+  const [docked, setDocked] = useState(false); // the hero's own buttons are on screen
+
+  // Phones show WhatsApp and chat beside the hero photo, so the floating pair
+  // stays out of the way until those have scrolled off.
+  useEffect(() => {
+    const onOpen = (e) => {
+      openerRef.current = e.detail;
+      setOpen(true);
+    };
+    window.addEventListener(OPEN_CHAT_EVENT, onOpen);
+    const inline = document.querySelector('.hero-contact');
+    const observer = inline && new IntersectionObserver(([entry]) => setDocked(entry.isIntersecting));
+    observer?.observe(inline);
+    return () => {
+      window.removeEventListener(OPEN_CHAT_EVENT, onOpen);
+      observer?.disconnect();
+    };
+  }, []);
 
   useEffect(() => () => clearTimeout(replyTimer.current), []);
 
@@ -190,7 +207,10 @@ export function ChatWidget() {
     const isPhone = window.matchMedia('(max-width: 640px)').matches;
     // On phones, focusing the input would open the keyboard over the questions.
     if (open) (isPhone ? closeRef : inputRef).current?.focus();
-    else if (wasOpen.current) triggerRef.current?.focus();
+    else if (wasOpen.current) {
+      (openerRef.current || triggerRef.current)?.focus();
+      openerRef.current = null;
+    }
     wasOpen.current = open;
     // On phones the panel covers the page, so stop the page scrolling under it.
     if (!open || !isPhone) return undefined;
@@ -369,7 +389,7 @@ export function ChatWidget() {
 
   return (
     <>
-      {!open && <ContactFab />}
+      {!open && <WhatsAppFab className={`fab whatsapp-fab${docked ? ' is-docked' : ''}`} />}
       <Presence show={!open && teaser}>
         <div className="chat-teaser">
           <button type="button" className="chat-teaser-text" onClick={() => setOpen(true)}>
@@ -384,13 +404,13 @@ export function ChatWidget() {
       <button
         ref={triggerRef}
         type="button"
-        className={`fab chat-fab${open ? ' is-open' : ''}`}
+        className={`fab chat-fab${open ? ' is-open' : ''}${docked ? ' is-docked' : ''}`}
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? 'Hide chat' : 'Open chat assistant'}
         aria-haspopup="dialog"
         aria-expanded={open}
       >
-        <Icon name={open ? 'chevron-down' : 'message-circle'} size={24} />
+        {open ? <Icon name="chevron-down" size={24} /> : <img className="chat-bot" src={BOT_IMAGE} alt="" />}
       </button>
       <Presence show={open}>
         {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- Esc and focus trap for the dialog */}

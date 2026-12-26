@@ -1,4 +1,4 @@
-/** The HJ mark, drawn inline so its tile follows the chosen accent colour.
+/** The HJ mark, drawn inline so its tile follows the accent colour.
  * public/logo-main.svg is the same shape for places CSS can't reach.
  * @param {{ size: number }} props */
 export function Logo({ size }) {

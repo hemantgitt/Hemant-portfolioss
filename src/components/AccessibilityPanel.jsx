@@ -6,17 +6,9 @@ const FONT_SCALES = [
   { key: 'xl', label: 'Largest' },
 ];
 
-const ACCENT_SWATCHES = [
-  { key: 'purple', label: 'Purple', color: '#6e5bf0' },
-  { key: 'maroon', label: 'Maroon', color: '#bf3852' },
-  { key: 'teal', label: 'Teal', color: '#14b8a6' },
-  { key: 'emerald', label: 'Emerald', color: '#10b981' },
-];
-
 /**
  * @param {{
  *   onClose: () => void, isDark: boolean, onToggleTheme: () => void,
- *   accent: 'purple'|'maroon'|'teal'|'emerald', onSetAccent: (accent: string) => void,
  *   contrast: boolean, onToggleContrast: () => void,
  *   motionOff: boolean, onToggleMotion: () => void,
  *   fontScale: string, onSetFontScale: (key: string) => void,
@@ -29,8 +21,6 @@ export function AccessibilityPanel({
   onClose,
   isDark,
   onToggleTheme,
-  accent,
-  onSetAccent,
   contrast,
   onToggleContrast,
   motionOff,
@@ -100,30 +90,6 @@ export function AccessibilityPanel({
           </span>
         </label>
       </div>
-
-      <fieldset className="a11y-group">
-        <legend>Accent color</legend>
-        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-          {ACCENT_SWATCHES.map((a) => {
-            const active = accent === a.key;
-            return (
-              <button
-                key={a.key}
-                type="button"
-                aria-pressed={active}
-                aria-label={a.label}
-                title={a.label}
-                onClick={() => onSetAccent(a.key)}
-                className="a11y-swatch"
-                style={{ '--swatch': a.color }}
-              >
-                <span aria-hidden="true" />
-              </button>
-            );
-          })}
-        </div>
-      </fieldset>
-
       <div className="a11y-group">
         <h3>Read aloud</h3>
         <p>Listen to a section. Nothing plays until you press play.</p>
