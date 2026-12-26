@@ -1,9 +1,8 @@
-import { useState } from 'react';
 import hero from '../../data/hero.json';
 import { BrandIcon } from '../BrandIcon.jsx';
 import { Icon } from '../Icon.jsx';
-import { QuickStatsModal } from '../QuickStatsModal.jsx';
-import { Presence } from '../Presence.jsx';
+import { WhatsAppFab } from '../WhatsAppFab.jsx';
+import { BOT_IMAGE, OPEN_CHAT_EVENT } from '../chat/openChat.js';
 
 // Bump when public/images/hero-cutout.webp is replaced, so caches refetch it.
 const HERO_PHOTO_VERSION = 1;
@@ -16,9 +15,10 @@ const STATS = [
   { value: '1', unit: '', label: 'Developer, start to finish' },
 ];
 
-export function Hero() {
-  const [statsOpen, setStatsOpen] = useState(false);
+// Phones show only the first sentence of the summary.
+const [SUMMARY_LEAD, ...SUMMARY_REST] = hero.summary.split(/(?<=\.) /);
 
+export function Hero() {
   return (
     <section id="home" aria-labelledby="hero-h" className="hero">
       <div className="hero-grid">
@@ -26,7 +26,10 @@ export function Hero() {
           <h1 id="hero-h" className="hero-title hero-title-in">
             Need a web app? I’ll build it, end to end.
           </h1>
-          <p className="hero-summary">{hero.summary}</p>
+          <p className="hero-summary">
+            {SUMMARY_LEAD}
+            {SUMMARY_REST.length > 0 && <span className="hero-summary-extra"> {SUMMARY_REST.join(' ')}</span>}
+          </p>
           <div className="hero-actions">
             <a href="#contact" className="btn btn-primary start-btn">
               Start a project
@@ -34,6 +37,7 @@ export function Hero() {
             </a>
             <a href="#projects" className="btn hero-secondary">
               See my work
+              <Icon name="arrow-right" size={15} />
             </a>
           </div>
           <p className="hero-proof">{hero.proof}</p>
@@ -52,6 +56,19 @@ export function Hero() {
             <span aria-hidden="true" className="status-dot" />
             {hero.availabilityText}
           </p>
+        </div>
+
+        <div className="hero-contact">
+          <WhatsAppFab className="hero-contact-btn" size={22} />
+          <button
+            type="button"
+            className="hero-contact-btn hero-contact-chat"
+            aria-label="Open chat assistant"
+            aria-haspopup="dialog"
+            onClick={(e) => window.dispatchEvent(new CustomEvent(OPEN_CHAT_EVENT, { detail: e.currentTarget }))}
+          >
+            <img className="chat-bot" src={BOT_IMAGE} alt="" />
+          </button>
         </div>
 
         <div className="hero-visual">
@@ -80,22 +97,18 @@ export function Hero() {
           </ul>
         </div>
 
-        {/* The key numbers; a click opens the full quick stats. */}
-        <button type="button" onClick={() => setStatsOpen(true)} aria-haspopup="dialog" className="hero-stats">
+        <ul className="hero-stats">
           {STATS.map((stat) => (
-            <span key={stat.label}>
+            <li key={stat.label}>
               <strong>
                 {stat.value}
                 {stat.unit && <sup>{stat.unit}</sup>}
               </strong>
               <small>{stat.label}</small>
-            </span>
+            </li>
           ))}
-        </button>
+        </ul>
       </div>
-      <Presence show={statsOpen}>
-        <QuickStatsModal facts={hero.facts} onClose={() => setStatsOpen(false)} />
-      </Presence>
     </section>
   );
 }

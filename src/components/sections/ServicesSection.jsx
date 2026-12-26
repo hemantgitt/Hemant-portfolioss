@@ -1,18 +1,14 @@
 import { useState } from 'react';
-import { Presence } from '../Presence.jsx';
-import { ServiceModal } from '../ServiceModal.jsx';
 import { SERVICES, PROCESS_STEPS, FAQS } from '../../../shared/services.js';
 import { SectionHeader } from '../SectionHeader.jsx';
 import { Icon } from '../Icon.jsx';
 import { useIntersectionObserver } from '../../hooks/useIntersectionObserver.js';
-import { selectService } from '../../utils/selectService.js';
 
 function ServiceImage({ s }) {
   return (
     <span className="service-thumb">
     <img
       className="service-image"
-      style={s.cardCrop && { scale: String(s.cardCrop.scale), transformOrigin: s.cardCrop.origin }}
       src={s.cardImage ?? s.image}
       alt={s.cardImageAlt ?? ''}
       width="720"
@@ -35,17 +31,6 @@ export function ServicesSection({ reducedMotion, isPage = false }) {
   const [stepsRef, stepsVisible] = useIntersectionObserver({ reduced: reducedMotion, threshold: 0.3 });
   const [faqRef, faqVisible] = useIntersectionObserver({ reduced: reducedMotion, threshold: 0.3 });
   const [openFaq, setOpenFaq] = useState(0); // one answer open at a time; -1 = none
-  const [detailsFor, setDetailsFor] = useState(null);
-
-  // Close the popup before scrolling: on close it hands focus back to "Know more".
-  // Without a contact form on the page (/services), the link navigates as usual.
-  const quoteFromModal = (e) => {
-    if (!document.getElementById('contact') || e.metaKey || e.ctrlKey || e.shiftKey) return;
-    e.preventDefault();
-    const { id } = detailsFor;
-    setDetailsFor(null);
-    setTimeout(() => selectService({ preventDefault() {} }, id), 250);
-  };
   const Heading = isPage ? 'h2' : 'h3'; // the page title is the h1 on /services
   return (
     <section id="services" ref={ref} aria-labelledby="services-h" data-readable="Products" className={visible ? 'reveal-in' : 'reveal-init'} style={{ borderTop: isPage ? 'none' : '1px solid var(--border)' }}>
@@ -69,6 +54,7 @@ export function ServicesSection({ reducedMotion, isPage = false }) {
         <ul className="services-grid swipe-row">
           {SERVICES.filter((s) => s.visible !== false).map((s) => (
             <li key={s.id} className="feature-card service-card">
+              {s.demo && <span className="service-stamp">Active</span>}
               {s.image ? (
                 <ServiceImage s={s} />
               ) : (
@@ -77,29 +63,25 @@ export function ServicesSection({ reducedMotion, isPage = false }) {
                 </span>
               )}
               {s.category ? <span className="service-category">{s.category}</span> : s.badge && <span className="service-badge">{s.badge}</span>}
-              <Heading>{s.title}</Heading>
-              <p className="service-desc">{s.description}</p>
-              {s.result && <p className="service-result">{s.result}</p>}
-              {s.tech && (
-                <ul className="service-tech" aria-label="Built with">
-                  {s.tech.map((t) => (
-                    <li key={t}>{t}</li>
-                  ))}
-                </ul>
-              )}
-              <div className="service-actions">
-                {s.demo && (
-                  <a href={s.demo.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary service-cta service-demo-btn" aria-label={`${s.title}: live demo (opens in a new tab)`}>
-                    Live demo
-                    <Icon name="external-link" size={14} />
+              <Heading>
+                {s.demo ? (
+                  // The link's ::after covers the card, so a click anywhere opens the app.
+                  <a href={s.demo.url} target="_blank" rel="noopener noreferrer" className="service-link">
+                    {s.title}
+                    <span className="sr-only"> (opens the live app in a new tab)</span>
                   </a>
+                ) : (
+                  s.title
                 )}
-                {s.details && (
-                  <button type="button" className={`btn ${s.demo ? 'btn-outline' : 'btn-primary'} service-cta service-details-btn`} aria-haspopup="dialog" aria-label={`Details about ${s.title}`} onClick={() => setDetailsFor(s)}>
-                    Details
-                  </button>
-                )}
-              </div>
+              </Heading>
+              <p className="service-desc">{s.description}</p>
+              {s.tech && (
+                <p className="service-stack">
+                  <span className="sr-only">Built with </span>
+                  {s.tech.join(' · ')}
+                  {s.demo && <Icon name="arrow-up-right" size={18} />}
+                </p>
+              )}
             </li>
           ))}
         </ul>
@@ -175,10 +157,6 @@ export function ServicesSection({ reducedMotion, isPage = false }) {
           </>
         )}
       </div>
-
-      <Presence show={Boolean(detailsFor)}>
-        {detailsFor && <ServiceModal service={detailsFor} onClose={() => setDetailsFor(null)} onQuote={quoteFromModal} />}
-      </Presence>
     </section>
   );
 }

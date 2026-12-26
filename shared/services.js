@@ -8,10 +8,8 @@ export const SERVICES = [
     image: '/images/services/expense.webp',
     icon: 'receipt',
     // Screenshot of the live app; the card falls back to `image` if the file is missing.
-    cardImage: '/projects/paylane-card.webp',
-    cardImageAlt: 'Paylane dashboard: total outstanding and invoice actions',
-    // Zoom into the readable part of the screenshot: scale and zoom origin.
-    cardCrop: { scale: 1.45, origin: '0% 0%' },
+    cardImage: '/projects/paylane-details.webp',
+    cardImageAlt: 'Paylane invoices on a laptop and the dashboard on a phone',
     category: 'SaaS · Finance',
     tech: ['Next.js', 'Supabase', 'PWA'],
     result: 'Create GST invoices and see who has paid, on phone or computer.',
@@ -39,9 +37,8 @@ export const SERVICES = [
   {
     id: 'food',
     image: '/images/services/food.webp',
-    cardImage: '/projects/parosa-card.webp',
-    cardImageAlt: 'Parosa guest menu with popular dishes',
-    cardCrop: { scale: 1.4, origin: '41% 46%' },
+    cardImage: '/projects/parosa-details.webp',
+    cardImageAlt: 'Parosa staff login on a laptop and the guest menu on a phone',
     icon: 'utensils',
     category: 'SaaS · Restaurant',
     tech: ['Next.js', 'Tailwind', 'Supabase'],

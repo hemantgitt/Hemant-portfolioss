@@ -4,7 +4,36 @@
   "intro": "Published without confidential details.",
   "items": [
     {
+      "id": "pvr",
+      "brand": "#f7c600",
+      "summary": "Ticket booking, payments and subscriptions for one of India's largest cinema chains.",
+      "stat": { "value": "12%", "label": "fewer people leaving before they finish booking" },
+      "name": "PVR INOX",
+      "category": "Entertainment",
+      "image": "/uploads/pvr.webp",
+      "imageBg": "#000000",
+      "imageWidth": 250,
+      "imageHeight": 242,
+      "description": "Next.js booking, payment and subscription flows for one of India's largest cinema chains, built on shadcn/ui with 90% statement coverage on booking and payment paths.",
+      "role": "Frontend engineering — transactional flows, state management, test coverage",
+      "highlights": ["90% statement coverage on booking and payment paths", "Booking, payment and subscription flows shipped", "Reusable shadcn/ui component composition"],
+      "tech": ["Next.js", "React.js", "TypeScript", "Redux Toolkit", "shadcn/ui", "REST APIs", "Jest", "React Testing Library"],
+      "metrics": [{ "label": "Statement coverage", "value": "90%" }, { "label": "Flows", "value": "Booking · Payment · Subscription" }],
+      "caseStudyUrl": null,
+      "sections": [
+        { "h": "Context", "p": "At a high level, cinema booking is a multi-step transaction at consumer scale: selection, seating, payment, and subscription entitlements, where an abandoned step is lost revenue.", "bullets": [] },
+        { "h": "Challenge", "p": "From the frontend perspective, transactional flows fail in the seams — partial state, double submission, interrupted payments. Those are exactly the paths that need the most test pressure.", "bullets": ["Multi-step state that survives navigation and retries", "Payment and subscription branches sharing one flow", "Confidence to ship changes to revenue-critical screens"] },
+        { "h": "My frontend contribution", "p": "I shipped the booking, payment and subscription flows and the test suite that protects them.", "bullets": ["Flow composition on shadcn/ui components", "Redux Toolkit state for step, selection and transaction status", "REST API integration across the transaction steps", "Jest and React Testing Library suites on booking and payment paths"] },
+        { "h": "Architecture & engineering approach", "p": "A conceptual view: a step machine over shared flow state, with UI composed from reusable primitives so payment and subscription variants reuse the same building blocks.", "bullets": ["Single source of truth for flow state", "Reusable component primitives over per-screen markup", "Error and retry states treated as first-class UI"] },
+        { "h": "Testing & quality", "p": "Coverage was concentrated where failure is most expensive: 90% statement coverage on booking and payment paths, with component tests guarding the shared primitives against regressions.", "bullets": ["Behaviour-level tests via React Testing Library", "Critical-path coverage over blanket coverage targets", "Regression tests accompanying flow changes"] },
+        { "h": "Outcome", "p": "Booking, payment and subscription flows in production for a national cinema chain, with documented 90% statement coverage on the paths that carry payment.", "bullets": [] }
+      ]
+    },
+    {
       "id": "quivio",
+      "brand": "#3fb4e5",
+      "summary": "One dealer platform that serves 10+ automotive dealers.",
+      "stat": { "value": "3.8s → 2.6s", "label": "faster main page load" },
       "name": "Sonny's Quivio",
       "category": "Automotive",
       "image": "/uploads/quivio_logo.webp",
@@ -28,6 +57,9 @@
     },
     {
       "id": "cwc",
+      "brand": "#2bb5a8",
+      "summary": "Patient and admin app with secure login and payments.",
+      "stat": { "value": "20%", "label": "fewer accessibility problems" },
       "name": "Evaria - Cycles & Wellness",
       "category": "Healthcare",
       "image": "/uploads/Evaria.webp",
@@ -50,30 +82,10 @@
       ]
     },
     {
-      "id": "pvr",
-      "name": "PVR INOX",
-      "category": "Entertainment",
-      "image": "/uploads/pvr.webp",
-      "imageBg": "#000000",
-      "imageWidth": 250,
-      "imageHeight": 242,
-      "description": "Next.js booking, payment and subscription flows for one of India's largest cinema chains, built on shadcn/ui with 90% statement coverage on booking and payment paths.",
-      "role": "Frontend engineering — transactional flows, state management, test coverage",
-      "highlights": ["90% statement coverage on booking and payment paths", "Booking, payment and subscription flows shipped", "Reusable shadcn/ui component composition"],
-      "tech": ["Next.js", "React.js", "TypeScript", "Redux Toolkit", "shadcn/ui", "REST APIs", "Jest", "React Testing Library"],
-      "metrics": [{ "label": "Statement coverage", "value": "90%" }, { "label": "Flows", "value": "Booking · Payment · Subscription" }],
-      "caseStudyUrl": null,
-      "sections": [
-        { "h": "Context", "p": "At a high level, cinema booking is a multi-step transaction at consumer scale: selection, seating, payment, and subscription entitlements, where an abandoned step is lost revenue.", "bullets": [] },
-        { "h": "Challenge", "p": "From the frontend perspective, transactional flows fail in the seams — partial state, double submission, interrupted payments. Those are exactly the paths that need the most test pressure.", "bullets": ["Multi-step state that survives navigation and retries", "Payment and subscription branches sharing one flow", "Confidence to ship changes to revenue-critical screens"] },
-        { "h": "My frontend contribution", "p": "I shipped the booking, payment and subscription flows and the test suite that protects them.", "bullets": ["Flow composition on shadcn/ui components", "Redux Toolkit state for step, selection and transaction status", "REST API integration across the transaction steps", "Jest and React Testing Library suites on booking and payment paths"] },
-        { "h": "Architecture & engineering approach", "p": "A conceptual view: a step machine over shared flow state, with UI composed from reusable primitives so payment and subscription variants reuse the same building blocks.", "bullets": ["Single source of truth for flow state", "Reusable component primitives over per-screen markup", "Error and retry states treated as first-class UI"] },
-        { "h": "Testing & quality", "p": "Coverage was concentrated where failure is most expensive: 90% statement coverage on booking and payment paths, with component tests guarding the shared primitives against regressions.", "bullets": ["Behaviour-level tests via React Testing Library", "Critical-path coverage over blanket coverage targets", "Regression tests accompanying flow changes"] },
-        { "h": "Outcome", "p": "Booking, payment and subscription flows in production for a national cinema chain, with documented 90% statement coverage on the paths that carry payment.", "bullets": [] }
-      ]
-    },
-    {
       "id": "upsc",
+      "brand": "#d9a441",
+      "summary": "Application portal for a national government examination.",
+      "stat": { "value": "20%", "label": "faster page loading" },
       "name": "UPSC Examination Platform",
       "category": "Government",
       "image": "/uploads/upscv1.webp",
@@ -97,6 +109,9 @@
     },
     {
       "id": "arabez",
+      "brand": "#f08a3c",
+      "summary": "A writing and translation editor with live word count.",
+      "stat": { "value": "2-way", "label": "writing: right-to-left and left-to-right" },
       "name": "Arab EZ Translator",
       "category": "Content / Translation",
       "image": "/uploads/ArabEasy-Blue.webp",

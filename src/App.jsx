@@ -14,7 +14,6 @@ import { ProjectPage } from './components/ProjectPage.jsx';
 import { ServicesSection } from './components/sections/ServicesSection.jsx';
 import { ChatWidget } from './components/chat/ChatWidget.jsx';
 import { useTheme } from './hooks/useTheme.js';
-import { useAccentColor } from './hooks/useAccentColor.js';
 import { useAccessibilityPreferences } from './hooks/useAccessibilityPreferences.js';
 import { useReducedMotion } from './hooks/useReducedMotion.js';
 import { useScrollSpy } from './hooks/useScrollSpy.js';
@@ -40,7 +39,6 @@ const isServicesPage = typeof window !== 'undefined' && /^\/services\/?$/.test(w
 
 export default function App() {
   const { isDark, toggleTheme } = useTheme('dark');
-  const { accent, setAccent } = useAccentColor('purple');
   const a11y = useAccessibilityPreferences();
   const reducedMotion = useReducedMotion(a11y.motionOff);
   const { active, setActive, showBackToTop, suppress } = useScrollSpy(SECTION_IDS, NAV_IDS);
@@ -129,8 +127,6 @@ export default function App() {
           onClose={a11y.closePanel}
           isDark={isDark}
           onToggleTheme={toggleTheme}
-          accent={accent}
-          onSetAccent={setAccent}
           contrast={a11y.contrast}
           onToggleContrast={a11y.toggleContrast}
           motionOff={a11y.motionOff}

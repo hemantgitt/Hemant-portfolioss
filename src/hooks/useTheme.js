@@ -17,10 +17,6 @@ function readStoredPrefs() {
  * so it doesn't need to guess from system settings. Applies `data-theme` on
  * <html> so CSS custom properties can react to it.
  *
- * Accent color (purple/maroon/teal/emerald) is a separate, independent
- * choice — see useAccentColor.js — so it can be combined freely with
- * either background mode instead of being folded into this value.
- *
  * @param {'dark'|'light'} [defaultTheme]
  */
 export function useTheme(defaultTheme = 'dark') {
@@ -32,6 +28,8 @@ export function useTheme(defaultTheme = 'dark') {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
+    // The phone's status bar matches the header background.
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#fafafa' : '#0a0a0d');
     const saved = readStoredPrefs() || {};
     try {
       localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify({ ...saved, theme }));

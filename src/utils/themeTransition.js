@@ -3,7 +3,7 @@ import { flushSync } from 'react-dom';
 let fadeTimer;
 
 /**
- * Runs a theme or accent change so the new colours spread out in a circle
+ * Runs a theme change so the new colours spread out in a circle
  * from the control that was used. Browsers without the View Transitions API
  * fade the colours instead; visitors who turned motion off get an instant change.
  * @param {() => void} update a React state update

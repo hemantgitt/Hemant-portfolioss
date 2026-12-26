@@ -103,16 +103,12 @@ export function Header({ active, onNavigate, isDark, onToggleTheme, onOpenA11yPa
           <div className="header-tools">
           <button
             type="button"
-            role="switch"
-            aria-checked={isDark}
-            aria-label="Dark theme"
+            aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
             title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
             onClick={onToggleTheme}
-            className="theme-switch"
+            className="icon-btn theme-btn"
           >
-            <span aria-hidden="true">
-              <Icon name={isDark ? 'moon' : 'sun'} size={13} />
-            </span>
+            <Icon name={isDark ? 'sun' : 'moon'} size={20} />
           </button>
           <button
             type="button"
@@ -165,6 +161,22 @@ export function Header({ active, onNavigate, isDark, onToggleTheme, onOpenA11yPa
             </li>
           ))}
         </ul>
+        {/* Phones: text size lives here, to keep the header bar light. */}
+        <div className="menu-tools">
+          <button
+            type="button"
+            aria-expanded={panelOpen}
+            aria-controls="a11y-panel"
+            className="menu-tool"
+            onClick={() => {
+              setMenuOpen(false);
+              onOpenA11yPanel();
+            }}
+          >
+            <Icon name="a-large-small" size={18} />
+            Text size and display
+          </button>
+        </div>
       </nav>
     </header>
   );

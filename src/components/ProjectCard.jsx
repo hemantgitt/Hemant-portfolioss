@@ -7,7 +7,8 @@ import { SHOW_CLIENT_LOGOS } from '../constants/config.js';
  */
 function ProjectCardBase({ project, onOpen }) {
   return (
-    <li className="card-hover project-card">
+    <li className="project-card" style={{ '--logo': project.brand }}>
+      <span aria-hidden="true" className="card-shine" />
       <div className="project-card-head">
         {SHOW_CLIENT_LOGOS && (
           <span aria-hidden="true" className="project-card-logo" style={{ background: project.imageBg }}>
@@ -19,10 +20,10 @@ function ProjectCardBase({ project, onOpen }) {
           <p className="project-card-category">{project.category}</p>
         </div>
       </div>
-      <p className="project-card-desc">{project.description}</p>
-      <p className="project-card-highlight">
-        <Icon name="trending-up" size={14} />
-        {project.highlights[0]}
+      <p className="project-card-summary">{project.summary}</p>
+      <p className="project-card-stat">
+        <strong>{project.stat.value}</strong>
+        <span>{project.stat.label}</span>
       </p>
       <a
         href={`/projects/${project.id}`}
