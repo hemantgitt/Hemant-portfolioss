@@ -1407,3 +1407,20 @@ button.service-cta { cursor: pointer; font-family: var(--font-h); }
 .hamburger-line { border-radius: 2px; }
 .hamburger-btn:not(.is-open) .hamburger-line:nth-child(2) { width: 70%; }
 .hamburger-btn:not(.is-open) .hamburger-line:nth-child(3) { width: 45%; }
+
+/* "Watch intro": on the photo, in the corner the service list leaves free. */
+.intro-play { position: absolute; z-index: 3; left: 16px; bottom: 18px; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 6px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text); box-shadow: var(--shadow-lg); font-family: var(--font-h); font-weight: 600; font-size: 0.88rem; cursor: pointer; transition: translate 0.2s ease; }
+.intro-play span { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: var(--accent-contrast); }
+.intro-play svg { fill: currentColor; margin-left: 2px; }
+.intro-play:hover { translate: 0 -2px; }
+.intro-play:focus-visible, .intro-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 640px) { .intro-play { left: auto; right: -8px; bottom: 10px; gap: 7px; padding-right: 12px; font-size: 0.74rem; } .intro-play span { width: 30px; height: 30px; } }
+.intro-dialog { margin: auto; padding: 0; border: 0; border-radius: 20px; background: #000; overflow: hidden; width: min(960px, 92vw, 150dvh); max-width: none; max-height: none; }
+.intro-dialog::backdrop { background: rgba(0,0,0,0.82); }
+.intro-dialog video { display: block; width: 100%; aspect-ratio: 16 / 9; }
+.intro-close { position: absolute; z-index: 1; top: 10px; right: 10px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(0,0,0,0.6); color: #fff; cursor: pointer; }
+@media (max-width: 640px) {
+  .intro-dialog { width: min(92vw, 85dvh * 9 / 16); }
+  .intro-dialog video { aspect-ratio: 9 / 16; }
+}
+:root[data-motion="off"] .intro-play { transition: none; }

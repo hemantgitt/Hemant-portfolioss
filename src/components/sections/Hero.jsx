@@ -1,6 +1,7 @@
 import hero from '../../data/hero.json';
 import { BrandIcon } from '../BrandIcon.jsx';
 import { Icon } from '../Icon.jsx';
+import { IntroVideo } from '../IntroVideo.jsx';
 import { WhatsAppFab } from '../WhatsAppFab.jsx';
 import { BOT_IMAGE, OPEN_CHAT_EVENT } from '../chat/openChat.js';
 
@@ -87,6 +88,7 @@ export function Hero() {
             height={890}
             fetchPriority="high"
           />
+          <IntroVideo />
           <ul className="hero-board" aria-label="What you get">
             {['Frontend', 'Backend', 'Deployment'].map((g) => (
               <li key={g}>
