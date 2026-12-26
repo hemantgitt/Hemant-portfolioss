@@ -38,7 +38,7 @@ function getInitialProjectRouteId() {
 const isServicesPage = typeof window !== 'undefined' && /^\/services\/?$/.test(window.location.pathname);
 
 export default function App() {
-  const { isDark, toggleTheme } = useTheme('dark');
+  const { isDark, toggleTheme } = useTheme();
   const a11y = useAccessibilityPreferences();
   const reducedMotion = useReducedMotion(a11y.motionOff);
   const { active, setActive, showBackToTop, suppress } = useScrollSpy(SECTION_IDS, NAV_IDS);

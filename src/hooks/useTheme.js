@@ -11,35 +11,27 @@ function readStoredPrefs() {
 }
 
 /**
- * Dark/light theme state, persisted to localStorage. First-time visitors
- * (no saved preference) always start on `defaultTheme` (dark) regardless of
- * the OS's `prefers-color-scheme` — the site has an explicit in-page toggle,
- * so it doesn't need to guess from system settings. Applies `data-theme` on
- * <html> so CSS custom properties can react to it.
- *
- * @param {'dark'|'light'} [defaultTheme]
+ * Dark/light theme state. The starting theme is set on <html> by the script in
+ * index.html (light on phones, dark on larger screens, or the visitor's own
+ * choice). Only a press of the theme button is saved.
  */
-export function useTheme(defaultTheme = 'dark') {
-  const [theme, setTheme] = useState(() => {
-    const saved = readStoredPrefs();
-    if (saved && saved.theme) return saved.theme;
-    return defaultTheme;
-  });
+export function useTheme() {
+  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'dark');
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     // The phone's status bar matches the header background.
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#fafafa' : '#0a0a0d');
-    const saved = readStoredPrefs() || {};
-    try {
-      localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify({ ...saved, theme }));
-    } catch {
-      /* localStorage unavailable (private mode, quota) — theme still applies for this session */
-    }
   }, [theme]);
 
   const toggleTheme = useCallback(() => {
-    themeTransition(() => setTheme((t) => (t === 'dark' ? 'light' : 'dark')));
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    try {
+      localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify({ ...readStoredPrefs(), themeChoice: next }));
+    } catch {
+      /* localStorage unavailable (private mode, quota): the theme still applies for this visit */
+    }
+    themeTransition(() => setTheme(next));
   }, []);
 
   return { theme, setTheme, toggleTheme, isDark: theme === 'dark' };

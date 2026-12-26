@@ -64,6 +64,19 @@ export const SERVICES = [
     startingFrom: '',
   },
   {
+    id: 'clinic',
+    inactive: true, // planned, not built: the card is stamped and does not open
+    image: '/projects/clinic-planned.svg',
+    icon: 'users',
+    category: 'SaaS · Clinic',
+    badge: 'Not built yet (planned)', // what the chat assistant is told
+    tech: ['Next.js', 'Supabase'],
+    title: 'Clinic Queue & Tokens',
+    description: 'Planned: patients book a token online and reception sees the queue live.',
+    deliverables: ['Token booking', 'Live queue for reception'],
+    startingFrom: '',
+  },
+  {
     id: 'chatbot',
     visible: false, // not shown as a card until the demo is ready
     image: '/images/services/chatbot.webp',
