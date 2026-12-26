@@ -53,8 +53,9 @@ export function ServicesSection({ reducedMotion, isPage = false }) {
         {!isPage && (<>
         <ul className="services-grid swipe-row">
           {SERVICES.filter((s) => s.visible !== false).map((s) => (
-            <li key={s.id} className="feature-card service-card">
+            <li key={s.id} className={`feature-card service-card${s.inactive ? ' is-inactive' : ''}`}>
               {s.demo && <span className="service-stamp">Active</span>}
+              {s.inactive && <span className="service-stamp is-off">Inactive</span>}
               {s.image ? (
                 <ServiceImage s={s} />
               ) : (

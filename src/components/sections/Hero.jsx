@@ -89,14 +89,6 @@ export function Hero() {
             fetchPriority="high"
           />
           <IntroVideo />
-          <ul className="hero-board" aria-label="What you get">
-            {['Frontend', 'Backend', 'Deployment'].map((g) => (
-              <li key={g}>
-                <Icon name="check" size={14} />
-                {g}
-              </li>
-            ))}
-          </ul>
         </div>
 
         <ul className="hero-stats">

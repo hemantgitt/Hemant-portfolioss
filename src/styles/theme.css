@@ -962,16 +962,11 @@ button.service-cta { cursor: pointer; font-family: var(--font-h); }
 :root[data-motion="off"] .chat-teaser { animation: none; }
 
 /* Small card on the hero photo. */
-.hero-board { position: absolute; right: -6px; bottom: 18px; z-index: 2; display: grid; gap: 8px; padding: 14px 16px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-lg); font-family: var(--font-h); font-weight: 600; font-size: 0.82rem; }
-.hero-board li { display: flex; align-items: center; gap: 8px; }
-.hero-board svg { flex: none; color: var(--accent-text, var(--accent)); }
-@media (max-width: 640px) { .hero-board { right: 16px; bottom: 14px; gap: 5px; padding: 10px 12px; font-size: 0.7rem; } }
 
 /* Phones: both hero buttons share one row, and the photo is sized so the first screen ends with it instead of slicing the card below. */
 @media (max-width: 640px) {
   .hero-visual { max-width: clamp(235px, calc((100svh - 410px) / 1.04), 100%); }
   .hero-open { margin-top: clamp(0px, calc(100svh - 772px), 90px); }
-  .hero-board { right: auto; left: -6px; }
 }
 
 /* "How a project runs": the line fills step by step and the last step celebrates. */
@@ -1331,7 +1326,6 @@ button.service-cta { cursor: pointer; font-family: var(--font-h); }
 }
 
 /* Product cards: compact, the whole card opens the live app. */
-#services .services-grid { max-width: 920px; }
 #services .service-card { position: relative; gap: 8px; padding: 16px; }
 #services .service-thumb { aspect-ratio: 42 / 25; margin-bottom: 6px; }
 .service-link { color: inherit; text-decoration: none; }
@@ -1408,13 +1402,13 @@ button.service-cta { cursor: pointer; font-family: var(--font-h); }
 .hamburger-btn:not(.is-open) .hamburger-line:nth-child(2) { width: 70%; }
 .hamburger-btn:not(.is-open) .hamburger-line:nth-child(3) { width: 45%; }
 
-/* "Watch intro": on the photo, in the corner the service list leaves free. */
-.intro-play { position: absolute; z-index: 3; left: 16px; bottom: 18px; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 6px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text); box-shadow: var(--shadow-lg); font-family: var(--font-h); font-weight: 600; font-size: 0.88rem; cursor: pointer; transition: translate 0.2s ease; }
+/* "Watch intro": centred along the foot of the photo. */
+.intro-play { position: absolute; z-index: 3; left: 50%; translate: -50% 0; bottom: 18px; white-space: nowrap; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 6px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text); box-shadow: var(--shadow-lg); font-family: var(--font-h); font-weight: 600; font-size: 0.88rem; cursor: pointer; transition: translate 0.2s ease; }
 .intro-play span { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: var(--accent-contrast); }
 .intro-play svg { fill: currentColor; margin-left: 2px; }
-.intro-play:hover { translate: 0 -2px; }
+.intro-play:hover { translate: -50% -2px; }
 .intro-play:focus-visible, .intro-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-@media (max-width: 640px) { .intro-play { left: auto; right: -8px; bottom: 10px; gap: 7px; padding-right: 12px; font-size: 0.74rem; } .intro-play span { width: 30px; height: 30px; } }
+@media (max-width: 640px) { .intro-play { bottom: 10px; gap: 7px; padding-right: 12px; font-size: 0.74rem; } .intro-play span { width: 30px; height: 30px; } }
 .intro-dialog { margin: auto; padding: 0; border: 0; border-radius: 20px; background: #000; overflow: hidden; width: min(960px, 92vw, 150dvh); max-width: none; max-height: none; }
 .intro-dialog::backdrop { background: rgba(0,0,0,0.82); }
 .intro-dialog video { display: block; width: 100%; aspect-ratio: 16 / 9; }
@@ -1424,3 +1418,8 @@ button.service-cta { cursor: pointer; font-family: var(--font-h); }
   .intro-dialog video { aspect-ratio: 9 / 16; }
 }
 :root[data-motion="off"] .intro-play { transition: none; }
+
+/* A planned product: grey stamp, faded picture, nothing to click. */
+.service-stamp.is-off { border-color: #55555b; outline-color: #55555b; color: #3f3f45; }
+.service-card.is-inactive .service-thumb { opacity: 0.6; }
+.service-card.is-inactive:hover { transform: none; }
